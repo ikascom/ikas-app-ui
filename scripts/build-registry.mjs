@@ -152,6 +152,7 @@ const meta = {
   launchpad: { title: "Launchpad", description: "First-run setup steps for the app home; the active step opens with its actions.", categories: ["feedback", "layout"] },
   layout: { title: "Layout", description: "Column presets (main-aside, half, third) and numbered SettingsGroup sections for settings screens.", categories: ["layout"] },
   "media-thumb": { description: "Product image for lists and panels, with a neutral area when it is missing.", categories: ["data-display"] },
+  "resource-picker": { description: "Pick products and variants with search, filters and a limit; field, dialog or inline list.", categories: ["forms"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

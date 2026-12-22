@@ -2671,6 +2671,42 @@
       ]
     },
     {
+      "name": "resource-picker",
+      "type": "registry:component",
+      "title": "Resource Picker",
+      "description": "Pick products and variants with search, filters and a limit; field, dialog or inline list.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/resource-picker",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/checkbox",
+        "@ikas/collapse",
+        "@ikas/dialog",
+        "@ikas/empty-state",
+        "@ikas/input-group",
+        "@ikas/media-thumb",
+        "@ikas/segmented-control",
+        "@ikas/select",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/use-delayed-loading",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/resource-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/resource-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "script-installer",
       "type": "registry:component",
       "title": "Script Installer",
