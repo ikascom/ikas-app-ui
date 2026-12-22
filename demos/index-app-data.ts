@@ -1,5 +1,9 @@
 import type * as React from "react"
 
+import AppStatusBasic from "./app-status/basic"
+import AppStatusCheckError from "./app-status/check-error"
+import AppStatusFixError from "./app-status/fix-error"
+import AppStatusLoading from "./app-status/loading"
 import FirstSyncBasic from "./first-sync/basic"
 import FirstSyncFailedSource from "./first-sync/failed-source"
 import FirstSyncUnknownTotals from "./first-sync/unknown-totals"
@@ -12,6 +16,10 @@ import PlanUsageFull from "./plan-usage/full"
 import PlanUsageLoading from "./plan-usage/loading"
 
 export const appDataDemos = {
+  "app-status/basic": AppStatusBasic,
+  "app-status/check-error": AppStatusCheckError,
+  "app-status/fix-error": AppStatusFixError,
+  "app-status/loading": AppStatusLoading,
   "first-sync/basic": FirstSyncBasic,
   "first-sync/failed-source": FirstSyncFailedSource,
   "first-sync/unknown-totals": FirstSyncUnknownTotals,

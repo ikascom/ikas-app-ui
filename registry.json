@@ -2028,6 +2028,33 @@
       ]
     },
     {
+      "name": "app-status",
+      "type": "registry:component",
+      "title": "App Status",
+      "description": "Shows whether the app works in the store and the most important fix first.",
+      "categories": [
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/app-status",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/skeleton",
+        "@ikas/status",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/app-status.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/app-status.tsx"
+        }
+      ]
+    },
+    {
       "name": "area-chart",
       "type": "registry:component",
       "title": "Area Chart",
