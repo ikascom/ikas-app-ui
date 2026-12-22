@@ -2465,6 +2465,31 @@
       ]
     },
     {
+      "name": "file-upload",
+      "type": "registry:component",
+      "title": "File Upload",
+      "description": "Takes one file by drop or click, with checks, progress, cancel and retry.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/file-upload",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/progress-bar",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/file-upload.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/file-upload.tsx"
+        }
+      ]
+    },
+    {
       "name": "launchpad",
       "type": "registry:component",
       "title": "Launchpad",

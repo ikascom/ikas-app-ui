@@ -4,6 +4,10 @@ import ChangeReviewPartialFailure from "./change-review/partial-failure"
 import ChangeReviewPrices from "./change-review/prices"
 import ChangeReviewRequestError from "./change-review/request-error"
 import ChangeReviewTexts from "./change-review/texts"
+import FileUploadBasic from "./file-upload/basic"
+import FileUploadFailed from "./file-upload/failed"
+import FileUploadInvalid from "./file-upload/invalid"
+import FileUploadProgress from "./file-upload/progress"
 import MediaThumbList from "./media-thumb/list"
 import MediaThumbSizes from "./media-thumb/sizes"
 import ResourcePickerField from "./resource-picker/field"
@@ -19,6 +23,10 @@ export const appBasicsDemos = {
   "change-review/prices": ChangeReviewPrices,
   "change-review/request-error": ChangeReviewRequestError,
   "change-review/texts": ChangeReviewTexts,
+  "file-upload/basic": FileUploadBasic,
+  "file-upload/failed": FileUploadFailed,
+  "file-upload/invalid": FileUploadInvalid,
+  "file-upload/progress": FileUploadProgress,
   "media-thumb/list": MediaThumbList,
   "media-thumb/sizes": MediaThumbSizes,
   "resource-picker/field": ResourcePickerField,
