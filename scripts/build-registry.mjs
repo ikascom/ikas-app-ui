@@ -216,6 +216,7 @@ const meta = {
   "settings-layout": { description: "Long settings page with a menu that follows scroll and counts unsaved changes.", categories: ["layout", "forms"] },
   "editor-layout": { description: "Settings beside a sticky live preview, with a switch on narrow widths.", categories: ["layout"] },
   "slide-button": { description: "Runs an irreversible action when a knob is slid to the end and released.", categories: ["feedback", "forms"] },
+  "storefront-preview": { description: "Neutral store pages with your widget in place; merchants pick its spot by clicking.", categories: ["layout", "forms"] },
   "display-rules": { description: "Sets when, to whom, how often and where a storefront popup shows, in one sentence.", categories: ["forms"] },
   "campaign-popup": { description: "Draws a storefront popup from campaign data for studios, lists, galleries and approvals.", categories: ["data-display"] },
   "studio-kit": { description: "Shared editor parts: undo history, typing on a design, fit to size, request errors.", categories: ["utilities"] },

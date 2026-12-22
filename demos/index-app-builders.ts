@@ -30,6 +30,8 @@ import RuleBuilderProblems from "./rule-builder/problems"
 import RunHistoryBasic from "./run-history/basic"
 import RunHistoryError from "./run-history/error"
 import RunHistoryLoadMore from "./run-history/load-more"
+import StorefrontPreviewDeliveryNote from "./storefront-preview/delivery-note"
+import StorefrontPreviewFirstPlace from "./storefront-preview/first-place"
 import TemplateEditorEmail from "./template-editor/email"
 import TemplateEditorProblems from "./template-editor/problems"
 import TemplateEditorSms from "./template-editor/sms"
@@ -69,6 +71,8 @@ export const appBuilderDemos = {
   "run-history/basic": RunHistoryBasic,
   "run-history/error": RunHistoryError,
   "run-history/load-more": RunHistoryLoadMore,
+  "storefront-preview/delivery-note": StorefrontPreviewDeliveryNote,
+  "storefront-preview/first-place": StorefrontPreviewFirstPlace,
   "template-editor/email": TemplateEditorEmail,
   "template-editor/problems": TemplateEditorProblems,
   "template-editor/sms": TemplateEditorSms,

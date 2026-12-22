@@ -4323,6 +4323,34 @@
       ]
     },
     {
+      "name": "storefront-preview",
+      "type": "registry:component",
+      "title": "Storefront Preview",
+      "description": "Neutral store pages with your widget in place; merchants pick its spot by clicking.",
+      "categories": [
+        "layout",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/storefront-preview",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/motion",
+        "@ikas/segmented-control",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/storefront-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/storefront-preview.tsx"
+        }
+      ]
+    },
+    {
       "name": "studio-kit",
       "type": "registry:component",
       "title": "Studio Kit",
