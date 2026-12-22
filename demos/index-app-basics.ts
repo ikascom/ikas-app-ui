@@ -1,5 +1,9 @@
 import type * as React from "react"
 
+import ChangeReviewPartialFailure from "./change-review/partial-failure"
+import ChangeReviewPrices from "./change-review/prices"
+import ChangeReviewRequestError from "./change-review/request-error"
+import ChangeReviewTexts from "./change-review/texts"
 import MediaThumbList from "./media-thumb/list"
 import MediaThumbSizes from "./media-thumb/sizes"
 import ResourcePickerField from "./resource-picker/field"
@@ -11,6 +15,10 @@ import SliderMarks from "./slider/marks"
 import SliderRange from "./slider/range"
 
 export const appBasicsDemos = {
+  "change-review/partial-failure": ChangeReviewPartialFailure,
+  "change-review/prices": ChangeReviewPrices,
+  "change-review/request-error": ChangeReviewRequestError,
+  "change-review/texts": ChangeReviewTexts,
   "media-thumb/list": MediaThumbList,
   "media-thumb/sizes": MediaThumbSizes,
   "resource-picker/field": ResourcePickerField,

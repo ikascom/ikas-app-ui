@@ -2089,6 +2089,40 @@
       ]
     },
     {
+      "name": "change-review",
+      "type": "registry:component",
+      "title": "Change Review",
+      "description": "Review old and new values, apply the ticked changes, retry failures and undo.",
+      "categories": [
+        "data-display",
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/change-review",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/checkbox",
+        "@ikas/empty-state",
+        "@ikas/media-thumb",
+        "@ikas/progress-bar",
+        "@ikas/segmented-control",
+        "@ikas/store-format",
+        "@ikas/textarea",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/change-review.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/change-review.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart-card",
       "type": "registry:component",
       "title": "Chart Card",
