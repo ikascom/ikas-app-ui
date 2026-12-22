@@ -1,5 +1,8 @@
 import type * as React from "react"
 
+import AiProposalBasic from "./ai-proposal/basic"
+import AiProposalRequestError from "./ai-proposal/request-error"
+import AiProposalStates from "./ai-proposal/states"
 import AppStatusBasic from "./app-status/basic"
 import AppStatusCheckError from "./app-status/check-error"
 import AppStatusFixError from "./app-status/fix-error"
@@ -59,6 +62,9 @@ import TierEditorEmpty from "./tier-editor/empty"
 import TierEditorProblems from "./tier-editor/problems"
 
 export const appDataDemos = {
+  "ai-proposal/basic": AiProposalBasic,
+  "ai-proposal/request-error": AiProposalRequestError,
+  "ai-proposal/states": AiProposalStates,
   "app-status/basic": AppStatusBasic,
   "app-status/check-error": AppStatusCheckError,
   "app-status/fix-error": AppStatusFixError,

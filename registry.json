@@ -2031,6 +2031,37 @@
       ]
     },
     {
+      "name": "ai-proposal",
+      "type": "registry:component",
+      "title": "Ai Proposal",
+      "description": "Shows an AI text suggestion with its reasons, flagged sentences, versions and undo.",
+      "categories": [
+        "ai",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/ai-proposal",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/input-group",
+        "@ikas/media-thumb",
+        "@ikas/skeleton",
+        "@ikas/textarea",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/ai-proposal.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/ai-proposal.tsx"
+        }
+      ]
+    },
+    {
       "name": "animated-badge",
       "type": "registry:component",
       "title": "Animated Badge",

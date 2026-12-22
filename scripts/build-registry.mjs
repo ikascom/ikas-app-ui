@@ -175,6 +175,7 @@ const meta = {
   "activity-timeline": { description: "Log of what happened, when and by whom, grouped by day with repeats counted.", categories: ["data-display"] },
   "record-matcher": { description: "Matches a marketplace's products with the store's, one decision at a time, with undo.", categories: ["data-display", "forms"] },
   "brand-import": { description: "Starts from the store's colors, font and corners, and tracks what the merchant changed.", categories: ["forms", "theme"] },
+  "ai-proposal": { description: "Shows an AI text suggestion with its reasons, flagged sentences, versions and undo.", categories: ["ai", "forms"] },
   "first-sync": { description: "First screen after install: store data arriving per source, tasks meanwhile, failed sources with retry.", categories: ["feedback"] },
   "plan-usage": { description: "Usage against the plan limit, what happens at the limit, and switching plans.", categories: ["data-display"] },
   "job-monitor": { description: "Bulk job progress: plan limit before the start, time left, stop, resume, failures by reason.", categories: ["feedback"] },
