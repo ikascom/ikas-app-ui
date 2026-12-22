@@ -176,6 +176,7 @@ const meta = {
   "job-monitor": { description: "Bulk job progress: plan limit before the start, time left, stop, resume, failures by reason.", categories: ["feedback"] },
   "app-status": { description: "Shows whether the app works in the store and the most important fix first.", categories: ["feedback"] },
   "health-check": { description: "Scan score with the issues behind it, their effect and one-click fixes.", categories: ["data-display", "feedback"] },
+  "measure-grid": { description: "Size chart edited cell by cell, with spreadsheet paste, cm/inch and suspicious values marked.", categories: ["forms"] },
   "profit-breakdown": { description: "Revenue to net profit: one bar, a cost table, and missing costs called out.", categories: ["data-display", "charts"] },
   "experiment-verdict": { description: "Turns A/B test numbers into a decision and holds back until the result is reliable.", categories: ["data-display", "feedback"] },
   "delivery-capacity": { description: "Daily delivery capacity with bookings, open days and the first day customers can pick.", categories: ["forms", "data-display"] },

@@ -2908,6 +2908,33 @@
       ]
     },
     {
+      "name": "measure-grid",
+      "type": "registry:component",
+      "title": "Measure Grid",
+      "description": "Size chart edited cell by cell, with spreadsheet paste, cm/inch and suspicious values marked.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/measure-grid",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/segmented-control",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/measure-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/measure-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "media-thumb",
       "type": "registry:component",
       "title": "Media Thumb",

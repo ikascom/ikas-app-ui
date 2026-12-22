@@ -22,6 +22,9 @@ import JobMonitorBasic from "./job-monitor/basic"
 import JobMonitorInterrupted from "./job-monitor/interrupted"
 import JobMonitorPartialFailure from "./job-monitor/partial-failure"
 import JobMonitorStartError from "./job-monitor/start-error"
+import MeasureGridBasic from "./measure-grid/basic"
+import MeasureGridEmpty from "./measure-grid/empty"
+import MeasureGridVariantSizes from "./measure-grid/variant-sizes"
 import OddsEditorBasic from "./odds-editor/basic"
 import OddsEditorFull from "./odds-editor/full"
 import OddsEditorNoWeight from "./odds-editor/no-weight"
@@ -59,6 +62,9 @@ export const appDataDemos = {
   "job-monitor/interrupted": JobMonitorInterrupted,
   "job-monitor/partial-failure": JobMonitorPartialFailure,
   "job-monitor/start-error": JobMonitorStartError,
+  "measure-grid/basic": MeasureGridBasic,
+  "measure-grid/empty": MeasureGridEmpty,
+  "measure-grid/variant-sizes": MeasureGridVariantSizes,
   "odds-editor/basic": OddsEditorBasic,
   "odds-editor/full": OddsEditorFull,
   "odds-editor/no-weight": OddsEditorNoWeight,
