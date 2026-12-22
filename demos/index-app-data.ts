@@ -22,6 +22,9 @@ import JobMonitorBasic from "./job-monitor/basic"
 import JobMonitorInterrupted from "./job-monitor/interrupted"
 import JobMonitorPartialFailure from "./job-monitor/partial-failure"
 import JobMonitorStartError from "./job-monitor/start-error"
+import OddsEditorBasic from "./odds-editor/basic"
+import OddsEditorFull from "./odds-editor/full"
+import OddsEditorNoWeight from "./odds-editor/no-weight"
 import PlanUsageBasic from "./plan-usage/basic"
 import PlanUsageFull from "./plan-usage/full"
 import PlanUsageLoading from "./plan-usage/loading"
@@ -53,6 +56,9 @@ export const appDataDemos = {
   "job-monitor/interrupted": JobMonitorInterrupted,
   "job-monitor/partial-failure": JobMonitorPartialFailure,
   "job-monitor/start-error": JobMonitorStartError,
+  "odds-editor/basic": OddsEditorBasic,
+  "odds-editor/full": OddsEditorFull,
+  "odds-editor/no-weight": OddsEditorNoWeight,
   "plan-usage/basic": PlanUsageBasic,
   "plan-usage/full": PlanUsageFull,
   "plan-usage/loading": PlanUsageLoading,

@@ -919,6 +919,23 @@
       ]
     },
     {
+      "name": "prize-draw",
+      "type": "registry:lib",
+      "title": "Prize Draw",
+      "description": "Weighted prize draw and trial runs for wheels and scratch cards; draw on the server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/odds-editor",
+      "files": [
+        {
+          "path": "registry/lib/prize-draw.ts",
+          "type": "registry:lib",
+          "target": "@lib/prize-draw.ts"
+        }
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:lib",
       "title": "Status",
@@ -2949,6 +2966,34 @@
           "path": "registry/ikas/number-stepper.tsx",
           "type": "registry:component",
           "target": "@components/ikas/number-stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "odds-editor",
+      "type": "registry:component",
+      "title": "Odds Editor",
+      "description": "Prize weights for wheels and scratch cards, with chances, expected cost and a trial run.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/odds-editor",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/input",
+        "@ikas/number-stepper",
+        "@ikas/prize-draw",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/odds-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/odds-editor.tsx"
         }
       ]
     },
