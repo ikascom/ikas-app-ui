@@ -7,6 +7,9 @@ import AppStatusLoading from "./app-status/loading"
 import FirstSyncBasic from "./first-sync/basic"
 import FirstSyncFailedSource from "./first-sync/failed-source"
 import FirstSyncUnknownTotals from "./first-sync/unknown-totals"
+import HealthCheckBasic from "./health-check/basic"
+import HealthCheckErrors from "./health-check/errors"
+import HealthCheckFirstScan from "./health-check/first-scan"
 import JobMonitorBasic from "./job-monitor/basic"
 import JobMonitorInterrupted from "./job-monitor/interrupted"
 import JobMonitorPartialFailure from "./job-monitor/partial-failure"
@@ -23,6 +26,9 @@ export const appDataDemos = {
   "first-sync/basic": FirstSyncBasic,
   "first-sync/failed-source": FirstSyncFailedSource,
   "first-sync/unknown-totals": FirstSyncUnknownTotals,
+  "health-check/basic": HealthCheckBasic,
+  "health-check/errors": HealthCheckErrors,
+  "health-check/first-scan": HealthCheckFirstScan,
   "job-monitor/basic": JobMonitorBasic,
   "job-monitor/interrupted": JobMonitorInterrupted,
   "job-monitor/partial-failure": JobMonitorPartialFailure,

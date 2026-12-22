@@ -2649,6 +2649,38 @@
       ]
     },
     {
+      "name": "health-check",
+      "type": "registry:component",
+      "title": "Health Check",
+      "description": "Scan score with the issues behind it, their effect and one-click fixes.",
+      "categories": [
+        "data-display",
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/health-check",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/collapse",
+        "@ikas/empty-state",
+        "@ikas/meter",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/health-check.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/health-check.tsx"
+        }
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:component",
       "title": "Hold Button",
