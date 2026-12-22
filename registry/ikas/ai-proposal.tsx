@@ -261,15 +261,27 @@ function AiProposal({
   const rootRef = React.useRef<HTMLElement>(null)
 
   const source = textOf(withSpaces(suggestion))
-  if (source !== state.source) {
+  // The same text for another product is another suggestion.
+  const subject = `${title}\n${field}\n${source}`
+  const [seen, setSeen] = React.useState(subject)
+  if (subject !== seen) {
+    setSeen(subject)
     setState(startWith(suggestion))
     setTyped(null)
     setReplaced(null)
     setFailure(null)
+    setTask(null)
+    setNote("")
   }
 
-  // Nobody is left to read the answer.
-  React.useEffect(() => () => running.current?.abort(), [])
+  // An answer that arrives now belongs to the suggestion that was here before: it must not mark this one as live.
+  React.useLayoutEffect(
+    () => () => {
+      running.current?.abort()
+      running.current = null
+    },
+    [subject]
+  )
 
   const { versions, at } = state
   const parts = versions[at].parts
@@ -340,6 +352,10 @@ function AiProposal({
     }
     running.current = null
     setTask(null)
+  }
+
+  function ask() {
+    if (note.trim() && !busy && !editing) void run({ kind: "refine", request: note.trim() })
   }
 
   function stop() {
@@ -573,26 +589,31 @@ function AiProposal({
       ) : (
         <footer className="flex flex-col gap-4 rounded-b-xl border-t bg-muted/40 px-4 py-4 @md:px-5">
           {onRefine && ready && (
-            <form
-              className="flex flex-col gap-2.5"
-              onSubmit={(event) => {
-                event.preventDefault()
-                // The card may sit inside the app's own form.
-                event.stopPropagation()
-                if (note.trim() && !busy && !editing) run({ kind: "refine", request: note.trim() })
-              }}
-            >
+            // Not a form: the card may sit inside the app's own, and forms cannot be nested.
+            <div role="group" aria-label={labels.request} className="flex flex-col gap-2.5">
               <InputGroup>
-                <InputGroupInput aria-label={labels.request} placeholder={labels.request} autoComplete="off" value={note} readOnly={busy || editing} onChange={(event) => setNote(event.target.value)} />
+                <InputGroupInput
+                  aria-label={labels.request}
+                  placeholder={labels.request}
+                  autoComplete="off"
+                  value={note}
+                  readOnly={busy || editing}
+                  onChange={(event) => setNote(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" || event.nativeEvent.isComposing) return
+                    event.preventDefault()
+                    ask()
+                  }}
+                />
                 <InputGroupAddon align="inline-end">
                   {/* One button for both, so the keyboard stays on it. The second half of a double click must not stop what the first one started. */}
                   <InputGroupButton
-                    type={refining ? "button" : "submit"}
+                    type="button"
                     size={refining ? "xs" : "icon-xs"}
                     data-focus="send"
                     aria-label={refining ? undefined : labels.send}
                     disabled={!refining && (busy || editing)}
-                    onClick={(event) => refining && event.detail < 2 && stop()}
+                    onClick={(event) => (refining ? event.detail < 2 && stop() : ask())}
                   >
                     {refining ? (
                       <>
@@ -614,7 +635,7 @@ function AiProposal({
                   ))}
                 </div>
               )}
-            </form>
+            </div>
           )}
           <div className="flex flex-wrap items-center justify-end gap-2">
             {doubt >= 0 && ready && <span className="mr-auto text-[13px] text-muted-foreground @max-md:w-full">{labels.checkFirst}</span>}

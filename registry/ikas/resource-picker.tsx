@@ -286,7 +286,11 @@ function ResourcePicker({
     : (remote ? items : items.filter(matches)).map((item) => ({ id: item.id, item }))
   const filtered = needle !== "" || groupId !== ALL
 
+  /** Answers for a list that is no longer shown are dropped. */
+  const loads = React.useRef(0)
+
   function query(nextText: string, nextGroup: string, delay = 0) {
+    loads.current++
     setText(nextText)
     setGroupId(nextGroup)
     setMore({ busy: false })
@@ -298,12 +302,14 @@ function ResourcePicker({
 
   async function loadMore() {
     if (more.busy) return
+    const mine = ++loads.current
     setMore({ busy: true })
     appendedAt.current = items.length
     try {
       await onLoadMore?.()
-      setMore({ busy: false })
+      if (loads.current === mine) setMore({ busy: false })
     } catch (reason) {
+      if (loads.current !== mine) return
       appendedAt.current = null
       setMore({ busy: false, error: reason instanceof Error && reason.message ? reason.message : labels.loadMoreError })
     }

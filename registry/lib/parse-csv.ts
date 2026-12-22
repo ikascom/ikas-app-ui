@@ -1,7 +1,7 @@
 /** CSV to rows. No React here: `DataViewer` uses it to show a file, your server can use it to import the same file. */
 
 export type CsvResult = {
-  /** Every line, the header first. Blank lines in between stay, so a row keeps the number it has in the file. */
+  /** Every row, the header first. Blank lines in between stay, so row numbers match the file unless a quoted cell spans lines. */
   rows: string[][]
   separator: ";" | "," | "\t"
   /** Line where a quote opens and never closes, else null. Everything after it ends up in one cell. */

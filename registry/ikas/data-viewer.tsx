@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/ikas/empty-state"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
 
-/** A cell the merchant should look at. `rows[row][column]`, so row 0 is the header. */
+/** A cell the merchant should look at: `rows[row][column]`. Row 0 is the header; its issues are marked on the column name. */
 type DataIssue = {
   row: number
   column: number
@@ -379,8 +379,10 @@ function SheetGrid({ name, sheet, columns, records, find, hits, height, labels, 
   const sortBy = (column: number) => setSort((now) => (now?.column !== column ? { column, down: false } : now.down ? null : { column, down: true }))
 
   const value = rows[at.row]?.[at.column] ?? ""
-  const issue = byRow.get(at.row)?.get(at.column)
-  const issueCount = Array.from(byRow.values()).reduce((sum, row) => sum + row.size, 0)
+  const headerIssues = byRow.get(0)
+  const issue = byRow.get(at.row)?.get(at.column) ?? headerIssues?.get(at.column)
+  const bodyIssues = (issues ?? []).filter((item) => item.row > 0)
+  const issueCount = Array.from(byRow.values()).reduce((sum, row) => sum + row.size, 0) - (headerIssues?.size ?? 0)
   const selectedPlace = places.get(at.row) ?? -1
   const numberWidth = Math.max(48, String(rows.length).length * 9 + 18)
   const spacer = (count: number) =>
@@ -411,7 +413,7 @@ function SheetGrid({ name, sheet, columns, records, find, hits, height, labels, 
               color="amber"
               size="xs"
               onClick={() => {
-                goNext(issues ?? [])
+                goNext(bodyIssues)
                 grid.current?.focus({ preventScroll: true })
               }}
             >
@@ -453,7 +455,7 @@ function SheetGrid({ name, sheet, columns, records, find, hits, height, labels, 
                     scope="col"
                     aria-colindex={index + 2}
                     aria-sort={sorted ? (sort.down ? "descending" : "ascending") : "none"}
-                    className={cn("h-8 border-r border-b p-0 font-medium whitespace-nowrap", at.column === index ? "bg-accent" : "bg-muted")}
+                    className={cn("h-8 border-r border-b p-0 font-medium whitespace-nowrap", headerIssues?.has(index) ? "bg-warning-subtle text-warning-subtle-foreground" : at.column === index ? "bg-accent" : "bg-muted")}
                   >
                     <button
                       type="button"
@@ -465,6 +467,12 @@ function SheetGrid({ name, sheet, columns, records, find, hits, height, labels, 
                         <span aria-hidden className="font-normal text-muted-foreground">
                           {letter(index)}
                         </span>
+                      )}
+                      {headerIssues?.has(index) && (
+                        <>
+                          <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0" />
+                          <span className="sr-only">{headerIssues.get(index)}</span>
+                        </>
                       )}
                       <span className={cn("min-w-0 flex-1 truncate", column.numeric ? "text-right" : "text-left")}>{column.name}</span>
                       {/* Always takes its place, so a name never moves when its column is sorted. */}
@@ -974,7 +982,8 @@ type DataViewerProps = Omit<React.ComponentProps<"div">, "children"> & {
 function DataViewer({ file, loading = false, error, onRetry, actions, height = 560, labels: labelsProp, className, style, ...props }: DataViewerProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   // A new file starts over (selection, search, sort) even when it has the same name.
-  const content = !file ? null : file.kind === "sheet" ? file.sheets : file.text
+  // Told apart by what is in it, so rows built inline on every render are still the same file.
+  const content = !file ? "" : file.kind === "sheet" ? JSON.stringify(file.sheets.map(({ name, rows }) => [name, rows.length, rows[0], rows[1], rows[rows.length - 1]])) : file.text
   const [seen, setSeen] = React.useState({ content, turn: 0 })
   if (seen.content !== content) setSeen({ content, turn: seen.turn + 1 })
   const failed = !loading && Boolean(error)

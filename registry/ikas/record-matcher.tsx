@@ -527,7 +527,8 @@ function ProductSelect({ products, onSearch, value, onPick, disabled, labels, fo
     if (!onSearch) return
     const mine = ++run.current
     clearTimeout(timer.current)
-    setRemote((before) => ({ items: before.items, busy: true }))
+    // The old results go at once: a scanner sends Enter right after the code, and would pick one of them.
+    setRemote({ items: [], busy: true })
     timer.current = setTimeout(async () => {
       try {
         const items = await onSearch(query.trim())
