@@ -2520,6 +2520,9 @@
         "overlays"
       ],
       "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/confirm-morph",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "@ikas/animated-check",
         "@ikas/button",
@@ -2697,7 +2700,6 @@
         "@ikas/store-format",
         "@ikas/swap-text",
         "@ikas/switch",
-        "@ikas/tooltip",
         "@ikas/utils"
       ],
       "files": [
@@ -3683,6 +3685,34 @@
           "path": "registry/ikas/settings-layout.tsx",
           "type": "registry:component",
           "target": "@components/ikas/settings-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:component",
+      "title": "Slide Button",
+      "description": "Runs an irreversible action when a knob is slid to the end and released.",
+      "categories": [
+        "feedback",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/slide-button",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/alert-dialog",
+        "@ikas/animated-check",
+        "@ikas/motion",
+        "@ikas/spinner",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/slide-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/slide-button.tsx"
         }
       ]
     },

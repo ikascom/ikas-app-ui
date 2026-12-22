@@ -46,7 +46,9 @@ import OddsEditorFull from "./odds-editor/full"
 import OddsEditorNoWeight from "./odds-editor/no-weight"
 import PlanUsageBasic from "./plan-usage/basic"
 import PlanUsageFull from "./plan-usage/full"
+import PlanUsageGauge from "./plan-usage/gauge"
 import PlanUsageLoading from "./plan-usage/loading"
+import PlanUsageStatCards from "./plan-usage/stat-cards"
 import PriorityResolverBasic from "./priority-resolver/basic"
 import PriorityResolverEmpty from "./priority-resolver/empty"
 import PriorityResolverSinglePolicy from "./priority-resolver/single-policy"
@@ -108,7 +110,9 @@ export const appDataDemos = {
   "odds-editor/no-weight": OddsEditorNoWeight,
   "plan-usage/basic": PlanUsageBasic,
   "plan-usage/full": PlanUsageFull,
+  "plan-usage/gauge": PlanUsageGauge,
   "plan-usage/loading": PlanUsageLoading,
+  "plan-usage/stat-cards": PlanUsageStatCards,
   "priority-resolver/basic": PriorityResolverBasic,
   "priority-resolver/empty": PriorityResolverEmpty,
   "priority-resolver/single-policy": PriorityResolverSinglePolicy,

@@ -29,6 +29,10 @@ import ResourcePickerStates from "./resource-picker/states"
 import ScheduleFieldBasic from "./schedule-field/basic"
 import ScheduleFieldInvalid from "./schedule-field/invalid"
 import ScheduleFieldOpenEnded from "./schedule-field/open-ended"
+import SlideButtonBasic from "./slide-button/basic"
+import SlideButtonDisabled from "./slide-button/disabled"
+import SlideButtonGoLive from "./slide-button/go-live"
+import SlideButtonVariants from "./slide-button/variants"
 import SliderFields from "./slider/fields"
 import SliderMarks from "./slider/marks"
 import SliderRange from "./slider/range"
@@ -69,6 +73,10 @@ export const appBasicsDemos = {
   "schedule-field/basic": ScheduleFieldBasic,
   "schedule-field/invalid": ScheduleFieldInvalid,
   "schedule-field/open-ended": ScheduleFieldOpenEnded,
+  "slide-button/basic": SlideButtonBasic,
+  "slide-button/disabled": SlideButtonDisabled,
+  "slide-button/go-live": SlideButtonGoLive,
+  "slide-button/variants": SlideButtonVariants,
   "slider/fields": SliderFields,
   "slider/marks": SliderMarks,
   "slider/range": SliderRange,
