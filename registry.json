@@ -1154,6 +1154,23 @@
       ]
     },
     {
+      "name": "visitor-rules",
+      "type": "registry:lib",
+      "title": "Visitor Rules",
+      "description": "Type and one-sentence summary of storefront display rules, for client, server and script.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/display-rules",
+      "files": [
+        {
+          "path": "registry/lib/visitor-rules.ts",
+          "type": "registry:lib",
+          "target": "@lib/visitor-rules.ts"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -2824,6 +2841,32 @@
           "path": "registry/ikas/description-list.tsx",
           "type": "registry:component",
           "target": "@components/ikas/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "display-rules",
+      "type": "registry:component",
+      "title": "Display Rules",
+      "description": "Sets when, to whom, how often and where a storefront popup shows, in one sentence.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/display-rules",
+      "registryDependencies": [
+        "@ikas/collapse",
+        "@ikas/field",
+        "@ikas/segmented-control",
+        "@ikas/select",
+        "@ikas/slider",
+        "@ikas/utils",
+        "@ikas/visitor-rules"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/display-rules.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/display-rules.tsx"
         }
       ]
     },

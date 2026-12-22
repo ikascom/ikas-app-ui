@@ -1,5 +1,7 @@
 import type * as React from "react"
 
+import DisplayRulesBasic from "./display-rules/basic"
+import DisplayRulesList from "./display-rules/list"
 import DocumentDesignerBasic from "./document-designer/basic"
 import DocumentDesignerExportError from "./document-designer/export-error"
 import DocumentDesignerLabel from "./document-designer/label"
@@ -24,6 +26,8 @@ import TemplateEditorProblems from "./template-editor/problems"
 import TemplateEditorSms from "./template-editor/sms"
 
 export const appBuilderDemos = {
+  "display-rules/basic": DisplayRulesBasic,
+  "display-rules/list": DisplayRulesList,
   "document-designer/basic": DocumentDesignerBasic,
   "document-designer/export-error": DocumentDesignerExportError,
   "document-designer/label": DocumentDesignerLabel,
