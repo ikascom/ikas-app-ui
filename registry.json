@@ -2499,6 +2499,43 @@
       ]
     },
     {
+      "name": "campaign-studio",
+      "type": "registry:component",
+      "title": "Campaign Studio",
+      "description": "Popup editor: type on the popup itself, everything else in one small dock.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/campaign-studio",
+      "dependencies": [
+        "date-fns",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/campaign-content",
+        "@ikas/campaign-popup",
+        "@ikas/color-picker",
+        "@ikas/date-picker",
+        "@ikas/display-rules",
+        "@ikas/input",
+        "@ikas/popover",
+        "@ikas/segmented-control",
+        "@ikas/slider",
+        "@ikas/studio-kit",
+        "@ikas/tooltip",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/campaign-studio.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/campaign-studio.tsx"
+        }
+      ]
+    },
+    {
       "name": "change-review",
       "type": "registry:component",
       "title": "Change Review",

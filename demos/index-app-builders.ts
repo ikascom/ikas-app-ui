@@ -3,6 +3,9 @@ import type * as React from "react"
 import CampaignPopupChecks from "./campaign-popup/checks"
 import CampaignPopupLayouts from "./campaign-popup/layouts"
 import CampaignPopupTemplates from "./campaign-popup/templates"
+import CampaignStudioBasic from "./campaign-studio/basic"
+import CampaignStudioErrors from "./campaign-studio/errors"
+import CampaignStudioTemplates from "./campaign-studio/templates"
 import DisplayRulesBasic from "./display-rules/basic"
 import DisplayRulesList from "./display-rules/list"
 import DocumentDesignerBasic from "./document-designer/basic"
@@ -32,6 +35,9 @@ export const appBuilderDemos = {
   "campaign-popup/checks": CampaignPopupChecks,
   "campaign-popup/layouts": CampaignPopupLayouts,
   "campaign-popup/templates": CampaignPopupTemplates,
+  "campaign-studio/basic": CampaignStudioBasic,
+  "campaign-studio/errors": CampaignStudioErrors,
+  "campaign-studio/templates": CampaignStudioTemplates,
   "display-rules/basic": DisplayRulesBasic,
   "display-rules/list": DisplayRulesList,
   "document-designer/basic": DocumentDesignerBasic,

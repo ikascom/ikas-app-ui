@@ -218,6 +218,7 @@ const meta = {
   "display-rules": { description: "Sets when, to whom, how often and where a storefront popup shows, in one sentence.", categories: ["forms"] },
   "campaign-popup": { description: "Draws a storefront popup from campaign data for studios, lists, galleries and approvals.", categories: ["data-display"] },
   "studio-kit": { description: "Shared editor parts: undo history, typing on a design, fit to size, request errors.", categories: ["utilities"] },
+  "campaign-studio": { description: "Popup editor: type on the popup itself, everything else in one small dock.", categories: ["forms"] },
   "form-builder": { description: "Builds a product personalisation form with conditional questions and a working live preview.", categories: ["forms"] },
   "template-editor": { description: "Edits SMS and e-mail templates with variables, a live preview and SMS count.", categories: ["forms"] },
   "document-designer": { description: "Designs order receipts, packing slips and shipping labels, with an export dialog.", categories: ["layout", "forms"] },
