@@ -23,6 +23,9 @@ import SliderRange from "./slider/range"
 import VariableFieldBasic from "./variable-field/basic"
 import VariableFieldPreview from "./variable-field/preview"
 import VariableFieldUnknown from "./variable-field/unknown"
+import WeeklyHoursBasic from "./weekly-hours/basic"
+import WeeklyHoursClosed from "./weekly-hours/closed"
+import WeeklyHoursConflict from "./weekly-hours/conflict"
 
 export const appBasicsDemos = {
   "change-review/partial-failure": ChangeReviewPartialFailure,
@@ -48,4 +51,7 @@ export const appBasicsDemos = {
   "variable-field/basic": VariableFieldBasic,
   "variable-field/preview": VariableFieldPreview,
   "variable-field/unknown": VariableFieldUnknown,
+  "weekly-hours/basic": WeeklyHoursBasic,
+  "weekly-hours/closed": WeeklyHoursClosed,
+  "weekly-hours/conflict": WeeklyHoursConflict,
 } satisfies Record<string, () => React.ReactNode>

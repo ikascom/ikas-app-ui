@@ -3130,6 +3130,33 @@
       ]
     },
     {
+      "name": "weekly-hours",
+      "type": "registry:component",
+      "title": "Weekly Hours",
+      "description": "Opening hours by weekday with breaks, copy to other days and a weekly total.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/weekly-hours",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/input",
+        "@ikas/switch",
+        "@ikas/tooltip",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/weekly-hours.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/weekly-hours.tsx"
+        }
+      ]
+    },
+    {
       "name": "use-delayed-loading",
       "type": "registry:hook",
       "title": "Use Delayed Loading",
