@@ -3614,6 +3614,35 @@
       ]
     },
     {
+      "name": "run-history",
+      "type": "registry:component",
+      "title": "Run History",
+      "description": "Who went through an automation, where each one stopped, and a retry.",
+      "categories": [
+        "data-display",
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/run-history",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/run-history.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/run-history.tsx"
+        }
+      ]
+    },
+    {
       "name": "schedule-field",
       "type": "registry:component",
       "title": "Schedule Field",

@@ -210,6 +210,7 @@ const meta = {
   "editor-layout": { description: "Settings beside a sticky live preview, with a switch on narrow widths.", categories: ["layout"] },
   "slide-button": { description: "Runs an irreversible action when a knob is slid to the end and released.", categories: ["feedback", "forms"] },
   "rule-builder": { description: "And/or conditions with a plain-sentence summary and a count of matching records.", categories: ["forms"] },
+  "run-history": { description: "Who went through an automation, where each one stopped, and a retry.", categories: ["data-display", "feedback"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },
