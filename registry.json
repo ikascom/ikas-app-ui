@@ -2920,6 +2920,37 @@
       ]
     },
     {
+      "name": "gallery-layout",
+      "type": "registry:component",
+      "title": "Gallery Layout",
+      "description": "Start screen of ready designs with group filters, live previews and a blank option.",
+      "categories": [
+        "layout"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/gallery-layout",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/spinner",
+        "@ikas/store-format",
+        "@ikas/utils",
+        "@ikas/widget-sketch"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/gallery-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/gallery-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "health-check",
       "type": "registry:component",
       "title": "Health Check",
