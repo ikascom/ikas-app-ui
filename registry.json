@@ -3282,6 +3282,39 @@
       ]
     },
     {
+      "name": "record-matcher",
+      "type": "registry:component",
+      "title": "Record Matcher",
+      "description": "Matches a marketplace's products with the store's, one decision at a time, with undo.",
+      "categories": [
+        "data-display",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/record-matcher",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/combobox",
+        "@ikas/empty-state",
+        "@ikas/media-thumb",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/record-matcher.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/record-matcher.tsx"
+        }
+      ]
+    },
+    {
       "name": "record-table",
       "type": "registry:component",
       "title": "Record Table",

@@ -48,6 +48,9 @@ import ProfitBreakdownBasic from "./profit-breakdown/basic"
 import ProfitBreakdownError from "./profit-breakdown/error"
 import ProfitBreakdownLoss from "./profit-breakdown/loss"
 import ProfitBreakdownNoSales from "./profit-breakdown/no-sales"
+import RecordMatcherBasic from "./record-matcher/basic"
+import RecordMatcherServerSearch from "./record-matcher/server-search"
+import RecordMatcherStates from "./record-matcher/states"
 import TierEditorBasic from "./tier-editor/basic"
 import TierEditorEmpty from "./tier-editor/empty"
 import TierEditorProblems from "./tier-editor/problems"
@@ -101,6 +104,9 @@ export const appDataDemos = {
   "profit-breakdown/error": ProfitBreakdownError,
   "profit-breakdown/loss": ProfitBreakdownLoss,
   "profit-breakdown/no-sales": ProfitBreakdownNoSales,
+  "record-matcher/basic": RecordMatcherBasic,
+  "record-matcher/server-search": RecordMatcherServerSearch,
+  "record-matcher/states": RecordMatcherStates,
   "tier-editor/basic": TierEditorBasic,
   "tier-editor/empty": TierEditorEmpty,
   "tier-editor/problems": TierEditorProblems,

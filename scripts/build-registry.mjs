@@ -172,6 +172,7 @@ const meta = {
   "hold-button": { description: "Button that runs an irreversible action only after an unbroken 1.2 second press.", categories: ["feedback", "forms"] },
   "connection-card": { description: "Credentials for an outside service, tested before saving, with retest and disconnect.", categories: ["forms", "data-display"] },
   "activity-timeline": { description: "Log of what happened, when and by whom, grouped by day with repeats counted.", categories: ["data-display"] },
+  "record-matcher": { description: "Matches a marketplace's products with the store's, one decision at a time, with undo.", categories: ["data-display", "forms"] },
   "first-sync": { description: "First screen after install: store data arriving per source, tasks meanwhile, failed sources with retry.", categories: ["feedback"] },
   "plan-usage": { description: "Usage against the plan limit, what happens at the limit, and switching plans.", categories: ["data-display"] },
   "job-monitor": { description: "Bulk job progress: plan limit before the start, time left, stop, resume, failures by reason.", categories: ["feedback"] },
