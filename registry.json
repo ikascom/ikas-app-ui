@@ -915,6 +915,26 @@
       ]
     },
     {
+      "name": "flow-logic",
+      "type": "registry:lib",
+      "title": "Flow Logic",
+      "description": "Follows a record through a branching flow and lists what is still missing.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/flow-canvas",
+      "registryDependencies": [
+        "@ikas/rule-logic"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/flow-logic.ts",
+          "type": "registry:lib",
+          "target": "@lib/flow-logic.ts"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "Motion",
@@ -2959,6 +2979,47 @@
           "path": "registry/ikas/first-sync.tsx",
           "type": "registry:component",
           "target": "@components/ikas/first-sync.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow-canvas",
+      "type": "registry:component",
+      "title": "Flow Canvas",
+      "description": "Automation builder on a canvas: steps, branches, trying a customer, publishing.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/flow-canvas",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/dropdown-menu",
+        "@ikas/field",
+        "@ikas/flow-logic",
+        "@ikas/input",
+        "@ikas/motion",
+        "@ikas/number-stepper",
+        "@ikas/rule-builder",
+        "@ikas/rule-logic",
+        "@ikas/run-history",
+        "@ikas/segmented-control",
+        "@ikas/select",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/switch",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/flow-canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/flow-canvas.tsx"
         }
       ]
     },
