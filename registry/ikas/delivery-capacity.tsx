@@ -148,7 +148,7 @@ function DeliveryCapacity({ days, onDaysChange, step = 1, maxCapacity = 500, loa
         )}
       </div>
 
-      {/* More days than fit scroll here, not on the page. The padding keeps the outline of the picked day inside. */}
+      {/* More days than fit scroll here, not on the page. The padding keeps the focus ring inside. */}
       <div className="-mx-1 overflow-x-auto p-1">
         <RadioGroupPrimitive.Root aria-label={labels.days} value={day.date} onValueChange={setPicked} className="grid auto-cols-[minmax(max-content,1fr)] grid-flow-col gap-1 @md:gap-2">
           {ordered.map((item) => {
@@ -160,7 +160,7 @@ function DeliveryCapacity({ days, onDaysChange, step = 1, maxCapacity = 500, loa
                   <RadioGroupPrimitive.Item
                     value={item.date}
                     aria-label={labels.day(fullDay.format(asDate(item.date)), item.booked, item.capacity, state(item))}
-                    className="flex min-w-11 flex-col items-center gap-2 rounded-lg px-1 pt-3 pb-2.5 transition-[background-color,box-shadow] duration-150 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/40 aria-checked:bg-card aria-checked:shadow-[0_0_0_2px_var(--foreground)] motion-reduce:transition-none"
+                    className="group/day flex min-w-11 flex-col items-center gap-2 rounded-lg px-1 pt-3 pb-2.5 transition-[background-color] duration-150 outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/40 aria-checked:bg-muted motion-reduce:transition-none"
                   >
                     <span className="flex h-32 w-full max-w-10 items-end px-1 @md:px-0">
                       {/* The outline is what fits that day, the fill is what is booked. */}
@@ -174,8 +174,8 @@ function DeliveryCapacity({ days, onDaysChange, step = 1, maxCapacity = 500, loa
                         />
                       </span>
                     </span>
-                    <span className="flex max-w-full flex-col items-center">
-                      <span className="text-sm font-medium whitespace-nowrap">
+                    <span className="flex max-w-full flex-col items-center gap-0.5">
+                      <span className="-mx-1 rounded-md px-1 text-sm leading-5.5 font-medium whitespace-nowrap transition-colors duration-150 group-aria-checked/day:bg-foreground group-aria-checked/day:text-background motion-reduce:transition-none">
                         {asDate(item.date).getUTCDate()} {shortDay.format(asDate(item.date))}
                       </span>
                       <span className={cn("text-xs whitespace-nowrap", full ? "text-warning-subtle-foreground" : "text-muted-foreground")}>{state(item)}</span>
