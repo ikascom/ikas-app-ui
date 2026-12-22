@@ -109,7 +109,7 @@ function HoldButton({ label, icon, pendingLabel, doneLabel, consequence, onConfi
 
   async function commit() {
     // The dialog can still be clicked while it closes.
-    if (running.current) return
+    if (running.current || disabled) return
     running.current = true
     setPhase("pending")
     setNotice(pendingLabel)
@@ -322,6 +322,7 @@ function HoldButton({ label, icon, pendingLabel, doneLabel, consequence, onConfi
           <AlertDialogFooter>
             <AlertDialogCancel>{text.cancel}</AlertDialogCancel>
             <AlertDialogAction
+              disabled={disabled || busy}
               color="red"
               onClick={() => {
                 paint("full")

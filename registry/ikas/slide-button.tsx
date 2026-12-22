@@ -347,7 +347,7 @@ function SlideButton({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{text.cancel}</AlertDialogCancel>
-            <AlertDialogAction color={color} onClick={() => void commit()}>
+            <AlertDialogAction disabled={disabled || busy} color={color} onClick={() => void commit()}>
               {label}
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -98,9 +98,10 @@ function AmountInput({ value, max, onAmount, onBlur, ...props }: AmountInputProp
       inputMode="decimal"
       value={draft ?? (value ? String(value).replace(".", ",") : "")}
       onChange={(event) => {
-        const text = event.target.value.replace(/[^\d.,]/g, "")
+        const text = event.target.value
         setDraft(text)
-        onAmount(Math.min(max, parseAmount(text) ?? 0))
+        const parsed = parseAmount(text)
+        onAmount(parsed !== null && parsed <= max ? parsed : 0)
       }}
       onBlur={(event) => {
         setDraft(null)

@@ -10,6 +10,33 @@ export type CsvResult = {
 
 const csvSeparators = [";", ",", "\t"] as const
 
+/** Count separators in the first nonblank record, including headers that span physical lines. */
+function detectSeparator(text: string, at: number): CsvResult["separator"] {
+  const counts = { ";": 0, ",": 0, "\t": 0 }
+  let quoted = false
+  let start = true
+  let blank = true
+  for (; at < text.length; at++) {
+    const sign = text[at]
+    if (quoted) {
+      if (sign === '"' && text[at + 1] === '"') at++
+      else if (sign === '"') quoted = false
+    } else if (sign === "\r" || sign === "\n") {
+      if (!blank) break
+      counts["\t"] = 0
+    } else if (sign === ";" || sign === "," || sign === "\t") {
+      counts[sign]++
+      if (sign !== "\t") blank = false
+      start = true
+    } else if (sign.trim()) {
+      quoted = start && sign === '"'
+      start = false
+      blank = false
+    }
+  }
+  return csvSeparators.reduce((best, sign) => counts[sign] > counts[best] ? sign : best)
+}
+
 /** Reads CSV text: semicolon, comma or tab, quoted cells, a BOM, any line ending and Excel's `sep=` line. */
 export function parseCsv(text: string): CsvResult {
   let at = text.charCodeAt(0) === 0xfeff ? 1 : 0
@@ -21,10 +48,7 @@ export function parseCsv(text: string): CsvResult {
     at += hint[0].length
     line = 2
   } else {
-    // The sign used most in the first line that has text, quoted cells left out.
-    const head = /[^\r\n]*\S[^\r\n]*/.exec(text.slice(at, at + 20_000))?.[0].replace(/"(?:[^"]|"")*"/g, "") ?? ""
-    const count = (sign: string) => head.split(sign).length - 1
-    separator = csvSeparators.reduce((best, sign) => (count(sign) > count(best) ? sign : best))
+    separator = detectSeparator(text, at)
   }
 
   const rows: string[][] = []

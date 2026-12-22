@@ -27,7 +27,8 @@ export const scheduleStates: Record<ScheduleState, { label: string; status: Sche
  * own logic. Before publishing refuse both "invalid" and "ended".
  */
 export function scheduleStatus({ start, end }: Schedule, now: Date): { state: ScheduleState; label: string; status: ScheduleTone } {
-  const state: ScheduleState = start && end && end <= start ? "invalid" : end && end <= now ? "ended" : start && start > now ? "scheduled" : "live"
+  const invalid = [start, end, now].some((date) => date !== null && !Number.isFinite(date.getTime()))
+  const state: ScheduleState = invalid || (start && end && end <= start) ? "invalid" : end && end <= now ? "ended" : start && start > now ? "scheduled" : "live"
   return { state, ...scheduleStates[state] }
 }
 
@@ -44,6 +45,7 @@ function duration(ms: number) {
 
 /** A schedule as one sentence, for lists and confirmations. Uses the time zone of the machine it runs on. */
 export function describeSchedule({ start, end }: Schedule, now: Date) {
+  if (scheduleStatus({ start, end }, now).state === "invalid") return scheduleStates.invalid.label
   // The year is written only when the day and month alone could mean another year.
   const stamp = (date: Date) => format(date, Math.abs(date.getTime() - now.getTime()) < 300 * DAY ? "d MMMM HH:mm" : "d MMMM yyyy HH:mm", { locale: tr })
   const from = start ?? now

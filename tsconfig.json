@@ -29,6 +29,9 @@
     }
   },
   "include": [
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "vitest.config.ts",
     "registry/**/*.ts",
     "registry/**/*.tsx",
     "demos/**/*.ts",

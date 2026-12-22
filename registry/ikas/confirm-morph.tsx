@@ -169,13 +169,17 @@ function ConfirmMorph({
   }, [phase])
 
   async function run() {
-    if (phase === "pending") return
+    if (disabled || phase === "pending") return
     setPhase("pending")
     setSlow(false)
     const timer = window.setTimeout(() => alive.current && setSlow(true), SPINNER_DELAY)
     try {
       await onConfirm()
-      if (!alive.current) return
+      // The owner still needs the success notification if it closed during the request.
+      if (!alive.current) {
+        finish.current?.()
+        return
+      }
       setPhase("done")
       owed.current = true
       window.setTimeout(() => {
@@ -327,6 +331,7 @@ function ConfirmMorph({
                         ? "[--c-fg:var(--destructive)] [--c:var(--destructive-foreground)] focus-visible:ring-destructive-foreground/50"
                         : "[--c-fg:var(--primary)] [--c:var(--primary-foreground)] focus-visible:ring-primary-foreground/50"
                     }
+                    disabled={disabled}
                     onClick={(event) => event.detail <= 1 && void run()}
                   >
                     {view === "error" ? retryLabel : confirmLabel}

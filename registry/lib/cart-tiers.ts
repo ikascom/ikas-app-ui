@@ -25,8 +25,11 @@ export function rewardText(tier: Tier) {
 /** Lowest first; tiers without an amount wait at the end. */
 export const sortTiers = (tiers: Tier[]) => [...tiers].sort((a, b) => (a.threshold || Infinity) - (b.threshold || Infinity) || 0)
 
-/** Has an amount and, for a discount, a rate. */
-export const isCompleteTier = (tier: Tier) => tier.threshold > 0 && (tier.reward !== "percent" || (tier.percent ?? 0) > 0)
+const validAmount = (amount: number) => Number.isFinite(amount) && amount > 0
+const validRate = (tier: Tier) => tier.reward !== "percent" || (tier.percent !== undefined && tier.percent > 0 && tier.percent <= 100)
+
+/** Has an amount and, for a discount, a valid rate. */
+export const isCompleteTier = (tier: Tier) => validAmount(tier.threshold) && validRate(tier)
 
 export type TierProgress = {
   /** Tiers the cart has passed, lowest first. */
@@ -55,9 +58,9 @@ export function tierProgress(tiers: Tier[], total: number): TierProgress {
 
 /** What is wrong with one tier, null when nothing is. */
 export function tierProblem(tiers: Tier[], tier: Tier): TierProblem | null {
-  if (!(tier.threshold > 0)) return "threshold"
+  if (!validAmount(tier.threshold)) return "threshold"
   if (tiers.some((other) => other.id !== tier.id && other.threshold === tier.threshold)) return "duplicate"
-  return tier.reward === "percent" && !(tier.percent && tier.percent > 0 && tier.percent <= 100) ? "percent" : null
+  return validRate(tier) ? null : "percent"
 }
 
 /** False while an amount is missing or used twice, or a discount has no rate. Check it before saving. */

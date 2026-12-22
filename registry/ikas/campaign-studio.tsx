@@ -249,6 +249,8 @@ function CampaignStudio({
   const history = useStudioHistory({ value, initial: defaultValue, onValueChange })
   const saving = useStudioAction()
   const uploading = useStudioAction(history.session)
+  // Never reuse a removed block's id: an earlier upload can still finish or be retried.
+  const issued = React.useRef(new Set<string>())
   // What runs later calls the handlers of that moment, not the ones of the render it started in.
   const handlers = React.useRef({ onSave })
   React.useLayoutEffect(() => {
@@ -287,7 +289,8 @@ function CampaignStudio({
 
   function insert(kind: CampaignBlockKind, from?: CampaignBlock) {
     let count = blocks.length + 1
-    while (blocks.some((block) => block.id === `oge-${count}`)) count++
+    while (issued.current.has(`oge-${count}`) || blocks.some((block) => block.id === `oge-${count}`)) count++
+    issued.current.add(`oge-${count}`)
     const { text, size } = campaignBlocks[kind]
     const block: CampaignBlock = from ? { ...from, id: `oge-${count}` } : { text, size, ...newBlocks?.[kind], id: `oge-${count}`, kind }
     const at = from ? blocks.indexOf(from) + 1 : blocks.length
@@ -320,6 +323,7 @@ function CampaignStudio({
   function upload(id: string, file: File) {
     if (!onImageUpload) return
     const record = history.track()
+    issued.current.add(id)
     uploading.run(async () => {
       const image = await onImageUpload(file)
       // Another record is open by now, or the part is gone: this picture has no place here.

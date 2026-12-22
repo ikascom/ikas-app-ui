@@ -4,7 +4,7 @@ import * as React from "react"
 import { ArrowLeftRightIcon, CheckIcon, MinusIcon, PlusIcon, XIcon } from "lucide-react"
 
 import { conditionProblem, describeRule, ruleParts, ruleValueText, ruleWords, testCondition, testRule, type RuleCondition, type RuleField, type RuleGroup, type RuleOperator, type RuleRecord, type RuleWords } from "@/lib/rule-logic"
-import { formatCount } from "@/lib/store-format"
+import { formatCount, parseAmount } from "@/lib/store-format"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -106,21 +106,9 @@ function startCondition(id: string, field: RuleField): RuleCondition {
 /** Only called from events. */
 const newId = () => `yeni-${Math.random().toString(36).slice(2, 10)}`
 
-/**
- * A typed or pasted amount as a plain number with at most two decimals. A comma starts the decimals. So does a point,
- * unless three digits follow it: "1.500" is one thousand five hundred, "499.90" comes from another keyboard.
- */
-function parseAmount(text: string) {
-  const clean = text.replace(/[^\d.,]/g, "")
-  const [comma, point] = [clean.lastIndexOf(","), clean.lastIndexOf(".")]
-  const single = (sign: string) => clean.indexOf(sign) === clean.lastIndexOf(sign)
-  let at = -1
-  if (comma >= 0 && point >= 0) at = Math.max(comma, point)
-  else if (comma >= 0) at = single(",") ? comma : -1
-  else if (point >= 0 && single(".") && (clean.length - point !== 4 || Number(clean.slice(0, point)) === 0)) at = point
-  const whole = (at < 0 ? clean : clean.slice(0, at)).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 9)
-  const decimals = at < 0 ? "" : clean.slice(at + 1).replace(/\D/g, "").slice(0, 2).replace(/0+$/, "")
-  return whole || decimals ? `${whole || 0}${decimals && `.${decimals}`}` : ""
+function ruleAmount(text: string) {
+  const amount = parseAmount(text)
+  return amount === null || amount >= 1_000_000_000 ? "" : String(amount)
 }
 
 /** What every row needs, whatever its depth. */
@@ -488,7 +476,7 @@ function AmountInput({ label, errorId, money, value, onChange }: AmountInputProp
   /** What is being typed: "499," is not a number yet, and must not lose its comma. */
   const [draft, setDraft] = React.useState("")
   const [whole, decimals] = value.split(".")
-  const text = draft && parseAmount(draft) === value ? draft : decimals ? `${whole},${money ? decimals.padEnd(2, "0") : decimals}` : value
+  const text = draft && ruleAmount(draft) === value ? draft : decimals ? `${whole},${money ? decimals.padEnd(2, "0") : decimals}` : value
 
   return (
     <input
@@ -499,13 +487,13 @@ function AmountInput({ label, errorId, money, value, onChange }: AmountInputProp
       autoComplete="off"
       value={text}
       onChange={(event) => {
-        const typed = event.target.value.replace(/[^\d.,]/g, "").slice(0, 14)
+        const typed = event.target.value
         setDraft(typed)
-        onChange(parseAmount(typed))
+        onChange(ruleAmount(typed))
       }}
       onBlur={() => setDraft("")}
       // ch fits digits exactly; `size` counts average letters.
-      style={{ width: `${Math.max(1, text.length) + 0.4}ch` }}
+      style={{ width: `${Math.min(16, Math.max(1, text.length)) + 0.4}ch` }}
       className="bg-transparent outline-none"
     />
   )

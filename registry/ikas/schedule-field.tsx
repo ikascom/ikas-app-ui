@@ -117,15 +117,17 @@ function ScheduleField({ value, onValueChange, published = true, now, labels: la
   const live = useInBrowser()
   // A date the merchant already set comes back when they switch away and return.
   const last = React.useRef<Schedule>({ start: null, end: null })
-  const from = value.start ?? now
+  const broken = (date: Date | null) => date !== null && !Number.isFinite(date.getTime())
+  const unreadable = broken(value.start) || broken(value.end) || broken(now)
+  const from = value.start && !broken(value.start) ? value.start : now
   const { state, status } = scheduleStatus(value, now)
   const waiting = !published && state === "live"
-  const error = state === "invalid" ? labels.endBeforeStart : !value.start && state === "ended" ? labels.endInPast : null
+  const error = unreadable ? labels.states.invalid : state === "invalid" ? labels.endBeforeStart : !value.start && state === "ended" ? labels.endInPast : null
 
   function setMode(edge: "start" | "end", mode: "open" | "date") {
     if ((value[edge] ? "date" : "open") === mode) return
     if (mode === "open") {
-      last.current = { ...last.current, [edge]: value[edge] }
+      last.current = { ...last.current, [edge]: broken(value[edge]) ? null : value[edge] }
       return onValueChange({ ...value, [edge]: null })
     }
     const earlier = last.current[edge]
@@ -136,7 +138,7 @@ function ScheduleField({ value, onValueChange, published = true, now, labels: la
     <div data-slot="schedule-field" data-state={state} role="group" className={cn("@container flex w-full flex-col gap-4", className)} {...props}>
       {(["start", "end"] as const).map((edge) => {
         const current = value[edge]
-        const invalid = edge === "end" && error !== null
+        const invalid = unreadable ? broken(current) : edge === "end" && error !== null
         return (
           <div key={edge} role="group" aria-label={labels[edge]} aria-describedby={invalid ? summaryId : undefined} className="flex flex-col gap-2 @md:grid @md:grid-cols-[5rem_1fr] @md:gap-3">
             <span aria-hidden className="flex items-center text-sm font-medium @md:h-9">
@@ -154,12 +156,12 @@ function ScheduleField({ value, onValueChange, published = true, now, labels: la
                 ]}
               />
               {current && !live && <div className="h-9" />}
-              {current && live && (
+              {current && live && !broken(current) && (
                 <Moment
                   value={current}
                   onValueChange={(next) => onValueChange({ ...value, [edge]: next })}
                   timeLabel={labels.time(labels[edge])}
-                  minDate={edge === "end" ? from : undefined}
+                  minDate={edge === "end" && !broken(from) ? from : undefined}
                   invalid={invalid}
                   errorId={invalid ? summaryId : undefined}
                 />

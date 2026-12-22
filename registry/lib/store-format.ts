@@ -14,16 +14,23 @@ export function formatMoney(value: number, currency = "TRY", locale = "tr-TR") {
 }
 
 /**
- * Reads what a merchant typed or pasted: "499,90", "1.500,00", "1.500" and "499.90". Null when there is no number.
- * Never strip the signs by hand: "499,90" would become 49990.
+ * Non-negative amounts with up to two decimals. A single thousands group uses the Turkish separator
+ * ("1.500"); English grouping is unambiguous with decimals ("1,500.00") or multiple groups.
+ * Reject malformed numbers instead of guessing a different cart threshold.
  */
-export function parseAmount(text: string) {
-  const clean = text.replace(/[^\d.,]/g, "")
-  if (!/\d/.test(clean)) return null
-  // A single dot before one or two last digits is a decimal point; any other dot groups thousands.
-  const plain = clean.includes(",") ? clean.replace(/\./g, "").replace(",", ".") : /^\d+\.\d{0,2}$/.test(clean) ? clean : clean.replace(/\./g, "")
-  const value = Number.parseFloat(plain)
-  return Number.isFinite(value) ? Math.round(value * 100) / 100 : null
+export function parseAmount(text: string): number | null {
+  const clean = text.trim().replace(/^\p{Sc}\s*|\s*\p{Sc}$/gu, "")
+  let plain: string
+  if (/^[1-9]\d{0,2}(?:\.\d{3})+(?:,\d{0,2})?$/.test(clean)) {
+    plain = clean.replace(/\./g, "").replace(",", ".")
+  } else if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{0,2})?$/.test(clean) && (clean.includes(".") || clean.split(",").length > 2)) {
+    plain = clean.replace(/,/g, "")
+  } else if (/^(?:\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(clean)) {
+    plain = clean.replace(",", ".")
+  } else return null
+
+  const value = Number(plain)
+  return value <= Number.MAX_SAFE_INTEGER / 100 ? value : null
 }
 
 /** "1.240" */

@@ -427,7 +427,7 @@ function PublishPanel({ entry: { campaign, schedule: planned }, onClose, onPubli
   const { state } = scheduleStatus(schedule, now)
   const later = state === "scheduled"
   // In your app the server runs the same check again and refuses what is blocked.
-  const checks = checkCampaign(campaign)
+  const checks = checkCampaign(campaign, schedule.start && schedule.start > now ? schedule.start : now)
   const warnings = checks.filter((check) => !check.ok && !check.blocking).length
   const blocked = checks.some((check) => !check.ok && check.blocking) || state === "invalid" || state === "ended"
 

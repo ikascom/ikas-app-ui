@@ -72,6 +72,7 @@ Source files import each other through the aliases every shadcn project has.
 Run these in order; each must pass.
 
 ```sh
+pnpm test                # helper and component regressions (Node and jsdom)
 pnpm lint
 pnpm typecheck
 pnpm check:content

@@ -298,13 +298,15 @@ function EmailEditor({
   const { narrow, touch } = useStudioSize(root)
   const focusNext = useFocusNext(root)
   const history = useStudioHistory({ value, initial: defaultValue, onValueChange })
-  const saving = useStudioAction()
+  const saving = useStudioAction(history.session)
   const sending = useStudioAction()
   const uploading = useStudioAction(history.session)
+  // Never reuse a removed block's id: an earlier upload can still finish or be retried.
+  const issued = React.useRef(new Set<string>())
   // What runs later calls the handlers of that moment, not the ones of the render it started in.
-  const handlers = React.useRef({ onSave, onSendTest })
+  const handlers = React.useRef({ onSendTest })
   React.useLayoutEffect(() => {
-    handlers.current = { onSave, onSendTest }
+    handlers.current = { onSendTest }
   })
   const [selected, setSelected] = React.useState<string | null>(null)
   const [personId, setPersonId] = React.useState<string | null>(null)
@@ -351,7 +353,8 @@ function EmailEditor({
 
   function insert(at: number, kind: CampaignBlockKind, from?: CampaignBlock) {
     let count = blocks.length + 1
-    while (blocks.some((block) => block.id === `oge-${count}`)) count++
+    while (issued.current.has(`oge-${count}`) || blocks.some((block) => block.id === `oge-${count}`)) count++
+    issued.current.add(`oge-${count}`)
     const { text, size } = campaignBlocks[kind]
     const block: CampaignBlock = from ? { ...from, id: `oge-${count}` } : { text, size: kind === "title" ? 28 : size, ...newBlocks?.[kind], id: `oge-${count}`, kind }
     update({ blocks: [...blocks.slice(0, at), block, ...blocks.slice(at)] })
@@ -390,6 +393,7 @@ function EmailEditor({
   function upload(id: string, file: File) {
     if (!onImageUpload) return
     const record = history.track()
+    issued.current.add(id)
     uploading.run(async () => {
       const image = await onImageUpload(file)
       // Another record is open by now, or the part is gone: this picture has no place here.
@@ -414,12 +418,7 @@ function EmailEditor({
       focusNext("[data-checks]")
       return
     }
-    const [record, value] = [history.track(), history.latest()]
-    // A retry sends what is on screen now; after a switch it still belongs to the e-mail it was pressed on.
-    saving.run(async () => {
-      const now = record()
-      await (now ? handlers.current.onSave?.(now) : onSave(value))
-    })
+    saving.run(() => onSave(history.latest()))
   }
 
   const overview = (
@@ -655,7 +654,8 @@ function EmailEditor({
           </Button>
         )}
       </div>
-      <StudioError action={saving} title={labels.saveFailed} className="border-b p-3" />
+      {/* Re-enter validation with the current record, variables and recipient on every retry. */}
+      <StudioError action={{ ...saving, retry: save }} title={labels.saveFailed} className="border-b p-3" />
       <StudioError action={sending} title={labels.sendFailed} className="border-b p-3" />
       <StudioError action={uploading} title={labels.uploadFailed} className="border-b p-3" />
 
