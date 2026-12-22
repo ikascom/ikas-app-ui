@@ -355,13 +355,14 @@ function CampaignStudio({
       {...props}
     >
       <div className="flex min-h-13 items-center gap-1 border-b px-3 py-2">
-        <Input aria-label={labels.name} value={campaign.name} onChange={(event) => update({ name: event.target.value }, "name")} onBlur={history.seal} className="mr-auto h-8 max-w-64 min-w-0 flex-1 border-transparent bg-transparent px-2 font-medium shadow-none dark:bg-transparent" />
+        <Input aria-label={labels.name} value={campaign.name} onChange={(event) => update({ name: event.target.value }, "name")} onBlur={history.seal} className="mr-auto h-8 max-w-64 min-w-0 flex-1 border-transparent bg-transparent px-2 font-medium text-ellipsis shadow-none dark:bg-transparent" />
         <HistoryButtons history={history} undoLabel={labels.undo} redoLabel={labels.redo} />
         {(actions || onSave) && (
           <div className="ml-1 flex shrink-0 items-center gap-2">
             {actions}
             {onSave && (
-              <Button type="button" size="sm" loading={saving.pending} onClick={save}>
+              /* Next to your own action, usually publishing, saving steps back: one solid button at a time. */
+              <Button type="button" size="sm" variant={actions ? "outline" : "solid"} className={cn(actions && "order-first")} loading={saving.pending} onClick={save}>
                 {labels.save}
               </Button>
             )}
