@@ -3643,6 +3643,29 @@
       ]
     },
     {
+      "name": "settings-layout",
+      "type": "registry:component",
+      "title": "Settings Layout",
+      "description": "Long settings page with a menu that follows scroll and counts unsaved changes.",
+      "categories": [
+        "layout",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/settings-layout",
+      "registryDependencies": [
+        "@ikas/card",
+        "@ikas/motion",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/settings-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/settings-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "sortable-stack",
       "type": "registry:component",
       "title": "Sortable Stack",

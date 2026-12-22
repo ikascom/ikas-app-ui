@@ -9,6 +9,9 @@ import GalleryLayoutOpening from "./gallery-layout/opening"
 import GalleryLayoutWidgets from "./gallery-layout/widgets"
 import ReportLayoutRequestError from "./report-layout/request-error"
 import ReportLayoutSales from "./report-layout/sales"
+import SettingsLayoutLoading from "./settings-layout/loading"
+import SettingsLayoutPageScroll from "./settings-layout/page-scroll"
+import SettingsLayoutReminders from "./settings-layout/reminders"
 import SplitLayoutEmpty from "./split-layout/empty"
 import SplitLayoutLoading from "./split-layout/loading"
 import SplitLayoutQuestions from "./split-layout/questions"
@@ -29,6 +32,9 @@ export const appLayoutDemos = {
   "gallery-layout/widgets": GalleryLayoutWidgets,
   "report-layout/request-error": ReportLayoutRequestError,
   "report-layout/sales": ReportLayoutSales,
+  "settings-layout/loading": SettingsLayoutLoading,
+  "settings-layout/page-scroll": SettingsLayoutPageScroll,
+  "settings-layout/reminders": SettingsLayoutReminders,
   "split-layout/empty": SplitLayoutEmpty,
   "split-layout/loading": SplitLayoutLoading,
   "split-layout/questions": SplitLayoutQuestions,

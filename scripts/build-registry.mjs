@@ -196,6 +196,7 @@ const meta = {
   "report-layout": { description: "Many reports in one frame: navigation beside content that keeps its place.", categories: ["layout", "charts"] },
   "widget-sketch": { description: "Skeleton drawings of storefront widgets, composed from parts, with a short motion.", categories: ["data-display", "motion"] },
   "gallery-layout": { description: "Start screen of ready designs with group filters, live previews and a blank option.", categories: ["layout"] },
+  "settings-layout": { description: "Long settings page with a menu that follows scroll and counts unsaved changes.", categories: ["layout", "forms"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },
