@@ -1027,6 +1027,23 @@
       ]
     },
     {
+      "name": "sms-length",
+      "type": "registry:lib",
+      "title": "Sms Length",
+      "description": "Counts how many SMS a text is billed as, with Turkish letters.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/template-editor",
+      "files": [
+        {
+          "path": "registry/lib/sms-length.ts",
+          "type": "registry:lib",
+          "target": "@lib/sms-length.ts"
+        }
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:lib",
       "title": "Status",
@@ -4080,6 +4097,31 @@
           "path": "registry/ikas/swap-text.tsx",
           "type": "registry:component",
           "target": "@components/ikas/swap-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "template-editor",
+      "type": "registry:component",
+      "title": "Template Editor",
+      "description": "Edits SMS and e-mail templates with variables, a live preview and SMS count.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/template-editor",
+      "registryDependencies": [
+        "@ikas/field",
+        "@ikas/sms-length",
+        "@ikas/store-format",
+        "@ikas/template-text",
+        "@ikas/utils",
+        "@ikas/variable-field"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/template-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/template-editor.tsx"
         }
       ]
     },

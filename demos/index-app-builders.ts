@@ -15,6 +15,9 @@ import RuleBuilderProblems from "./rule-builder/problems"
 import RunHistoryBasic from "./run-history/basic"
 import RunHistoryError from "./run-history/error"
 import RunHistoryLoadMore from "./run-history/load-more"
+import TemplateEditorEmail from "./template-editor/email"
+import TemplateEditorProblems from "./template-editor/problems"
+import TemplateEditorSms from "./template-editor/sms"
 
 export const appBuilderDemos = {
   "editor-layout/storefront": EditorLayoutStorefront,
@@ -32,4 +35,7 @@ export const appBuilderDemos = {
   "run-history/basic": RunHistoryBasic,
   "run-history/error": RunHistoryError,
   "run-history/load-more": RunHistoryLoadMore,
+  "template-editor/email": TemplateEditorEmail,
+  "template-editor/problems": TemplateEditorProblems,
+  "template-editor/sms": TemplateEditorSms,
 } satisfies Record<string, () => React.ReactNode>
