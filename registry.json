@@ -881,6 +881,23 @@
       }
     },
     {
+      "name": "experiment-result",
+      "type": "registry:lib",
+      "title": "Experiment Result",
+      "description": "A/B test verdict from visitors and orders, safe to check daily, on client or server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/experiment-verdict",
+      "files": [
+        {
+          "path": "registry/lib/experiment-result.ts",
+          "type": "registry:lib",
+          "target": "@lib/experiment-result.ts"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "Motion",
@@ -2565,6 +2582,36 @@
           "path": "registry/ikas/expandable-search.tsx",
           "type": "registry:component",
           "target": "@components/ikas/expandable-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "experiment-verdict",
+      "type": "registry:component",
+      "title": "Experiment Verdict",
+      "description": "Turns A/B test numbers into a decision and holds back until the result is reliable.",
+      "categories": [
+        "data-display",
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/experiment-verdict",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/experiment-result",
+        "@ikas/skeleton",
+        "@ikas/status",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/experiment-verdict.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/experiment-verdict.tsx"
         }
       ]
     },

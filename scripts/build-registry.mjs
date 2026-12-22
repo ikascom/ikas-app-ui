@@ -89,6 +89,7 @@ const meta = {
   status: { description: "Status tint classes (info, success, warning, danger, neutral) for surfaces, text, icons and actions.", categories: ["utilities", "feedback"] },
   "store-format": { description: "Turkish money and count formatting, plus accent-insensitive search keys for product names.", categories: ["utilities"] },
   "template-text": { description: "Fills {variables} in a message with a record's values, on the client or the server.", categories: ["utilities"] },
+  "experiment-result": { description: "A/B test verdict from visitors and orders, safe to check daily, on client or server.", categories: ["utilities"] },
   "ui-rules": { title: "UI Rules for AI agents", description: "ikas-ui.md design rules for AI coding agents; reference it from AGENTS.md or CLAUDE.md.", categories: ["ai"] },
 
   // Primitives (registry/ui)
@@ -174,6 +175,7 @@ const meta = {
   "app-status": { description: "Shows whether the app works in the store and the most important fix first.", categories: ["feedback"] },
   "health-check": { description: "Scan score with the issues behind it, their effect and one-click fixes.", categories: ["data-display", "feedback"] },
   "profit-breakdown": { description: "Revenue to net profit: one bar, a cost table, and missing costs called out.", categories: ["data-display", "charts"] },
+  "experiment-verdict": { description: "Turns A/B test numbers into a decision and holds back until the result is reliable.", categories: ["data-display", "feedback"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

@@ -4,6 +4,10 @@ import AppStatusBasic from "./app-status/basic"
 import AppStatusCheckError from "./app-status/check-error"
 import AppStatusFixError from "./app-status/fix-error"
 import AppStatusLoading from "./app-status/loading"
+import ExperimentVerdictBasic from "./experiment-verdict/basic"
+import ExperimentVerdictFewOrders from "./experiment-verdict/few-orders"
+import ExperimentVerdictLoading from "./experiment-verdict/loading"
+import ExperimentVerdictNoWinner from "./experiment-verdict/no-winner"
 import FirstSyncBasic from "./first-sync/basic"
 import FirstSyncFailedSource from "./first-sync/failed-source"
 import FirstSyncUnknownTotals from "./first-sync/unknown-totals"
@@ -27,6 +31,10 @@ export const appDataDemos = {
   "app-status/check-error": AppStatusCheckError,
   "app-status/fix-error": AppStatusFixError,
   "app-status/loading": AppStatusLoading,
+  "experiment-verdict/basic": ExperimentVerdictBasic,
+  "experiment-verdict/few-orders": ExperimentVerdictFewOrders,
+  "experiment-verdict/loading": ExperimentVerdictLoading,
+  "experiment-verdict/no-winner": ExperimentVerdictNoWinner,
   "first-sync/basic": FirstSyncBasic,
   "first-sync/failed-source": FirstSyncFailedSource,
   "first-sync/unknown-totals": FirstSyncUnknownTotals,
