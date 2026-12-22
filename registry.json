@@ -2485,6 +2485,40 @@
       ]
     },
     {
+      "name": "delivery-capacity",
+      "type": "registry:component",
+      "title": "Delivery Capacity",
+      "description": "Daily delivery capacity with bookings, open days and the first day customers can pick.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/delivery-capacity",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@ikas/empty-state",
+        "@ikas/number-stepper",
+        "@ikas/setting-row",
+        "@ikas/skeleton",
+        "@ikas/status",
+        "@ikas/store-format",
+        "@ikas/swap-text",
+        "@ikas/switch",
+        "@ikas/tooltip",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/delivery-capacity.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/delivery-capacity.tsx"
+        }
+      ]
+    },
+    {
       "name": "description-list",
       "type": "registry:component",
       "title": "Description List",

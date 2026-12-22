@@ -4,6 +4,10 @@ import AppStatusBasic from "./app-status/basic"
 import AppStatusCheckError from "./app-status/check-error"
 import AppStatusFixError from "./app-status/fix-error"
 import AppStatusLoading from "./app-status/loading"
+import DeliveryCapacityBasic from "./delivery-capacity/basic"
+import DeliveryCapacityLoading from "./delivery-capacity/loading"
+import DeliveryCapacityNoFreeDay from "./delivery-capacity/no-free-day"
+import DeliveryCapacityTwoWeeks from "./delivery-capacity/two-weeks"
 import ExperimentVerdictBasic from "./experiment-verdict/basic"
 import ExperimentVerdictFewOrders from "./experiment-verdict/few-orders"
 import ExperimentVerdictLoading from "./experiment-verdict/loading"
@@ -31,6 +35,10 @@ export const appDataDemos = {
   "app-status/check-error": AppStatusCheckError,
   "app-status/fix-error": AppStatusFixError,
   "app-status/loading": AppStatusLoading,
+  "delivery-capacity/basic": DeliveryCapacityBasic,
+  "delivery-capacity/loading": DeliveryCapacityLoading,
+  "delivery-capacity/no-free-day": DeliveryCapacityNoFreeDay,
+  "delivery-capacity/two-weeks": DeliveryCapacityTwoWeeks,
   "experiment-verdict/basic": ExperimentVerdictBasic,
   "experiment-verdict/few-orders": ExperimentVerdictFewOrders,
   "experiment-verdict/loading": ExperimentVerdictLoading,
