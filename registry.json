@@ -937,6 +937,23 @@
       ]
     },
     {
+      "name": "template-text",
+      "type": "registry:lib",
+      "title": "Template Text",
+      "description": "Fills {variables} in a message with a record's values, on the client or the server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/variable-field",
+      "files": [
+        {
+          "path": "registry/lib/template-text.ts",
+          "type": "registry:lib",
+          "target": "@lib/template-text.ts"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
@@ -3056,6 +3073,32 @@
           "path": "registry/ikas/unsaved-bar.tsx",
           "type": "registry:component",
           "target": "@components/ikas/unsaved-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "variable-field",
+      "type": "registry:component",
+      "title": "Variable Field",
+      "description": "Text field with variables: insert at the caret, highlight, and flag missing values.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/variable-field",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/input-group",
+        "@ikas/template-text",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/variable-field.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/variable-field.tsx"
         }
       ]
     },

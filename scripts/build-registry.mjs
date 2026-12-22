@@ -83,6 +83,7 @@ const meta = {
   motion: { description: "Shared spring and easing tokens so all animations in the app move the same way.", categories: ["motion", "utilities"] },
   status: { description: "Status tint classes (info, success, warning, danger, neutral) for surfaces, text, icons and actions.", categories: ["utilities", "feedback"] },
   "store-format": { description: "Turkish money and count formatting, plus accent-insensitive search keys for product names.", categories: ["utilities"] },
+  "template-text": { description: "Fills {variables} in a message with a record's values, on the client or the server.", categories: ["utilities"] },
   "ui-rules": { title: "UI Rules for AI agents", description: "ikas-ui.md design rules for AI coding agents; reference it from AGENTS.md or CLAUDE.md.", categories: ["ai"] },
 
   // Primitives (registry/ui)
@@ -153,6 +154,7 @@ const meta = {
   layout: { title: "Layout", description: "Column presets (main-aside, half, third) and numbered SettingsGroup sections for settings screens.", categories: ["layout"] },
   "media-thumb": { description: "Product image for lists and panels, with a neutral area when it is missing.", categories: ["data-display"] },
   "file-upload": { description: "Takes one file by drop or click, with checks, progress, cancel and retry.", categories: ["forms"] },
+  "variable-field": { description: "Text field with variables: insert at the caret, highlight, and flag missing values.", categories: ["forms"] },
   "resource-picker": { description: "Pick products and variants with search, filters and a limit; field, dialog or inline list.", categories: ["forms"] },
   "change-review": { description: "Review old and new values, apply the ticked changes, retry failures and undo.", categories: ["data-display", "feedback"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },

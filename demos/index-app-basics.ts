@@ -17,6 +17,9 @@ import ResourcePickerStates from "./resource-picker/states"
 import SliderFields from "./slider/fields"
 import SliderMarks from "./slider/marks"
 import SliderRange from "./slider/range"
+import VariableFieldBasic from "./variable-field/basic"
+import VariableFieldPreview from "./variable-field/preview"
+import VariableFieldUnknown from "./variable-field/unknown"
 
 export const appBasicsDemos = {
   "change-review/partial-failure": ChangeReviewPartialFailure,
@@ -36,4 +39,7 @@ export const appBasicsDemos = {
   "slider/fields": SliderFields,
   "slider/marks": SliderMarks,
   "slider/range": SliderRange,
+  "variable-field/basic": VariableFieldBasic,
+  "variable-field/preview": VariableFieldPreview,
+  "variable-field/unknown": VariableFieldUnknown,
 } satisfies Record<string, () => React.ReactNode>
