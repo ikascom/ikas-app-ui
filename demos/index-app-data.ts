@@ -31,6 +31,9 @@ import OddsEditorNoWeight from "./odds-editor/no-weight"
 import PlanUsageBasic from "./plan-usage/basic"
 import PlanUsageFull from "./plan-usage/full"
 import PlanUsageLoading from "./plan-usage/loading"
+import PriorityResolverBasic from "./priority-resolver/basic"
+import PriorityResolverEmpty from "./priority-resolver/empty"
+import PriorityResolverSinglePolicy from "./priority-resolver/single-policy"
 import ProfitBreakdownBasic from "./profit-breakdown/basic"
 import ProfitBreakdownError from "./profit-breakdown/error"
 import ProfitBreakdownLoss from "./profit-breakdown/loss"
@@ -71,6 +74,9 @@ export const appDataDemos = {
   "plan-usage/basic": PlanUsageBasic,
   "plan-usage/full": PlanUsageFull,
   "plan-usage/loading": PlanUsageLoading,
+  "priority-resolver/basic": PriorityResolverBasic,
+  "priority-resolver/empty": PriorityResolverEmpty,
+  "priority-resolver/single-policy": PriorityResolverSinglePolicy,
   "profit-breakdown/basic": ProfitBreakdownBasic,
   "profit-breakdown/error": ProfitBreakdownError,
   "profit-breakdown/loss": ProfitBreakdownLoss,

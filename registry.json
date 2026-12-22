@@ -3121,6 +3121,35 @@
       ]
     },
     {
+      "name": "priority-resolver",
+      "type": "registry:component",
+      "title": "Priority Resolver",
+      "description": "Orders overlapping campaigns and shows which one wins for a sample cart, and why.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/priority-resolver",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/animated-number",
+        "@ikas/empty-state",
+        "@ikas/segmented-control",
+        "@ikas/sortable-stack",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/priority-resolver.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/priority-resolver.tsx"
+        }
+      ]
+    },
+    {
       "name": "profit-breakdown",
       "type": "registry:component",
       "title": "Profit Breakdown",
