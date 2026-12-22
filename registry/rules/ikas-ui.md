@@ -47,6 +47,29 @@ An app with several sections switches between them with `PageNav` (the first chi
 | Work of known size (import, sync) | `ProgressBar` (`value`/`max`, `indeterminate` while the total is unknown, `variant="segments"` for a few equal steps) | A fake bar with made-up percentages, a spinner in the middle of the page |
 | Score, readiness score | `RadialMeter variant="gauge"` + `bands` | A ring that tells status by color alone |
 | Step marker shape | `StepMarkerProvider shape` once at the root (`diamond` by default; `circle`, `square`, `pill`) | A different shape on each component |
+| Picking a rough value whose effect is visible at once (radius, delay) or a range | `SliderField`, `Slider` | A slider without its value written next to it; a slider for an exact amount |
+| Choosing products, variants or categories | `ResourceField` in a form, `ResourcePickerDialog` / `ResourcePicker` on its own; `onSearch` for a large catalog | A text field for product ids, a plain multi-select |
+| Product image in a row or panel | `MediaThumb` (neutral area without a `src`) | An empty box, a stock photo, a decorative icon |
+| One file from the merchant | `FileUpload` (`onUpload` for progress and retry) | A bare `<input type="file">` |
+| Text with variables such as the customer's name | `VariableField`; fill it with `fillText` from `@/lib/template-text`, also on the server | A plain textarea with a list of codes to copy |
+| When something starts and stops | `ScheduleField`; `scheduleStatus` for the badge in lists | Two loose date inputs |
+| Opening, sending or delivery hours by weekday | `WeeklyHours` | Fourteen time inputs |
+| Confirming inside a dialog | Undoable → do it and offer undo in the toast. Hard to undo → `ConfirmMorph` in the footer. Irreversible → `HoldButton`, or `SlideButton` where there is room and phones matter | A second dialog on top of the first |
+| Bulk change of prices or texts | `ChangeReview` before writing, `JobMonitor` while it runs | Writing first and showing a "done" toast |
+| Connecting an outside service with keys | `ConnectionCard` (tested before saving) | A form that saves untested keys |
+| Import from a file | `WizardLayout` + `FileUpload` → `DataViewer` → `ImportMapper` → `ChangeReview` | A single page with an upload button |
+| History of what happened | `ActivityTimeline` | A raw log table |
+| First screen after install, while data arrives | `FirstSync` | An empty dashboard, a full-page spinner |
+| Plan limit and plans | `PlanUsage` (`Meter` alone inside another card) | A warning only after the limit is reached |
+| Is the app working in the store? | `AppStatus`; `HealthCheck` for a scan with a score | A green dot without a reason |
+| Conditions the merchant combines (and/or) | `RuleBuilder`; check records with `testRule` from `@/lib/rule-logic`, also on the server | A flat list of selects, JSON shown to the merchant |
+| A sequence with waits and branches | `FlowCanvas`, with `RunHistory` for what happened | A free-form node editor, a wizard |
+| Popup or campaign design | `CampaignStudio`; `CampaignPopup` wherever the design is shown | A form next to a screenshot |
+| E-mail, SMS or printed document | `EmailEditor`, `TemplateEditor`, `DocumentDesigner` | A rich text box and a "preview" button |
+| Questions a customer answers on the product page | `FormBuilder`; check answers with `@/lib/form-answers` on the server | Hand-written conditional fields |
+| Where a widget sits in the store | `StorefrontPreview` | A select with page and position names only |
+| Going back to an earlier design | `VersionHistory` | A list of dates without a preview |
+| Text or change suggested by AI | `AiProposal` (one text), `ChangeReview` (many) | Writing AI output to the store without review |
 | Install/update/remove a storefront script | `ScriptInstaller` | A hand-written install button, removal without confirmation |
 | Chart frame (title, value, range) | `ChartCard` | A custom card header for each chart |
 
@@ -69,6 +92,7 @@ Before writing your own, install the missing piece with `npx shadcn@latest add @
 - **Status colors have meaning.** `status` values: `success` = done/healthy,
   `warning` = needs attention soon, `danger` = broken/blocked/irreversible, `info` = informational,
   `neutral` = no status. Don't use them for decoration.
+- **Toasts and `UnsavedBar` share the bottom edge.** In an app with an `UnsavedBar`, set `<Toaster position="top-center" />` so a toast never covers Save.
 - **Don't color toasts; the status does.** `toast.success/info/warning/error` is enough: the icon (plus a thin
   border on warning and error) carries the status. For more prominent toasts, use `<Toaster variant="soft" />` in one place; never
   color individual toasts with `className`.
@@ -133,10 +157,14 @@ the content stays visible but can't be clicked.
 - **Detail page:** `Page` → `Breadcrumb` when deeper than two levels → `PageHeader` (`back`, `badges`, actions) →
   `Layout columns="main-aside"` → main column: content cards; side column: `DescriptionList` cards.
 - **Settings page:** `Page width="narrow"` → `PageHeader` → stacked `SettingsGroup`s, each holding
-  a single `Card` → `UnsavedBar` bound to the form's dirty state. With more than four groups,
-  `Page` + a sticky section menu on the left and numbers like `index="01"` on the groups.
+  a single `Card` → `UnsavedBar` bound to the form's dirty state. Up to four groups.
 - **App home (onboarding):** `Page width="wide"` → `PageHeader` → `Launchpad` at the top
   → metrics and an `EmptyState` for the first record. Once every step is done it can be removed with `onDismiss`.
+- **Work queue (questions, returns, approvals):** `PageHeader` → `SplitLayout`: queue left, open record right.
+- **Work in stages (production, preparation):** `PageHeader` → filters → `BoardLayout`.
+- **Editor with a live result:** `PageHeader` → `EditorLayout`: settings left, preview right → `UnsavedBar`.
+- **Long settings (more than four sections):** `SettingsLayout` with `SettingsLayoutSection`s → `UnsavedBar`. Shorter ones stay on the settings recipe above.
+- **Task over 3–5 steps:** `WizardLayout`. **Reports:** `ReportLayout`. **Start from a ready design:** `GalleryLayout`, with `WidgetSketch` previews.
 - **Dashboard:** `Page width="wide"` → `Layout columns="third"` of `StatCard`s → tables / cards.
 
 ## 6. Motion

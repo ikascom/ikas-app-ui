@@ -54,7 +54,7 @@ function UnsavedBar({
       {...props}
     >
       <div className="flex w-full max-w-xl items-center justify-between gap-4 rounded-xl bg-foreground py-2 pr-2 pl-4 text-background shadow-overlay">
-        <p className="truncate text-sm font-medium">{message}</p>
+        <p className="line-clamp-2 min-w-0 text-sm font-medium">{message}</p>
         <div className="flex shrink-0 items-center gap-2">
           <Button
             size="sm"

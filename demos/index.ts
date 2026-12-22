@@ -9,6 +9,10 @@ import { patternDemos } from "./index-patterns"
 import { dateDemos } from "./index-dates"
 import { overlayDemos } from "./index-overlays"
 import { progressDemos } from "./index-progress"
+import { appBasicsDemos } from "./index-app-basics"
+import { appDataDemos } from "./index-app-data"
+import { appLayoutDemos } from "./index-app-layouts"
+import { appBuilderDemos } from "./index-app-builders"
 
 import BadgeVariants from "./badge/variants"
 import BadgeColors from "./badge/colors"
@@ -88,6 +92,10 @@ export const demos = {
   ...dateDemos,
   ...overlayDemos,
   ...progressDemos,
+  ...appBasicsDemos,
+  ...appDataDemos,
+  ...appLayoutDemos,
+  ...appBuilderDemos,
   "badge/variants": BadgeVariants,
   "badge/colors": BadgeColors,
   "badge/order-statuses": BadgeOrderStatuses,

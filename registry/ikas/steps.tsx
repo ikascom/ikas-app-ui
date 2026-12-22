@@ -1,18 +1,21 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { Collapse } from "@/components/ikas/collapse"
 import { SwapText } from "@/components/ikas/swap-text"
-import { StepConnector, StepMarker, markerWidth, useStepMarkerShape, useStepTravel, type StepMarkerShape, type StepStatus } from "@/components/ikas/step-kit"
+import { CheckGlyph, StepConnector, StepMarker, markerWidth, useStepMarkerShape, useStepTravel, type StepMarkerShape, type StepStatus } from "@/components/ikas/step-kit"
 
 type StepsItem = {
   id: string
   label: string
   /** Shown under the current step (vertical), or in the caption on narrow screens. One sentence. */
   description?: React.ReactNode
-  /** Set while the step failed. Turns the marker red and replaces the description. */
+  /** A few words under the name in the bars layout: what the step asks. Once it is done, pass what was chosen, e.g. the file's name. */
+  note?: React.ReactNode
+  /** Set while the step failed. Turns the marker red and replaces the description, or the note. */
   error?: React.ReactNode
 }
 
@@ -20,12 +23,16 @@ type StepsProps = Omit<React.ComponentProps<"div">, "children"> & {
   steps: StepsItem[]
   /** Index of the current step. `steps.length` means every step is done. */
   current: number
-  /** horizontal for wizards (3–6 steps), vertical for long flows with descriptions, compact for a wizard's header. */
-  orientation?: "horizontal" | "vertical" | "compact"
+  /** horizontal for wizards (3–6 steps), vertical for long flows with descriptions, compact for a wizard's header, bars for a bar per step with its `note`. */
+  orientation?: "horizontal" | "vertical" | "compact" | "bars"
   /** diamond (default), circle, square or pill. Defaults to the StepMarkerProvider's. */
   marker?: StepMarkerShape
   /** Shown under the current step in the vertical layout, e.g. its primary button. */
   actions?: React.ReactNode
+  /** Bars only: a finished step was pressed to go back to it. Without it finished steps are not buttons. */
+  onStepSelect?: (index: number) => void
+  /** Bars only: read out after the name and note of a finished step that can be pressed. */
+  stepSelectLabel?: string
   /** Accessible name of the list. */
   label?: string
   /** Announced and shown when every step is done. */
@@ -44,6 +51,8 @@ function Steps({
   orientation = "horizontal",
   marker,
   actions,
+  onStepSelect,
+  stepSelectLabel = "bu adıma dön",
   label = "Adımlar",
   completeLabel = "Tüm adımlar tamamlandı",
   className,
@@ -52,6 +61,14 @@ function Steps({
 }: StepsProps) {
   const shape = useStepMarkerShape(marker)
   const travel = useStepTravel(current)
+  const list = React.useRef<HTMLOListElement>(null)
+  const selected = React.useRef(false)
+  // The pressed step is no longer a button once it is the current one, so the focus moves to its place in the list.
+  React.useEffect(() => {
+    if (!selected.current) return
+    selected.current = false
+    if (!document.activeElement || document.activeElement === document.body) list.current?.querySelector<HTMLElement>("[aria-current=step]")?.focus({ preventScroll: true })
+  }, [current])
   const n = steps.length
   if (n === 0) return null
   const done = current >= n
@@ -148,6 +165,85 @@ function Steps({
             )
           })}
         </ol>
+        {live}
+      </div>
+    )
+  }
+
+  if (orientation === "bars") {
+    // From four steps on the names have no room on a phone; the current one is written under the bars instead.
+    const many = n > 3
+    return (
+      <div data-slot="steps" data-orientation="bars" className={cn("@container flex flex-col gap-2.5", className)} style={style} {...props}>
+        <ol ref={list} aria-label={label} className="grid gap-3" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+          {steps.map((step, i) => {
+            const status = statusOf(i)
+            const back = status === "done" && onStepSelect
+            const content = (
+              <>
+                <span className="h-1 w-full overflow-hidden rounded-full bg-foreground/10">
+                  <span
+                    className={cn(
+                      "block h-full origin-left rounded-full transition-[scale,background-color] duration-300 ease-(--ease-out) motion-reduce:transition-none",
+                      status === "error" ? "bg-danger" : "bg-chart-ink",
+                      i <= current ? "scale-x-100" : "scale-x-0"
+                    )}
+                    style={{ transitionDelay: `${travel.delay(i)}s` }}
+                  />
+                </span>
+                <span className={cn("flex min-w-0 max-w-full flex-col", many && "@max-md:sr-only")}>
+                  <span
+                    className={cn(
+                      "flex min-w-0 items-center gap-1.5 text-sm transition-colors duration-200 ease-out",
+                      status === "upcoming" ? "text-muted-foreground" : status === "error" ? "font-medium text-red-subtle-foreground" : "font-medium text-foreground"
+                    )}
+                  >
+                    <span className="truncate">{step.label}</span>
+                    <AnimatePresence initial={false}>{status === "done" && <CheckGlyph key="check" delay={travel.delay(i)} className="shrink-0 text-success" />}</AnimatePresence>
+                    <span className="sr-only">{srStatus(i)}</span>
+                  </span>
+                  {(step.error || step.note) && (
+                    <span
+                      className={cn(
+                        "truncate text-[13px]",
+                        status === "error" ? "text-red-subtle-foreground" : "text-muted-foreground",
+                        back && "decoration-foreground/25 underline-offset-4 group-hover/step:underline"
+                      )}
+                    >
+                      {status === "error" ? step.error : step.note}
+                    </span>
+                  )}
+                  {back && <span className="sr-only">, {stepSelectLabel}</span>}
+                </span>
+              </>
+            )
+            const box = "flex w-full min-w-0 flex-col gap-2.5 rounded-md text-left"
+            return (
+              <li key={step.id} data-status={status} aria-current={i === current ? "step" : undefined} tabIndex={i === current ? -1 : undefined} className="min-w-0 outline-none">
+                {back ? (
+                  <button
+                    type="button"
+                    className={cn(box, "group/step outline-none focus-visible:ring-3 focus-visible:ring-ring/40", many && "@max-md:min-h-6")}
+                    onClick={() => {
+                      selected.current = true
+                      onStepSelect(i)
+                    }}
+                  >
+                    {content}
+                  </button>
+                ) : (
+                  <div className={box}>{content}</div>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+        {many && (
+          <div aria-hidden className="hidden min-w-0 text-[13px] @max-md:block">
+            <span className="font-medium">{done ? completeLabel : steps[at].label}</span>{" "}
+            {!done && <span className={steps[at].error ? "text-red-subtle-foreground" : "text-muted-foreground"}>{steps[at].error ?? steps[at].note}</span>}
+          </div>
+        )}
         {live}
       </div>
     )

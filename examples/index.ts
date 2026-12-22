@@ -5,14 +5,17 @@ import AutomationRuleExample from "./automation-rule"
 import BillingExample from "./billing"
 import CampaignEditorExample from "./campaign-editor"
 import CampaignsExample from "./campaigns"
+import CampaignAppExample from "./campaign-app"
 import DashboardExample from "./dashboard"
 import EInvoiceAppExample from "./einvoice-app"
 import MarketplaceHealthExample from "./marketplace-health"
 import OrderActionExample from "./order-action"
 import OrdersExample from "./orders"
 import PixelAppExample from "./pixel-app"
+import PackingStationExample from "./packing-station"
 import SettingsExample from "./settings"
 import SyncDetailExample from "./sync-detail"
+import TranslationDeskExample from "./translation-desk"
 import WidgetAppExample from "./widget-app"
 
 export const examples = {
@@ -71,6 +74,21 @@ export const examples = {
     title: "Kampanyalar",
     description: "Bir kampanya uygulamasının liste sayfası: istatistik kartları, günlük grafik ve huni sütunlu kampanya tablosu. Ana aksiyon color=\"lime\".",
     Component: CampaignsExample,
+  },
+  "campaign-app": {
+    title: "Kampanya uygulaması",
+    description: "Baştan sona bir popup uygulaması: canlı küçük önizlemeli liste, hazır tasarım galerisi, CampaignStudio, yayın öncesi kontrol ve zamanlama, geri alınabilen arşiv, onaylı silme ve bölümlü ayarlar.",
+    Component: CampaignAppExample,
+  },
+  "packing-station": {
+    title: "Paketleme istasyonu",
+    description: "Barkod okuyucuyla paketleme: her yerden dinleyen alan, büyük sayaçlar, yanlış ve fazla ürüne sözlü ve renkli uyarı, geri alma ve ürünler tamamlanmadan kapanmayan paket.",
+    Component: PackingStationExample,
+  },
+  "translation-desk": {
+    title: "Çeviri masası",
+    description: "Kaynak metin ve çeviri yan yana: boş metinleri ilerleme çubuğuyla çevirme, çevrilemeyeni yeniden deneme, kaynağı değişen metinde kelime farkı ve UnsavedBar ile kaydetme.",
+    Component: TranslationDeskExample,
   },
   "campaign-editor": {
     title: "Kampanya editörü",

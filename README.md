@@ -65,7 +65,8 @@ pnpm dev          # preview app on http://localhost:3001
 | `pnpm manifest:build` | Writes `dist/manifest/*.json` (demo and example source, prop tables, item metadata) for the docs site. Needs `registry.json`. |
 | `pnpm preview:build` | Static export of the preview app to `preview/out/` (served under `/ui-preview`). |
 | `pnpm thumbnails:build` | Screenshots every example, demo and embed in `preview/out/` with headless Chrome and writes `dist/thumbnails/` (WebP images + `index.json` with sizes and natural heights). Needs `preview:build` first. Skips with a message when Chrome is not found (`CHROME_PATH` to override, `--strict` to fail instead). |
-| `pnpm typecheck` | `tsc --noEmit` over registry, demos, examples and preview. |
+| `pnpm test` | Vitest regression tests for helpers in Node and component interactions in jsdom. |
+| `pnpm typecheck` | `tsc --noEmit` over registry, demos, examples, preview and tests. |
 | `pnpm lint` | ESLint. |
 | `pnpm check:content` | Fails on internal hosts, internal app names or third-party brands in public sample content. |
 | `pnpm smoke` | Install smoke test: serves `dist/r` locally, installs every item into a fresh copy of the [ikas starter app](https://github.com/ikascom/ikas-app-examples/tree/main/examples/starter-app) with the shadcn CLI and type-checks it. Run `pnpm registry:build` first. |
@@ -127,7 +128,7 @@ Every PR and push to `main` runs, with read-only permissions and no secrets:
 
 | Job | Checks |
 | --- | --- |
-| Lint, typecheck, build | `lint`, `typecheck`, `check:content`, `registry:build` with `registry.json` up to date, `registry:validate`, `manifest:build`, `preview:build` |
+| Lint, typecheck, build | `test`, `lint`, `typecheck`, `check:content`, `registry:build` with `registry.json` up to date, `registry:validate`, `manifest:build`, `preview:build` |
 | Install smoke test | `registry:build` + `smoke` against the ikas starter app |
 | Registry health | `registry:build` + `health` (shadcn Registry Health mirror) |
 

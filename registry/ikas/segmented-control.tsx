@@ -107,7 +107,7 @@ function SegmentedControl<T extends string>({
                   <span
                     className={cn(
                       "flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold tabular-nums transition-colors",
-                      active ? "bg-foreground text-background" : "bg-foreground/10 text-muted-foreground"
+                      active ? "bg-foreground text-background" : "bg-foreground/10 text-neutral-subtle-foreground"
                     )}
                   >
                     {option.badge}

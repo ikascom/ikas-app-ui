@@ -109,6 +109,14 @@ try {
   const before = snapshot(app)
   const registryUrl = `http://localhost:${port}/r/{name}.json`
   log(`Adding @ikas registry (${registryUrl})`)
+  // The starter app may already point @ikas at the published registry, and `registry add` leaves an
+  // existing entry alone: without this the test would install the live items instead of dist/r.
+  const configPath = path.join(app, "components.json")
+  const config = JSON.parse(fs.readFileSync(configPath, "utf8"))
+  if (config.registries?.["@ikas"]) {
+    delete config.registries["@ikas"]
+    fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n")
+  }
   await run("npx", ["-y", shadcn, "registry", "add", `@ikas=${registryUrl}`], { cwd: app, env })
 
   const yes = "y\n".repeat(200)

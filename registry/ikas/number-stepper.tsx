@@ -51,6 +51,7 @@ function NumberStepper({ value, onValueChange, min = 0, max = 100000, step = 1, 
       )}
     >
       <Button
+        type="button"
         variant="ghost"
         size={sm ? "icon-xs" : "icon-sm"}
         className={cn("rounded-r-none", sm ? "h-full" : "h-full w-8")}
@@ -91,6 +92,7 @@ function NumberStepper({ value, onValueChange, min = 0, max = 100000, step = 1, 
         </button>
       )}
       <Button
+        type="button"
         variant="ghost"
         size={sm ? "icon-xs" : "icon-sm"}
         className={cn("rounded-l-none", sm ? "h-full" : "h-full w-8")}

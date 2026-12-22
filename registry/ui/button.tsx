@@ -24,7 +24,7 @@ const colors = {
 } as const
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow,translate,scale] duration-150 ease-out outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none aria-busy:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg text-sm font-medium whitespace-nowrap transition-[color,background-color,box-shadow,translate,scale] duration-150 ease-out outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:not-aria-busy:opacity-50 disabled:not-aria-busy:shadow-none aria-busy:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -99,10 +99,18 @@ function Button({
   loading = false,
   disabled,
   children,
+  onClick,
+  onClickCapture,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button"
   const { variant, color } = resolveVariant(variantProp, colorProp)
+  // Static server markup must never acquire a function prop. Keep focus on interactive
+  // buttons and cancel in capture, before Radix Slot calls the child's own onClick.
+  const child = asChild && React.isValidElement<React.HTMLAttributes<HTMLElement>>(children) ? children : null
+  const intercept = loading && Boolean(onClick || onClickCapture || child?.props.onClick || child?.props.onClickCapture)
+  // Slot composes handlers in the same phase child-first, even when propagation is stopped.
+  const content = loading && child?.props.onClickCapture ? React.cloneElement(child, { onClickCapture: undefined }) : children
 
   return (
     <Comp
@@ -111,7 +119,14 @@ function Button({
       data-color={color}
       data-size={size}
       aria-busy={loading || undefined}
-      disabled={asChild ? undefined : disabled}
+      disabled={asChild ? undefined : disabled || (loading && !intercept)}
+      inert={asChild && loading ? true : undefined}
+      aria-disabled={loading || undefined}
+      onClick={loading ? undefined : onClick}
+      onClickCapture={intercept ? (event: React.MouseEvent<HTMLButtonElement>) => {
+        event.preventDefault()
+        event.stopPropagation()
+      } : onClickCapture}
       className={cn(buttonVariants({ variant, color, size, className }))}
       {...props}
     >
@@ -123,7 +138,7 @@ function Button({
           </span>
         </>
       ) : (
-        children
+        content
       )}
     </Comp>
   )
