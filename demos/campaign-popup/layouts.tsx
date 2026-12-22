@@ -2,24 +2,28 @@
 
 import * as React from "react"
 
-import { type Campaign, type CampaignLayout } from "@/lib/campaign-content"
+import { type Campaign, type CampaignBlock, type CampaignLayout } from "@/lib/campaign-content"
 import { CampaignPopup } from "@/components/ikas/campaign-popup"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
 import { FitBox } from "@/components/ikas/studio-kit"
 import { palettes } from "@/demos/campaign-popup/_campaigns"
+import { photos } from "@/demos/_photos"
 
 const campaign: Pick<Campaign, "blocks" | "theme" | "radius" | "width"> = {
   theme: palettes[0].theme,
   radius: 14,
   width: 380,
   blocks: [
-    // Put the address of the picture in `image`. Without it a plain area keeps its place.
-    { id: "a", kind: "image", text: "Yeni sezon çantaları", size: 240 },
-    { id: "b", kind: "title", text: "Yeni sezon çantaları geldi", size: 32 },
-    { id: "c", kind: "text", text: "Dört yeni renk, su geçirmeyen kumaş.", size: 15 },
-    { id: "d", kind: "button", text: "Çantaları görün", size: 15, link: "/yeni-gelenler" },
+    // `image` holds the address of the picture. Without it a plain area keeps its place.
+    { id: "a", kind: "image", text: "Yeşil tepelerde üç siyah valiz", size: 240, image: photos.travel },
+    { id: "b", kind: "title", text: "Yeni sezon valizleri geldi", size: 32 },
+    { id: "c", kind: "text", text: "Üç boy, sessiz tekerlek, iki yıl garanti.", size: 15 },
+    { id: "d", kind: "button", text: "Valizleri görün", size: 15, link: "/yeni-gelenler" },
   ],
 }
+
+/** Text stands on this one, so the top of the picture is calm and bright. */
+const tall: CampaignBlock = { ...campaign.blocks[0], size: 520, image: photos.travelTall }
 
 /** The four places a picture can take. On a phone “yan yana” becomes “kapak”. */
 export default function CampaignPopupLayouts() {
@@ -55,7 +59,7 @@ export default function CampaignPopupLayouts() {
         />
       </div>
       <FitBox className="h-[30rem] rounded-xl border bg-muted">
-        <CampaignPopup campaign={{ ...campaign, layout }} compact={device === "mobile"} />
+        <CampaignPopup campaign={{ ...campaign, layout, ...(layout === "full" && { blocks: [tall, ...campaign.blocks.slice(1)] }) }} compact={device === "mobile"} />
       </FitBox>
     </div>
   )

@@ -22,7 +22,7 @@ function design(palette: string, texts: { title: string; text: string; button?: 
 }
 
 const saved: HistoryVersion<Design>[] = [
-  { id: "v4", time: "Bugün 14.20", by: "Derya K.", value: design("Orman", { title: "Sezon sonu: %40'a varan indirim", text: "Tişört, gömlek ve çantalar indirimli fiyatlarla satışta.", button: "İndirimdekileri görün" }) },
+  { id: "v4", time: "Bugün 14.20", by: "Derya K.", value: design("Orman", { title: "Sezon sonu: %40'a varan indirim", text: "Kapüşonlu, bere ve çantalar indirimli fiyatlarla satışta.", button: "İndirimdekileri görün" }) },
   { id: "v3", time: "Bugün 11.05", by: "Derya K.", published: true, value: design("Kobalt", { title: "%40'a varan sezon sonu indirimi", text: "Yazlıklar ve çantalar indirimde.", button: "İndirimdekileri görün" }) },
   { id: "v2", time: "Dün 17.48", by: "Kaan A.", value: design("Pembe", { title: "%40'a varan sezon sonu indirimi", text: "Yazlıklar ve çantalar indirimde.", button: "İnceleyin" }, "center") },
   { id: "v1", name: "İlk taslak", time: "Dün 16.10", by: "Kaan A.", value: design("Beyaz", { title: "Sezon sonu indirimi", text: "Yazlıklar indirimde." }) },

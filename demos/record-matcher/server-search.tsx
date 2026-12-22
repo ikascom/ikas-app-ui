@@ -1,26 +1,24 @@
 "use client"
 
 import * as React from "react"
-import { CoffeeIcon, PackageIcon } from "lucide-react"
 
 import { foldText } from "@/lib/store-format"
 import { RecordMatcher, applyMatchDecision, type MatchDecision, type MatchRecord, type RecordMatch } from "@/components/ikas/record-matcher"
+import { photos } from "@/demos/_photos"
 
 /** Stands in for a catalog that is too large to send to the browser. */
 const catalog: MatchRecord[] = [
-  "Seramik kupa, beyaz",
-  "Seramik kupa, mavi",
-  "Seramik kupa, siyah",
-  "Cam sürahi",
-  "Ahşap kesme tahtası",
-  "Keten mutfak önlüğü",
-  "Pamuklu el havlusu",
-  "Soya mumu, lavanta",
-].map((title, index) => ({ id: `u${index}`, title, media: title.includes("kupa") ? <CoffeeIcon /> : <PackageIcon />, sku: `EV-${100 + index}`, price: 219 + index * 40 }))
+  { title: "Nakışlı şapka, pembe", image: photos.capPink },
+  { title: "Nakışlı şapka, mavi", image: photos.capBlue },
+  { title: "Örgü bere, yeşil", image: photos.beanie },
+  { title: "Laptop kılıfı", image: photos.laptopSleeve },
+  { title: "Bel çantası", image: photos.beltBag },
+  { title: "Yuvarlak güneş gözlüğü", image: photos.glasses },
+].map((product, index) => ({ ...product, id: `u${index}`, sku: `AK-${100 + index}`, price: 449 + index * 50 }))
 
 const initial: RecordMatch[] = [
-  { record: { id: "k1", title: "El Yapımı Seramik Kupa Mavi 300 ml", media: <CoffeeIcon />, sku: "EV-101", price: 259 }, productId: "u0", state: "waiting" },
-  { record: { id: "k2", title: "Lavantalı Doğal Soya Mumu", media: <PackageIcon />, sku: "MUM-7", price: 499 }, productId: null, state: "waiting" },
+  { record: { id: "k1", title: "Beyzbol Şapkası Nakışlı Mavi Siperli", image: photos.capBlue, sku: "AK-101", price: 529 }, productId: "u0", state: "waiting" },
+  { record: { id: "k2", title: "15 İnç Su İtici Laptop Kılıfı Siyah", image: photos.laptopSleeve, sku: "KLF-7", price: 649 }, productId: null, state: "waiting" },
 ]
 
 /** Products come from the server. The first search and the first decision fail; both can be tried again. */

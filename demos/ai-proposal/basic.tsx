@@ -1,15 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { ShirtIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { AiProposal, type AiProposalPart, type AiProposalReason, type AiProposalRequest } from "@/components/ikas/ai-proposal"
+import { photos } from "@/demos/_photos"
 
 const suggestion: AiProposalPart[] = [
-  { text: "Yüzde yüz keten gömlek, sıcak günlerde serin tutar.", because: "asked" },
+  { text: "Kalın pamuklu kapüşonlu, soğuk günlerde sıcak tutar.", because: "asked" },
   { text: "Kalıbı bol, omuzları düşüktür. İki beden arasında kaldıysanız küçüğünü seçin.", because: "returned" },
-  { text: "Boyu kalçayı örter.", unsure: "Ürün bilgilerinizde gömleğin boyu yazmıyor." },
+  { text: "Boyu kalçayı örter.", unsure: "Ürün bilgilerinizde kapüşonlunun boyu yazmıyor." },
   { text: "30 derecede yıkanır." },
 ]
 
@@ -21,11 +21,11 @@ const reasons: AiProposalReason[] = [
 /** Stands in for the model behind your server. */
 const answers: Record<string, AiProposalPart[]> = {
   "Daha kısa": [
-    { text: "Serin tutan yüzde yüz keten gömlek.", because: "asked" },
+    { text: "Sıcak tutan kalın pamuklu kapüşonlu.", because: "asked" },
     { text: "Kalıbı bol, bir beden küçüğünü seçebilirsiniz.", because: "returned" },
   ],
   "Daha samimi": [
-    { text: "Sıcak günlerin gömleği: hafif, serin, yüzde yüz keten.", because: "asked" },
+    { text: "Soğuk günlerin kapüşonlusu: kalın, yumuşak, pamuklu.", because: "asked" },
     { text: "Bol kalıplı sevmiyorsanız bir beden küçüğünü alın.", because: "returned" },
     { text: "30 derecede yıkanır." },
   ],
@@ -41,16 +41,16 @@ async function refine({ request, text }: AiProposalRequest) {
 /** A product description with its reasons. One sentence has to be checked before the text can be used. */
 export default function AiProposalBasic() {
   const [open, setOpen] = React.useState(true)
-  const [description, setDescription] = React.useState("Keten gömlek. Rahat kesim. Yazlık. 30 derecede yıkanır.")
+  const [description, setDescription] = React.useState("Kapüşonlu sweatshirt. Rahat kesim. Kışlık. 30 derecede yıkanır.")
 
   if (!open) return <p className="text-sm text-muted-foreground">Öneri kapatıldı.</p>
 
   return (
     <AiProposal
       className="w-full max-w-xl"
-      title="Keten gömlek"
+      title="Oversize kapüşonlu"
       field="Ürün açıklaması"
-      media={<ShirtIcon />}
+      image={photos.hoodieRed}
       current={description}
       suggestion={suggestion}
       reasons={reasons}

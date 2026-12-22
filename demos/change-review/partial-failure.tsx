@@ -1,16 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { BackpackIcon, ShirtIcon, WatchIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { ChangeReview, type Change, type ChangeFailure } from "@/components/ikas/change-review"
+import { photos } from "@/demos/_photos"
 
 const changes: Change[] = [
-  { id: "tisort-price", kind: "money", title: "Basic oversize tişört", media: <ShirtIcon />, field: "Satış fiyatı", before: 449, after: 494 },
-  { id: "tisort-title", kind: "text", title: "Basic oversize tişört", media: <ShirtIcon />, field: "Ürün adı", before: "Basic tişört", after: "Basic oversize tişört" },
-  { id: "canta-sale", kind: "money", title: "Günlük sırt çantası", media: <BackpackIcon />, field: "İndirimli fiyat", before: null, after: 1099 },
-  { id: "saat-title", kind: "text", title: "Deri kayışlı saat", media: <WatchIcon />, field: "Meta başlık", before: "Saat", after: "Deri kayışlı klasik kol saati" },
+  { id: "tisort-price", kind: "money", title: "Oversize kapüşonlu", image: photos.hoodieRed, field: "Satış fiyatı", before: 1349, after: 1484 },
+  { id: "tisort-title", kind: "text", title: "Oversize kapüşonlu", image: photos.hoodieRed, field: "Ürün adı", before: "Kapüşonlu", after: "Oversize kapüşonlu" },
+  { id: "canta-sale", kind: "money", title: "Bel çantası", image: photos.beltBag, field: "İndirimli fiyat", before: null, after: 649 },
+  { id: "saat-title", kind: "text", title: "Kabin boy valiz", image: photos.suitcase, field: "Meta başlık", before: "Valiz", after: "Sert kapaklı kabin boy valiz" },
 ]
 
 /** Prices and texts together. One product is locked on the first try; a retry sends only that one. */

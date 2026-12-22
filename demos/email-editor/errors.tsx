@@ -12,7 +12,7 @@ const wait = () => new Promise((resolve) => setTimeout(resolve, 900))
 const email = {
   ...cartEmail,
   subject: "{ad}, sepetinizdeki ürünler hâlâ sizi bekliyor, kargosu da bizden",
-  blocks: [{ id: "g", kind: "image" as const, text: "Siyah sırt çantası", size: 200 }, ...cartEmail.blocks.map((block) => (block.kind === "button" ? { ...block, link: undefined } : block))],
+  blocks: cartEmail.blocks.map((block) => (block.kind === "button" ? { ...block, link: undefined } : block)),
 }
 
 /** A button without an address stops saving. The first test e-mail and the first upload fail, the retry works. */

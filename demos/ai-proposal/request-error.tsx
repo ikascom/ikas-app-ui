@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CoffeeIcon } from "lucide-react"
 
 import { AiProposal, type AiProposalRequest } from "@/components/ikas/ai-proposal"
+import { photos } from "@/demos/_photos"
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -15,7 +15,7 @@ export default function AiProposalRequestError() {
   async function refine({ request }: AiProposalRequest) {
     await wait(900)
     if (++requests.current === 1) throw new Error("Şu an çok istek var. Birkaç dakika sonra tekrar deneyin.")
-    return [{ text: "El yapımı seramik kupa, 300 ml." }, { text: `(Örnek) “${request}” isteğinize göre yazılan cümle.` }]
+    return [{ text: "Keçe astarlı laptop kılıfı, 37 × 27 cm." }, { text: `(Örnek) “${request}” isteğinize göre yazılan cümle.` }]
   }
 
   async function apply() {
@@ -26,11 +26,11 @@ export default function AiProposalRequestError() {
   return (
     <AiProposal
       className="w-full max-w-xl"
-      title="Seramik kupa"
+      title="Laptop kılıfı"
       field="Meta açıklama"
-      media={<CoffeeIcon />}
-      current="Kupa bardak."
-      suggestion={[{ text: "El yapımı seramik kupa." }, { text: "300 ml, bulaşık makinesinde yıkanır." }]}
+      image={photos.laptopSleeve}
+      current="Bilgisayar kılıfı."
+      suggestion={[{ text: "Keçe astarlı laptop kılıfı." }, { text: "37 × 27 cm, yan cebi şarj aletini alır." }]}
       requests={["Daha kısa", "Hediye olduğunu söyle"]}
       onRefine={refine}
       onApply={apply}

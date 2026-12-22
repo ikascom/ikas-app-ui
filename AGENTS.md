@@ -68,6 +68,8 @@ pnpm changeset         # add a changeset
   JSDoc for at least one minor release before removing; for an incompatible
   redesign create a new item (e.g. `record-table-v2`).
 - Sample content stays generic: no real store, app, marketplace or brand names.
+  Exception: the product photos in `demos/_photos` belong to an ikas sub-brand and may show its logo.
+  Keep them out of `registry/`, and keep the product names in the text generic.
 - Demos and examples never render panel chrome: no app logo, app name, own top bar or
   sidebar. The ikas panel draws those around the app; a `PageHeader` title is the screen
   or section name. (`demos/page-nav/in-panel.tsx` shows a clearly labelled fake panel bar

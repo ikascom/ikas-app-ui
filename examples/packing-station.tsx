@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BackpackIcon, CheckIcon, CoffeeIcon, GlassesIcon, OctagonAlertIcon, PackageCheckIcon, ScanBarcodeIcon, ShirtIcon, TriangleAlertIcon, Undo2Icon } from "lucide-react"
+import { CheckIcon, OctagonAlertIcon, PackageCheckIcon, ScanBarcodeIcon, TriangleAlertIcon, Undo2Icon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -11,17 +11,18 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { EmptyState } from "@/components/ikas/empty-state"
 import { MediaThumb } from "@/components/ikas/media-thumb"
 import { Page, PageHeader } from "@/components/ikas/page"
+import { photos } from "@/demos/_photos"
 
-type Product = { title: string; option?: string; media: React.ReactNode }
+type Product = { title: string; option?: string; image: string }
 type Order = { number: string; customer: string; note?: string; lines: { barcode: string; quantity: number }[] }
 
 /** The store's products by barcode, so a wrong item is called by its name. */
 const products: Record<string, Product> = {
-  "8690001": { title: "Basic oversize tişört", option: "Siyah / M", media: <ShirtIcon /> },
-  "8690002": { title: "Seramik kupa", media: <CoffeeIcon /> },
-  "8690003": { title: "Günlük sırt çantası", media: <BackpackIcon /> },
-  "8690004": { title: "Basic oversize tişört", option: "Siyah / L", media: <ShirtIcon /> },
-  "8690005": { title: "Yuvarlak güneş gözlüğü", media: <GlassesIcon /> },
+  "8690001": { title: "Oversize kapüşonlu", option: "Bordo / M", image: photos.hoodieRed },
+  "8690002": { title: "Deri kartlık", image: photos.cardHolder },
+  "8690003": { title: "Laptop kılıfı", image: photos.laptopSleeve },
+  "8690004": { title: "Oversize kapüşonlu", option: "Mavi / M", image: photos.hoodieBlue },
+  "8690005": { title: "Yuvarlak güneş gözlüğü", image: photos.glasses },
 }
 
 const orders: Order[] = [
@@ -291,7 +292,7 @@ export default function PackingStationExample() {
                     answer?.barcode === barcode && (answer.tone === "error" ? "bg-danger-subtle" : "bg-muted")
                   )}
                 >
-                  <MediaThumb className="max-sm:hidden">{product.media}</MediaThumb>
+                  <MediaThumb size="lg" src={product.image} className="max-sm:hidden" />
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-base leading-snug font-medium">{product.title}</span>
                     {product.option && <span className="text-sm">{product.option}</span>}

@@ -10,7 +10,7 @@ export default function ResourcePickerField() {
   const [target, setTarget] = React.useState<ResourceTarget>({
     scope: "products",
     categories: ["aksesuar"],
-    products: { tisort: ["tisort-Siyah / S", "tisort-Siyah / M"], canta: [], saat: ["saat-Kahve", "saat-Siyah"] },
+    products: { kapusonlu: ["kapusonlu-Bordo / S", "kapusonlu-Bordo / M"], canta: [], kartlik: ["kartlik-Taba", "kartlik-Yeşil"] },
   })
 
   return (

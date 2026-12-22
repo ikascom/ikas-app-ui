@@ -1,15 +1,15 @@
 "use client"
 
-import { BackpackIcon, CoffeeIcon, ShirtIcon, WatchIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { ChangeReview, type Change } from "@/components/ikas/change-review"
+import { photos } from "@/demos/_photos"
 
 const changes: Change[] = [
-  { id: "1", kind: "money", title: "Basic oversize tişört", media: <ShirtIcon />, field: "Satış fiyatı", before: 449, after: 494 },
-  { id: "2", kind: "money", title: "Günlük sırt çantası", media: <BackpackIcon />, field: "Satış fiyatı", before: 1299, after: 1429 },
-  { id: "3", kind: "money", title: "Deri kayışlı saat", media: <WatchIcon />, field: "Satış fiyatı", before: 2450, after: 269.5, warning: "Fiyat %89 düşüyor. Ondalık ayırıcıyı kontrol edin." },
-  { id: "4", kind: "money", title: "Seramik kupa", media: <CoffeeIcon />, field: "Satış fiyatı", before: 219, after: 241 },
+  { id: "1", kind: "money", title: "Oversize kapüşonlu", image: photos.hoodieRed, field: "Satış fiyatı", before: 1349, after: 1484 },
+  { id: "2", kind: "money", title: "Bel çantası", image: photos.beltBag, field: "Satış fiyatı", before: 749, after: 824 },
+  { id: "3", kind: "money", title: "Kabin boy valiz", image: photos.suitcase, field: "Satış fiyatı", before: 4499, after: 494.9, warning: "Fiyat %89 düşüyor. Ondalık ayırıcıyı kontrol edin." },
+  { id: "4", kind: "money", title: "Deri kartlık", image: photos.cardHolder, field: "Satış fiyatı", before: 649, after: 714 },
 ]
 
 /** Stands in for your API: one product at a time. */

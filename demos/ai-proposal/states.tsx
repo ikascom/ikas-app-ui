@@ -1,12 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { WatchIcon } from "lucide-react"
 
 import { AiProposal, type AiProposalPart } from "@/components/ikas/ai-proposal"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
+import { photos } from "@/demos/_photos"
 
-const written: AiProposalPart[] = [{ text: "Deri kayışlı klasik kol saati, 40 mm kasa." }, { text: "Su geçirmezliği 3 ATM." }]
+const written: AiProposalPart[] = [{ text: "Dana derisinden kartlık, altı kart bölmeli." }, { text: "Ortasında katlanmış para için bir cep var." }]
 
 type View = "loading" | "error" | "empty"
 
@@ -36,10 +36,10 @@ export default function AiProposalStates() {
         ]}
       />
       <AiProposal
-        title="Deri kayışlı saat"
+        title="Deri kartlık"
         field="Ürün açıklaması"
-        media={<WatchIcon />}
-        current="Saat. Deri kayış."
+        image={photos.cardHolder}
+        current="Kartlık. Gerçek deri."
         suggestion={view === "ready" ? written : []}
         loading={view === "loading"}
         error={view === "error"}

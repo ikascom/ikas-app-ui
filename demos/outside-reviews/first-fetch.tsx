@@ -5,6 +5,7 @@ import { toast } from "sonner"
 
 import { countStars, type ReviewDisplay } from "@/lib/review-display"
 import { OutsideReviews } from "@/components/ikas/outside-reviews"
+import { photos } from "@/demos/_photos"
 
 import { marketplace, reviews } from "./_reviews"
 
@@ -23,7 +24,7 @@ export default function OutsideReviewsFirstFetch() {
       counts={countStars(shown)}
       value={display}
       onValueChange={setDisplay}
-      product={{ title: "Kabin boy valiz" }}
+      product={{ title: "Kabin boy valiz", image: photos.suitcase }}
       onFetch={async () => {
         await new Promise((resolve) => setTimeout(resolve, 900))
         // The first try fails, so you can see what the merchant reads.

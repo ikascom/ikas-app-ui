@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BackpackIcon, CheckIcon, CoffeeIcon, EyeOffIcon, GlassesIcon, InboxIcon, ShirtIcon, SparklesIcon, WatchIcon } from "lucide-react"
+import { CheckIcon, EyeOffIcon, InboxIcon, SparklesIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
@@ -14,25 +14,26 @@ import { MediaThumb } from "@/components/ikas/media-thumb"
 import { PageHeader } from "@/components/ikas/page"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
 import { SplitLayout, SplitList, SplitListItem } from "@/components/ikas/split-layout"
+import { photos } from "@/demos/_photos"
 
 type State = "waiting" | "published" | "hidden"
-type Product = { icon: React.ReactNode; title: string; price: number; stock: number; facts: { label: string; /** Null: the store never filled it in. */ value: string | null }[] }
+type Product = { image: string; title: string; price: number; stock: number; facts: { label: string; /** Null: the store never filled it in. */ value: string | null }[] }
 type Question = { id: string; product: string; customer: string; time: string; text: string; draft: string; state: State; /** Labels of the facts the draft was written from. */ from?: string[] }
 
 const products: Record<string, Product> = {
-  gomlek: { icon: <ShirtIcon />, title: "Keten gömlek", price: 899, stock: 42, facts: [{ label: "Kumaş", value: "%100 keten" }, { label: "Ağırlık", value: "160 g/m²" }, { label: "Kalıp", value: "Bol" }] },
-  canta: { icon: <BackpackIcon />, title: "Günlük sırt çantası", price: 1299, stock: 18, facts: [{ label: "Ölçü", value: "44 × 30 × 14 cm" }, { label: "Ağırlık", value: "780 g" }, { label: "Garanti", value: "2 yıl" }] },
-  saat: { icon: <WatchIcon />, title: "Deri kayışlı saat", price: 2450, stock: 27, facts: [{ label: "Kasa", value: "40 mm" }, { label: "Kayış boyu", value: null }, { label: "Su geçirmezlik", value: "3 ATM" }] },
-  gozluk: { icon: <GlassesIcon />, title: "Yuvarlak güneş gözlüğü", price: 749, stock: 64, facts: [{ label: "Cam", value: "UV400" }, { label: "Çerçeve", value: "Metal" }] },
-  kupa: { icon: <CoffeeIcon />, title: "Seramik kupa", price: 219, stock: 0, facts: [{ label: "Hacim", value: "320 ml" }, { label: "Bakım", value: "Bulaşık makinesinde yıkanabilir" }] },
+  kapusonlu: { image: photos.hoodieBlue, title: "Oversize kapüşonlu", price: 1349, stock: 42, facts: [{ label: "Kumaş", value: "%80 pamuk, %20 polyester" }, { label: "Ağırlık", value: "380 g/m²" }, { label: "Kalıp", value: "Bol" }] },
+  valiz: { image: photos.suitcase, title: "Kabin boy valiz", price: 4499, stock: 18, facts: [{ label: "Ölçü", value: "55 × 36 × 22 cm" }, { label: "Ağırlık", value: "2,9 kg" }, { label: "Garanti", value: "2 yıl" }] },
+  kilif: { image: photos.laptopSleeve, title: "Laptop kılıfı", price: 899, stock: 27, facts: [{ label: "Dış ölçü", value: "37 × 27 cm" }, { label: "İç ölçü", value: null }, { label: "Malzeme", value: "Keçe astar" }] },
+  sapka: { image: photos.capPink, title: "Nakışlı şapka", price: 799.5, stock: 64, facts: [{ label: "Beden", value: "Tek beden, ayarlanabilir" }, { label: "Kumaş", value: "%100 pamuk" }] },
+  kartlik: { image: photos.cardHolder, title: "Deri kartlık", price: 649, stock: 0, facts: [{ label: "Bölme", value: "6 kart, 1 orta cep" }, { label: "Malzeme", value: "Dana derisi" }] },
 }
 
 const initial: Question[] = [
-  { id: "q1", product: "gomlek", customer: "Elif Y.", time: "12 dk önce", text: "Kumaşı kalın mı? Yazın giymek istiyorum, terletir mi?", draft: "Merhaba, kumaşı 160 g/m² keten, yani ince ve hava alır. Kalıbı bol olduğu için sıcakta rahat olur.", state: "waiting", from: ["Kumaş", "Ağırlık", "Kalıp"] },
-  { id: "q2", product: "canta", customer: "Mert K.", time: "48 dk önce", text: "Bunu uçakta kabine alıyorlar mı, ölçüsü tam kaç?", draft: "Merhaba, 44 × 30 × 14 cm. Sınırlar havayoluna göre değişiyor, biletinizdeki ölçüyle karşılaştırmanızı öneririz.", state: "waiting", from: ["Ölçü"] },
-  { id: "q3", product: "saat", customer: "Zeynep D.", time: "2 sa önce", text: "Bileğim ince, 14 santim. Kayışı olur mu?", draft: "", state: "waiting" },
-  { id: "q4", product: "gozluk", customer: "Can Ö.", time: "Dün", text: "Camları güneşten koruyor mu?", draft: "Evet, camları UV400, güneşin zararlı ışınlarını keser.", state: "published", from: ["Cam"] },
-  { id: "q5", product: "kupa", customer: "Ayşe Ç.", time: "Dün", text: "Bulaşık makinesine girer mi?", draft: "Evet, bulaşık makinesinde yıkayabilirsiniz.", state: "published", from: ["Bakım"] },
+  { id: "q1", product: "kapusonlu", customer: "Elif Y.", time: "12 dk önce", text: "Kumaşı kalın mı? Kışın mont altına giymek istiyorum, çok kabarık durur mu?", draft: "Merhaba, kumaşı 380 g/m², yani kalın ve sıcak tutar. Kalıbı bol olduğu için mont altında bir beden küçüğü daha rahat olur.", state: "waiting", from: ["Kumaş", "Ağırlık", "Kalıp"] },
+  { id: "q2", product: "valiz", customer: "Mert K.", time: "48 dk önce", text: "Bunu uçakta kabine alıyorlar mı, ölçüsü tam kaç?", draft: "Merhaba, tekerlekleriyle birlikte 55 × 36 × 22 cm. Sınırlar havayoluna göre değişiyor, biletinizdeki ölçüyle karşılaştırmanızı öneririz.", state: "waiting", from: ["Ölçü"] },
+  { id: "q3", product: "kilif", customer: "Zeynep D.", time: "2 sa önce", text: "16 inç bilgisayarım sığar mı?", draft: "", state: "waiting" },
+  { id: "q4", product: "sapka", customer: "Can Ö.", time: "Dün", text: "Arkası ayarlanıyor mu?", draft: "Evet, arkasındaki tokayla ayarlanıyor, tek beden.", state: "published", from: ["Beden"] },
+  { id: "q5", product: "kartlik", customer: "Ayşe Ç.", time: "Dün", text: "Kaç kart alıyor?", draft: "Altı kart alıyor, ortasında katlanmış para için bir cebi daha var.", state: "published", from: ["Bölme"] },
 ]
 
 const filters: Record<State, string> = { waiting: "Bekleyen", published: "Yayında", hidden: "Gizli" }
@@ -110,7 +111,7 @@ export default function SplitLayoutQuestions() {
                     setDetailOpen(true)
                   }}
                 >
-                  <MediaThumb>{products[question.product].icon}</MediaThumb>
+                  <MediaThumb src={products[question.product].image} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-baseline justify-between gap-2">
                       <span className="truncate text-sm font-medium">{products[question.product].title}</span>
@@ -159,7 +160,7 @@ function Answer({ question, product, saving, onDraftChange, onPublish, onHide }:
   return (
     <div className="flex flex-1 flex-col gap-5 p-4 @2xl:p-6">
       <div className="flex flex-wrap items-center gap-4">
-        <MediaThumb size="lg">{product.icon}</MediaThumb>
+        <MediaThumb size="lg" src={product.image} />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h2 className="text-[15px] font-semibold">{product.title}</h2>
           <span className="text-sm tabular-nums">{formatMoney(product.price)}</span>

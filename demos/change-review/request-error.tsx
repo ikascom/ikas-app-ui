@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { CoffeeIcon, ShirtIcon } from "lucide-react"
 
 import { ChangeReview, type Change } from "@/components/ikas/change-review"
+import { photos } from "@/demos/_photos"
 
 const changes: Change[] = [
-  { id: "1", kind: "money", title: "Keten gömlek", media: <ShirtIcon />, field: "Satış fiyatı", before: 899, after: 949 },
-  { id: "2", kind: "money", title: "Seramik kupa", media: <CoffeeIcon />, field: "Satış fiyatı", before: 219, after: 229.9 },
+  { id: "1", kind: "money", title: "Örgü bere", image: photos.beanie, field: "Satış fiyatı", before: 449, after: 494 },
+  { id: "2", kind: "money", title: "Deri kartlık", image: photos.cardHolder, field: "Satış fiyatı", before: 649, after: 681.9 },
 ]
 
 /** The whole request fails once: the reason shows, the ticks stay, the same button tries again. No undo here. */

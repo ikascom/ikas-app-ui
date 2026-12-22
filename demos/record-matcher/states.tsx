@@ -1,14 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { WatchIcon } from "lucide-react"
 
 import { RecordMatcher, applyMatchDecision, type MatchDecision, type MatchRecord, type RecordMatch } from "@/components/ikas/record-matcher"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
+import { photos } from "@/demos/_photos"
 
-const products: MatchRecord[] = [{ id: "saat", title: "Deri kayışlı saat, kahve", media: <WatchIcon />, barcode: "8690000001060", price: 2450 }]
+const products: MatchRecord[] = [{ id: "kartlik", title: "Deri kartlık, taba", image: photos.cardHolder, barcode: "8690000001060", price: 649 }]
 const matched: RecordMatch[] = [
-  { record: { id: "p1", title: "Klasik Kol Saati Hakiki Deri Kayış", media: <WatchIcon />, barcode: "8690000001060", price: 2450, note: "58 yorum" }, productId: "saat", state: "matched", reason: "barkodu aynı" },
+  { record: { id: "p1", title: "Hakiki Deri Kartlık Taba", image: photos.cardHolder, barcode: "8690000001060", price: 649, note: "58 yorum" }, productId: "kartlik", state: "matched", reason: "barkodu aynı" },
 ]
 
 type View = "done" | "loading" | "error" | "empty"

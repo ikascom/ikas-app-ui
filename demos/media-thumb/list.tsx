@@ -1,13 +1,16 @@
-import { ShirtIcon } from "lucide-react"
+import { GiftIcon } from "lucide-react"
 
 import { formatMoney } from "@/lib/store-format"
 import { MediaThumb } from "@/components/ikas/media-thumb"
+import { photos } from "@/demos/_photos"
 
 const products = [
-  { id: "1", title: "Keten gömlek", price: 899, icon: <ShirtIcon /> },
-  { id: "2", title: "Seramik kupa", price: 219 },
+  { id: "1", title: "Oversize kapüşonlu", price: 1349, image: photos.hoodieRed },
+  { id: "2", title: "Deri kartlık", price: 649, image: photos.cardHolder },
+  // No image in the store: an icon says what it is.
+  { id: "4", title: "Hediye paketi", price: 49.9, icon: <GiftIcon /> },
   // The file is gone from the store; the neutral area takes its place.
-  { id: "3", title: "Günlük sırt çantası", price: 1299.9, image: "/silinmis-gorsel.webp" },
+  { id: "3", title: "Kabin boy valiz", price: 4499, image: "/silinmis-gorsel.webp" },
 ]
 
 export default function MediaThumbList() {

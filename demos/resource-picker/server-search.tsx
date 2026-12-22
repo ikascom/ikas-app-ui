@@ -10,7 +10,7 @@ import { categories, products } from "@/demos/_products"
 
 const PAGE = 20
 const catalog: ResourceItem[] = Array.from({ length: 9 }, (_, series) =>
-  products.map(({ id, title, group, price }) => ({ id: `${id}-${series}`, title: `${title} ${series + 1}`, group, price }))
+  products.map(({ id, title, group, image, price }) => ({ id: `${id}-${series}`, title: `${title} ${series + 1}`, group, image, price }))
 ).flat()
 
 /** Stands in for your API route. */
@@ -24,7 +24,7 @@ async function fetchProducts(query: ResourceQuery, offset: number) {
 /** A large catalog: the server searches, the picker shows one page at a time and remembers the picks. */
 export default function ResourcePickerServerSearch() {
   const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState<ResourceSelection>({ "kupa-8": [] })
+  const [value, setValue] = React.useState<ResourceSelection>({ "kilif-8": [] })
   const [page, setPage] = React.useState<{ items: ResourceItem[]; total: number }>({ items: [], total: 0 })
   const [status, setStatus] = React.useState<"loading" | "error" | "ready">("loading")
   const query = React.useRef<ResourceQuery>({ text: "", groupId: null })
@@ -63,7 +63,7 @@ export default function ResourcePickerServerSearch() {
         }}
         items={page.items}
         // The saved picks, loaded with the page: they may not be in the first results.
-        selectedItems={catalog.filter((item) => item.id === "kupa-8")}
+        selectedItems={catalog.filter((item) => item.id === "kilif-8")}
         groups={categories}
         onSearch={search}
         loading={status === "loading"}

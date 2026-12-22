@@ -11,7 +11,7 @@ type State = "loading" | "error" | "empty" | "ready"
 /** Loading, failed and empty. A retry keeps what was picked. */
 export default function ResourcePickerStates() {
   const [state, setState] = React.useState<State>("error")
-  const [value, setValue] = React.useState<ResourceSelection>({ kupa: [] })
+  const [value, setValue] = React.useState<ResourceSelection>({ kilif: [] })
 
   function retry() {
     setState("loading")

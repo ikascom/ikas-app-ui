@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { type Campaign } from "@/lib/campaign-content"
 import { CampaignStudio } from "@/components/ikas/campaign-studio"
 import { links, now, palettes } from "@/demos/campaign-popup/_campaigns"
+import { photos } from "@/demos/_photos"
 
 const campaign: Campaign = {
   id: "new",
@@ -17,10 +18,10 @@ const campaign: Campaign = {
   placement: "center",
   rules: { trigger: "scroll", seconds: 5, depth: 40, audience: "all", frequency: "daily", device: "all" },
   blocks: [
-    { id: "a", kind: "image", text: "Yeni sezon çantaları", size: 260 },
-    { id: "b", kind: "title", text: "Yeni sezon çantaları geldi", size: 32 },
-    { id: "c", kind: "text", text: "Dört yeni renk, su geçirmeyen kumaş.", size: 15 },
-    { id: "d", kind: "button", text: "Çantaları görün", size: 15, link: "/yeni-gelenler" },
+    { id: "a", kind: "image", text: "Yeşil tepelerde üç siyah valiz", size: 260, image: photos.travel },
+    { id: "b", kind: "title", text: "Yeni sezon valizleri geldi", size: 32 },
+    { id: "c", kind: "text", text: "Üç boy, sessiz tekerlek, iki yıl garanti.", size: 15 },
+    { id: "d", kind: "button", text: "Valizleri görün", size: 15, link: "/yeni-gelenler" },
   ],
 }
 

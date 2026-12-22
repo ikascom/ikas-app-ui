@@ -1,14 +1,14 @@
 "use client"
 
-import { CoffeeIcon, GlassesIcon, ShirtIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { ChangeReview, type Change } from "@/components/ikas/change-review"
+import { photos } from "@/demos/_photos"
 
 const changes: Change[] = [
-  { id: "1", kind: "text", title: "Keten gömlek", media: <ShirtIcon />, field: "Meta açıklama", before: "Keten gömlek modelleri burada.", after: "Yazlık keten gömlek modelleri: nefes alan kumaş, rahat kalıp, üç renk." },
-  { id: "2", kind: "text", title: "Yuvarlak güneş gözlüğü", media: <GlassesIcon />, field: "Görsel açıklaması", before: "gozluk1 beyaz zemin", after: "İnce metal çerçeveli yuvarlak güneş gözlüğü, beyaz zemin" },
-  { id: "3", kind: "text", title: "Seramik kupa", media: <CoffeeIcon />, field: "Meta açıklama", before: "El yapımı seramik kupa.", after: "El yapımı seramik kupa. Çayı sıcak tutar, uykuya iyi gelir.", warning: "Sağlık iddiası olabilir: \"uykuya iyi gelir\"" },
+  { id: "1", kind: "text", title: "Örgü bere", image: photos.beanie, field: "Meta açıklama", before: "Örgü bere modelleri burada.", after: "Kışlık örgü bere modelleri: yumuşak iplik, tek beden, üç renk." },
+  { id: "2", kind: "text", title: "Yuvarlak güneş gözlüğü", image: photos.glasses, field: "Görsel açıklaması", before: "gozluk1 beyaz zemin", after: "Siyah çerçeveli yuvarlak güneş gözlüğü, beyaz zemin" },
+  { id: "3", kind: "text", title: "Deri kartlık", image: photos.cardHolder, field: "Meta açıklama", before: "Dana derisinden kartlık.", after: "Dana derisinden kartlık. Altı kart alır, sırt ağrısına iyi gelir.", warning: "Sağlık iddiası olabilir: \"sırt ağrısına iyi gelir\"" },
 ]
 
 async function applyTexts(batch: Change[], onProgress: (done: number) => void) {
