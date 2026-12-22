@@ -881,6 +881,27 @@
       }
     },
     {
+      "name": "campaign-content",
+      "type": "registry:lib",
+      "title": "Campaign Content",
+      "description": "Campaign data types, publish checks, countdown and text colors, on the client or server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/campaign-popup",
+      "registryDependencies": [
+        "@ikas/store-color",
+        "@ikas/visitor-rules"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/campaign-content.ts",
+          "type": "registry:lib",
+          "target": "@lib/campaign-content.ts"
+        }
+      ]
+    },
+    {
       "name": "cart-tiers",
       "type": "registry:lib",
       "title": "Cart Tiers",
@@ -2447,6 +2468,33 @@
           "path": "registry/ikas/brand-import.tsx",
           "type": "registry:component",
           "target": "@components/ikas/brand-import.tsx"
+        }
+      ]
+    },
+    {
+      "name": "campaign-popup",
+      "type": "registry:component",
+      "title": "Campaign Popup",
+      "description": "Draws a storefront popup from campaign data for studios, lists, galleries and approvals.",
+      "categories": [
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/campaign-popup",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/campaign-content",
+        "@ikas/media-thumb",
+        "@ikas/store-color",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/campaign-popup.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/campaign-popup.tsx"
         }
       ]
     },
@@ -4175,6 +4223,36 @@
           "path": "registry/ikas/steps.tsx",
           "type": "registry:component",
           "target": "@components/ikas/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "studio-kit",
+      "type": "registry:component",
+      "title": "Studio Kit",
+      "description": "Shared editor parts: undo history, typing on a design, fit to size, request errors.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/studio-kit",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/field",
+        "@ikas/input",
+        "@ikas/select",
+        "@ikas/store-color",
+        "@ikas/tooltip",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/studio-kit.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/studio-kit.tsx"
         }
       ]
     },

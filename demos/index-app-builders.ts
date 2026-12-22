@@ -1,5 +1,8 @@
 import type * as React from "react"
 
+import CampaignPopupChecks from "./campaign-popup/checks"
+import CampaignPopupLayouts from "./campaign-popup/layouts"
+import CampaignPopupTemplates from "./campaign-popup/templates"
 import DisplayRulesBasic from "./display-rules/basic"
 import DisplayRulesList from "./display-rules/list"
 import DocumentDesignerBasic from "./document-designer/basic"
@@ -26,6 +29,9 @@ import TemplateEditorProblems from "./template-editor/problems"
 import TemplateEditorSms from "./template-editor/sms"
 
 export const appBuilderDemos = {
+  "campaign-popup/checks": CampaignPopupChecks,
+  "campaign-popup/layouts": CampaignPopupLayouts,
+  "campaign-popup/templates": CampaignPopupTemplates,
   "display-rules/basic": DisplayRulesBasic,
   "display-rules/list": DisplayRulesList,
   "document-designer/basic": DocumentDesignerBasic,
