@@ -178,6 +178,7 @@ const meta = {
   "health-check": { description: "Scan score with the issues behind it, their effect and one-click fixes.", categories: ["data-display", "feedback"] },
   "measure-grid": { description: "Size chart edited cell by cell, with spreadsheet paste, cm/inch and suspicious values marked.", categories: ["forms"] },
   "priority-resolver": { description: "Orders overlapping campaigns and shows which one wins for a sample cart, and why.", categories: ["forms", "data-display"] },
+  "import-mapper": { description: "Matches columns of an uploaded file to ikas fields, with a first guess and samples.", categories: ["forms"] },
   "profit-breakdown": { description: "Revenue to net profit: one bar, a cost table, and missing costs called out.", categories: ["data-display", "charts"] },
   "experiment-verdict": { description: "Turns A/B test numbers into a decision and holds back until the result is reliable.", categories: ["data-display", "feedback"] },
   "delivery-capacity": { description: "Daily delivery capacity with bookings, open days and the first day customers can pick.", categories: ["forms", "data-display"] },

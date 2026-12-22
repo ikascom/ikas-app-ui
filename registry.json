@@ -2823,6 +2823,34 @@
       ]
     },
     {
+      "name": "import-mapper",
+      "type": "registry:component",
+      "title": "Import Mapper",
+      "description": "Matches columns of an uploaded file to ikas fields, with a first guess and samples.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/import-mapper",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/empty-state",
+        "@ikas/select",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/import-mapper.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/import-mapper.tsx"
+        }
+      ]
+    },
+    {
       "name": "job-monitor",
       "type": "registry:component",
       "title": "Job Monitor",

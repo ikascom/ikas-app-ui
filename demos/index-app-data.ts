@@ -18,6 +18,10 @@ import FirstSyncUnknownTotals from "./first-sync/unknown-totals"
 import HealthCheckBasic from "./health-check/basic"
 import HealthCheckErrors from "./health-check/errors"
 import HealthCheckFirstScan from "./health-check/first-scan"
+import ImportMapperBasic from "./import-mapper/basic"
+import ImportMapperEmpty from "./import-mapper/empty"
+import ImportMapperLoading from "./import-mapper/loading"
+import ImportMapperRequestError from "./import-mapper/request-error"
 import JobMonitorBasic from "./job-monitor/basic"
 import JobMonitorInterrupted from "./job-monitor/interrupted"
 import JobMonitorPartialFailure from "./job-monitor/partial-failure"
@@ -61,6 +65,10 @@ export const appDataDemos = {
   "health-check/basic": HealthCheckBasic,
   "health-check/errors": HealthCheckErrors,
   "health-check/first-scan": HealthCheckFirstScan,
+  "import-mapper/basic": ImportMapperBasic,
+  "import-mapper/empty": ImportMapperEmpty,
+  "import-mapper/loading": ImportMapperLoading,
+  "import-mapper/request-error": ImportMapperRequestError,
   "job-monitor/basic": JobMonitorBasic,
   "job-monitor/interrupted": JobMonitorInterrupted,
   "job-monitor/partial-failure": JobMonitorPartialFailure,
