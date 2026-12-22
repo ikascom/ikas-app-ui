@@ -6,7 +6,7 @@ import { PlusIcon, Trash2Icon } from "lucide-react"
 
 import { isCompleteTier, rewardText, sortTiers, tierProblem, tierProgress, type Tier, type TierReward } from "@/lib/cart-tiers"
 import { INSTANT, SPRING, SPRING_EXIT, usePrefersReducedMotion } from "@/lib/motion"
-import { formatMoney as defaultFormatMoney } from "@/lib/store-format"
+import { formatMoney as defaultFormatMoney, parseAmount } from "@/lib/store-format"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -87,7 +87,29 @@ type TierEditorProps = Omit<React.ComponentProps<"div">, "children" | "defaultVa
 }
 
 const columns = "@lg:grid-cols-[8rem_minmax(0,1fr)_6.5rem_2.25rem]"
-const digits = (text: string, length: number) => Number(text.replace(/\D/g, "").slice(0, length))
+
+type AmountInputProps = Omit<React.ComponentProps<typeof InputGroupInput>, "value" | "onChange"> & { value: number | undefined; max: number; onAmount: (value: number) => void }
+
+/** Keeps the text while it is typed, so "499," can go on to "499,90". */
+function AmountInput({ value, max, onAmount, onBlur, ...props }: AmountInputProps) {
+  const [draft, setDraft] = React.useState<string | null>(null)
+  return (
+    <InputGroupInput
+      inputMode="decimal"
+      value={draft ?? (value ? String(value).replace(".", ",") : "")}
+      onChange={(event) => {
+        const text = event.target.value.replace(/[^\d.,]/g, "")
+        setDraft(text)
+        onAmount(Math.min(max, parseAmount(text) ?? 0))
+      }}
+      onBlur={(event) => {
+        setDraft(null)
+        onBlur?.(event)
+      }}
+      {...props}
+    />
+  )
+}
 
 /** Threshold → reward steps. The cart slider on top answers "what will my customer get?" before saving. */
 function TierEditor({
@@ -101,18 +123,20 @@ function TierEditor({
   formatMoney = defaultFormatMoney,
   labels: labelsProp,
   className,
+  ref,
   ...props
 }: TierEditorProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const reduce = usePrefersReducedMotion()
   const id = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current as HTMLDivElement)
   const list = React.useRef<HTMLDivElement>(null)
   const added = React.useRef(0)
   const focusNext = React.useRef<string | null>(null)
 
   const highest = Math.max(0, ...value.map((tier) => tier.threshold))
-  const ceiling = Math.max(500, Math.ceil((highest * 1.25) / 100) * 100)
+  const ceiling = Math.max(500, Math.ceil(Math.max(highest * 1.25, sampleTotal ?? 0) / 100) * 100)
   // About a hundred steps or more, on round amounts: 10 up to a few thousand, 100 above ten thousand.
   const step = 10 ** Math.max(1, Math.floor(Math.log10(ceiling)) - 2)
   const [ownTotal, setOwnTotal] = React.useState(() => Math.round(ceiling / 2 / step) * step)
@@ -132,10 +156,21 @@ function TierEditor({
   const update = (tierId: string, patch: Partial<Tier>) => onValueChange(value.map((tier) => (tier.id === tierId ? { ...tier, ...patch } : tier)))
 
   // Not while typing and not between two fields: a row that moves under the pointer or the caret is lost.
-  function sortOnLeave(event: React.FocusEvent) {
-    if (list.current?.contains(event.relatedTarget)) return
+  // Waits for the click that took the focus: rows moving between its two halves would swallow it.
+  const settle = React.useEffectEvent(() => {
+    const now = document.activeElement
+    if (!list.current || list.current.contains(now) || now?.closest("[data-slot=select-content]")) return
     const sorted = sortTiers(value)
     if (sorted.some((tier, index) => tier !== value[index])) onValueChange(sorted)
+  })
+  const [left, setLeft] = React.useState(0)
+  React.useEffect(() => {
+    if (left === 0) return
+    const timer = window.setTimeout(() => settle(), 200)
+    return () => window.clearTimeout(timer)
+  }, [left])
+  function sortOnLeave(event: React.FocusEvent) {
+    if (!list.current?.contains(event.relatedTarget)) setLeft((count) => count + 1)
   }
 
   function add() {
@@ -207,16 +242,16 @@ function TierEditor({
                   <div role="group" aria-label={name} className={cn("grid grid-cols-[minmax(0,1fr)_6rem_2.25rem] items-center gap-2 border-b py-3 @lg:border-0 @lg:py-1", columns)}>
                     <InputGroup className="col-span-2 @lg:col-span-1">
                       <InputGroupAddon>{currencySymbol}</InputGroupAddon>
-                      <InputGroupInput
+                      <AmountInput
                         aria-label={`${name}: ${labels.threshold.toLocaleLowerCase("tr")}`}
                         {...invalid(wrongAmount)}
                         data-focus={`threshold-${tier.id}`}
-                        inputMode="numeric"
-                        value={tier.threshold || ""}
-                        onChange={(event) => update(tier.id, { threshold: digits(event.target.value, 7) })}
+                        value={tier.threshold}
+                        max={9_999_999}
+                        onAmount={(threshold) => update(tier.id, { threshold })}
                       />
                     </InputGroup>
-                    <Select value={tier.reward} onValueChange={(reward: TierReward) => update(tier.id, { reward, percent: tier.percent ?? 10 })}>
+                    <Select value={tier.reward} onValueChange={(reward: TierReward) => update(tier.id, { reward, ...(reward === "percent" && { percent: tier.percent ?? 10 }) })}>
                       <SelectTrigger className={cn("row-start-2 w-full @lg:row-start-auto", tier.reward !== "percent" && "col-span-2 @lg:col-span-1")} aria-label={`${name}: ${labels.reward.toLocaleLowerCase("tr")}`}>
                         <SelectValue />
                       </SelectTrigger>
@@ -232,12 +267,12 @@ function TierEditor({
                     {tier.reward === "percent" && (
                       <InputGroup className="row-start-2 @lg:row-start-auto">
                         <InputGroupAddon>%</InputGroupAddon>
-                        <InputGroupInput
+                        <AmountInput
                           aria-label={`${name}: ${labels.percent}`}
                           {...invalid(problem === "percent")}
-                          inputMode="numeric"
-                          value={tier.percent || ""}
-                          onChange={(event) => update(tier.id, { percent: Math.min(100, digits(event.target.value, 3)) })}
+                          value={tier.percent}
+                          max={100}
+                          onAmount={(percent) => update(tier.id, { percent })}
                         />
                       </InputGroup>
                     )}

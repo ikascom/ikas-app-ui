@@ -13,6 +13,19 @@ export function formatMoney(value: number, currency = "TRY", locale = "tr-TR") {
   }).format(value)
 }
 
+/**
+ * Reads what a merchant typed or pasted: "499,90", "1.500,00", "1.500" and "499.90". Null when there is no number.
+ * Never strip the signs by hand: "499,90" would become 49990.
+ */
+export function parseAmount(text: string) {
+  const clean = text.replace(/[^\d.,]/g, "")
+  if (!/\d/.test(clean)) return null
+  // A single dot before one or two last digits is a decimal point; any other dot groups thousands.
+  const plain = clean.includes(",") ? clean.replace(/\./g, "").replace(",", ".") : /^\d+\.\d{0,2}$/.test(clean) ? clean : clean.replace(/\./g, "")
+  const value = Number.parseFloat(plain)
+  return Number.isFinite(value) ? Math.round(value * 100) / 100 : null
+}
+
 /** "1.240" */
 export const formatCount = (value: number) => new Intl.NumberFormat("tr-TR").format(value)
 

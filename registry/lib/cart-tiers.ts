@@ -46,7 +46,9 @@ export function tierProgress(tiers: Tier[], total: number): TierProgress {
   const sorted = sortTiers(tiers.filter(isCompleteTier))
   const reached = sorted.filter((tier) => tier.threshold <= total)
   const next = sorted.find((tier) => tier.threshold > total)
-  const better = (tier: Tier, other: Tier) => (tier.percent ?? 0) > (other.percent ?? 0) || ((tier.percent ?? 0) === (other.percent ?? 0) && reached.indexOf(tier) < reached.indexOf(other))
+  // A rate left over from an earlier choice says nothing about shipping or a gift.
+  const rate = (tier: Tier) => (tier.reward === "percent" ? (tier.percent ?? 0) : 0)
+  const better = (tier: Tier, other: Tier) => rate(tier) > rate(other) || (rate(tier) === rate(other) && reached.indexOf(tier) < reached.indexOf(other))
   const earned = reached.filter((tier) => reached.every((other) => other === tier || other.reward !== tier.reward || better(tier, other)))
   return { reached, earned, next, remaining: next ? next.threshold - total : 0 }
 }
