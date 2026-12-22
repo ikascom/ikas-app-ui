@@ -91,6 +91,7 @@ const meta = {
   "template-text": { description: "Fills {variables} in a message with a record's values, on the client or the server.", categories: ["utilities"] },
   "experiment-result": { description: "A/B test verdict from visitors and orders, safe to check daily, on client or server.", categories: ["utilities"] },
   "prize-draw": { description: "Weighted prize draw and trial runs for wheels and scratch cards; draw on the server.", categories: ["utilities"] },
+  "cart-tiers": { description: "Works out which cart goal rewards a total has earned, on the client or server.", categories: ["utilities"] },
   "ui-rules": { title: "UI Rules for AI agents", description: "ikas-ui.md design rules for AI coding agents; reference it from AGENTS.md or CLAUDE.md.", categories: ["ai"] },
 
   // Primitives (registry/ui)
@@ -179,6 +180,7 @@ const meta = {
   "experiment-verdict": { description: "Turns A/B test numbers into a decision and holds back until the result is reliable.", categories: ["data-display", "feedback"] },
   "delivery-capacity": { description: "Daily delivery capacity with bookings, open days and the first day customers can pick.", categories: ["forms", "data-display"] },
   "odds-editor": { description: "Prize weights for wheels and scratch cards, with chances, expected cost and a trial run.", categories: ["forms"] },
+  "tier-editor": { description: "Cart goal tiers with rewards and a sample cart that shows what customers earn.", categories: ["forms"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

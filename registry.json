@@ -881,6 +881,23 @@
       }
     },
     {
+      "name": "cart-tiers",
+      "type": "registry:lib",
+      "title": "Cart Tiers",
+      "description": "Works out which cart goal rewards a total has earned, on the client or server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/tier-editor",
+      "files": [
+        {
+          "path": "registry/lib/cart-tiers.ts",
+          "type": "registry:lib",
+          "target": "@lib/cart-tiers.ts"
+        }
+      ]
+    },
+    {
       "name": "experiment-result",
       "type": "registry:lib",
       "title": "Experiment Result",
@@ -3470,6 +3487,37 @@
           "path": "registry/ikas/theme-switch.tsx",
           "type": "registry:component",
           "target": "@components/ikas/theme-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tier-editor",
+      "type": "registry:component",
+      "title": "Tier Editor",
+      "description": "Cart goal tiers with rewards and a sample cart that shows what customers earn.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/tier-editor",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/cart-tiers",
+        "@ikas/input-group",
+        "@ikas/motion",
+        "@ikas/select",
+        "@ikas/slider",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/tier-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/tier-editor.tsx"
         }
       ]
     },

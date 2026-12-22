@@ -32,6 +32,9 @@ import ProfitBreakdownBasic from "./profit-breakdown/basic"
 import ProfitBreakdownError from "./profit-breakdown/error"
 import ProfitBreakdownLoss from "./profit-breakdown/loss"
 import ProfitBreakdownNoSales from "./profit-breakdown/no-sales"
+import TierEditorBasic from "./tier-editor/basic"
+import TierEditorEmpty from "./tier-editor/empty"
+import TierEditorProblems from "./tier-editor/problems"
 
 export const appDataDemos = {
   "app-status/basic": AppStatusBasic,
@@ -66,4 +69,7 @@ export const appDataDemos = {
   "profit-breakdown/error": ProfitBreakdownError,
   "profit-breakdown/loss": ProfitBreakdownLoss,
   "profit-breakdown/no-sales": ProfitBreakdownNoSales,
+  "tier-editor/basic": TierEditorBasic,
+  "tier-editor/empty": TierEditorEmpty,
+  "tier-editor/problems": TierEditorProblems,
 } satisfies Record<string, () => React.ReactNode>
