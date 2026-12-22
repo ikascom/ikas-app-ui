@@ -1070,6 +1070,23 @@
       ]
     },
     {
+      "name": "review-display",
+      "type": "registry:lib",
+      "title": "Review Display",
+      "description": "Picks, sorts and counts store reviews and masks customer names, on server or client.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/outside-reviews",
+      "files": [
+        {
+          "path": "registry/lib/review-display.ts",
+          "type": "registry:lib",
+          "target": "@lib/review-display.ts"
+        }
+      ]
+    },
+    {
       "name": "rule-logic",
       "type": "registry:lib",
       "title": "Rule Logic",
@@ -3673,6 +3690,40 @@
           "path": "registry/ikas/odds-editor.tsx",
           "type": "registry:component",
           "target": "@components/ikas/odds-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "outside-reviews",
+      "type": "registry:component",
+      "title": "Outside Reviews",
+      "description": "Reviews from an outside source in a store widget, with connection state and display settings.",
+      "categories": [
+        "data-display",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/outside-reviews",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/field",
+        "@ikas/media-thumb",
+        "@ikas/review-display",
+        "@ikas/segmented-control",
+        "@ikas/select",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/switch",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/outside-reviews.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/outside-reviews.tsx"
         }
       ]
     },

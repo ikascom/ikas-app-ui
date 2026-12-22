@@ -24,6 +24,10 @@ import FormBuilderBasic from "./form-builder/basic"
 import FormBuilderEmpty from "./form-builder/empty"
 import FormBuilderLoading from "./form-builder/loading"
 import FormBuilderUnfinished from "./form-builder/unfinished"
+import OutsideReviewsDisconnected from "./outside-reviews/disconnected"
+import OutsideReviewsFirstFetch from "./outside-reviews/first-fetch"
+import OutsideReviewsMarketplace from "./outside-reviews/marketplace"
+import OutsideReviewsWidget from "./outside-reviews/widget"
 import RuleBuilderBasic from "./rule-builder/basic"
 import RuleBuilderExplain from "./rule-builder/explain"
 import RuleBuilderProblems from "./rule-builder/problems"
@@ -65,6 +69,10 @@ export const appBuilderDemos = {
   "form-builder/empty": FormBuilderEmpty,
   "form-builder/loading": FormBuilderLoading,
   "form-builder/unfinished": FormBuilderUnfinished,
+  "outside-reviews/disconnected": OutsideReviewsDisconnected,
+  "outside-reviews/first-fetch": OutsideReviewsFirstFetch,
+  "outside-reviews/marketplace": OutsideReviewsMarketplace,
+  "outside-reviews/widget": OutsideReviewsWidget,
   "rule-builder/basic": RuleBuilderBasic,
   "rule-builder/explain": RuleBuilderExplain,
   "rule-builder/problems": RuleBuilderProblems,
