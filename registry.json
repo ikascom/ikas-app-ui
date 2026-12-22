@@ -920,6 +920,23 @@
       ]
     },
     {
+      "name": "store-format",
+      "type": "registry:lib",
+      "title": "Store Format",
+      "description": "Turkish money and count formatting, plus accent-insensitive search keys for product names.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/tokens",
+      "files": [
+        {
+          "path": "registry/lib/store-format.ts",
+          "type": "registry:lib",
+          "target": "@lib/store-format.ts"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "Utils",
@@ -2442,6 +2459,30 @@
           "path": "registry/ikas/layout.tsx",
           "type": "registry:component",
           "target": "@components/ikas/layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "media-thumb",
+      "type": "registry:component",
+      "title": "Media Thumb",
+      "description": "Product image for lists and panels, with a neutral area when it is missing.",
+      "categories": [
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/media-thumb",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/media-thumb.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/media-thumb.tsx"
         }
       ]
     },

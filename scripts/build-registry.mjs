@@ -32,7 +32,7 @@ const docsPages = new Set(
     ? fs.readdirSync(path.join(root, "registry/ikas")).map((f) => f.replace(/\.\w+$/, ""))
     : []
 )
-for (const name of ["accordion", "alert-dialog", "badge", "breadcrumb", "button", "button-group", "calendar", "card", "combobox", "drawer", "questionnaire", "sheet", "wheel-picker"])
+for (const name of ["accordion", "alert-dialog", "badge", "breadcrumb", "button", "button-group", "calendar", "card", "combobox", "drawer", "questionnaire", "sheet", "slider", "wheel-picker"])
   docsPages.add(name)
 /** Items documented on a page with another path. */
 const docsPaths = {
@@ -40,6 +40,8 @@ const docsPaths = {
   "island-toast": "components/toast",
   "use-delayed-loading": "components/primitives",
   status: "tokens",
+  "store-format": "tokens",
+  "template-text": "components/variable-field",
   theme: "tokens",
   motion: "motion",
   "ui-rules": "ai-agent",
@@ -80,6 +82,7 @@ const meta = {
   utils: { description: "The cn() helper that merges Tailwind class names; used by every component.", categories: ["utilities"] },
   motion: { description: "Shared spring and easing tokens so all animations in the app move the same way.", categories: ["motion", "utilities"] },
   status: { description: "Status tint classes (info, success, warning, danger, neutral) for surfaces, text, icons and actions.", categories: ["utilities", "feedback"] },
+  "store-format": { description: "Turkish money and count formatting, plus accent-insensitive search keys for product names.", categories: ["utilities"] },
   "ui-rules": { title: "UI Rules for AI agents", description: "ikas-ui.md design rules for AI coding agents; reference it from AGENTS.md or CLAUDE.md.", categories: ["ai"] },
 
   // Primitives (registry/ui)
@@ -147,6 +150,7 @@ const meta = {
   "expandable-search": { description: "Search icon that expands into a text input and stays open while filled.", categories: ["forms", "navigation"] },
   launchpad: { title: "Launchpad", description: "First-run setup steps for the app home; the active step opens with its actions.", categories: ["feedback", "layout"] },
   layout: { title: "Layout", description: "Column presets (main-aside, half, third) and numbered SettingsGroup sections for settings screens.", categories: ["layout"] },
+  "media-thumb": { description: "Product image for lists and panels, with a neutral area when it is missing.", categories: ["data-display"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },
