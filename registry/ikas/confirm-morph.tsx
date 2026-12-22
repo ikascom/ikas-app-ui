@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
-import { usePrefersReducedMotion } from "@/lib/motion"
+import { EASE_OUT, FADE_IN, FADE_OUT, usePrefersReducedMotion } from "@/lib/motion"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { AnimatedCheckIcon } from "@/components/ikas/animated-check"
@@ -83,8 +84,10 @@ function ConfirmMorph({
   const [view, setView] = React.useState<Exclude<ConfirmPhase, "idle">>("asking")
   const [error, setError] = React.useState("")
   const [slow, setSlow] = React.useState(false)
-  /** Where the button sits in the footer; the strip grows out of there. */
-  const [origin, setOrigin] = React.useState(0)
+  /** Where the button sits in the footer; the strip grows out of there. Null until measured. */
+  const [origin, setOrigin] = React.useState<number | null>(null)
+  /** Counts the openings, so a new question never starts out as the last result. */
+  const [round, setRound] = React.useState(0)
   /** Height of the tallest words so far: the footer makes room for them and keeps it until the strip closes. */
   const [height, setHeight] = React.useState(0)
   const root = React.useRef<HTMLDivElement>(null)
@@ -106,6 +109,18 @@ function ConfirmMorph({
       alive.current = false
     }
   }, [])
+
+  // Known before the first press: the strip must already lie on the button when it starts to grow.
+  React.useLayoutEffect(() => {
+    if (open || !root.current || !trigger.current) return
+    const [area, button] = [root.current, trigger.current]
+    const measure = () => setOrigin(button.offsetLeft)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(area)
+    observer.observe(button)
+    return () => observer.disconnect()
+  }, [open])
 
   React.useEffect(() => {
     if (!open || !content.current) return
@@ -163,8 +178,8 @@ function ConfirmMorph({
   }
 
   function start() {
-    setOrigin(trigger.current?.offsetLeft ?? 0)
     setHeight(0)
+    setRound(round + 1)
     if (direct) void run()
     else setPhase("asking")
   }
@@ -174,7 +189,35 @@ function ConfirmMorph({
   const asks = view === "asking" || view === "error"
   const danger = view !== "done" && (color === "red" || view === "error")
   // 40px: the button and the 4px the strip reaches below it. A taller strip still closes onto the button.
-  const closed = `inset(calc(100% - 40px) 6px 4px ${origin + 6}px round 8px)`
+  const left = (origin ?? 0) + 6
+  const closed = `inset(calc(100% - 40px) 6px 4px ${left}px round 8px)`
+  // Out, one move: the button turns solid under the press and that same shape grows over the footer.
+  // Back: the words go first, the shape returns to the button and only there takes its colors again, so
+  // two texts never lie on top of each other. Visibility waits only on the way back; on the way in a
+  // hidden first frame would refuse focus.
+  const settling = phase === "done" || phase === "error" ? 160 : 0
+  const surfaceTransition = reduce
+    ? `opacity 150ms var(--ease-out), visibility 0s ${open ? 0 : 150}ms`
+    : open
+      ? `clip-path 260ms var(--ease-drawer), background-color ${settling}ms ease, color ${settling}ms ease`
+      : "clip-path 200ms var(--ease-drawer), background-color 130ms ease 100ms, color 130ms ease 100ms, visibility 0s 230ms"
+  /** The words arrive once there is a surface to read them on, moving the way the strip opens. */
+  const arrive = (delay: number, from: string): React.CSSProperties =>
+    reduce
+      ? {}
+      : {
+          opacity: open ? 1 : 0,
+          translate: open ? "0" : from,
+          filter: open ? "blur(0)" : "blur(2px)",
+          transition: open
+            ? `opacity 140ms ease-out ${delay}ms, filter 140ms ease-out ${delay}ms, translate 220ms var(--ease-out) ${delay}ms`
+            : "opacity 70ms ease-out, filter 70ms ease-out, translate 0s 230ms",
+        }
+  const swap = {
+    initial: { opacity: 0, y: reduce ? 0 : 6, filter: reduce ? "blur(0px)" : "blur(2px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: reduce ? 0.15 : 0.18, ease: EASE_OUT } },
+    exit: { opacity: 0, y: reduce ? 0 : -6, filter: reduce ? "blur(0px)" : "blur(2px)", transition: FADE_OUT },
+  }
 
   return (
     <div
@@ -182,7 +225,7 @@ function ConfirmMorph({
       data-phase={phase}
       {...props}
       ref={root}
-      className={cn("relative flex w-full flex-col justify-end", !reduce && "transition-[min-height] duration-240 ease-(--ease-out)", className)}
+      className={cn("relative flex w-full flex-col justify-end", !reduce && "transition-[min-height] duration-260 ease-(--ease-drawer)", className)}
       // The strip reaches 4px past the footer on each side; one row of buttons is 36px.
       style={{ minHeight: open ? Math.max(36, height - 8) : 36, ...style }}
     >
@@ -206,19 +249,14 @@ function ConfirmMorph({
         onKeyDown={ignoreRepeat}
         className={cn(
           "absolute -inset-x-1.5 -bottom-1 z-10 flex min-h-[calc(100%+8px)] rounded-lg text-sm outline-none forced-colors:border",
-          danger ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
+          // Closed it wears the button's own colors, so the hand-over at the end cannot be seen.
+          !open && !reduce && color === "red" ? "bg-card text-red-subtle-foreground" : danger ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
         )}
         style={{
           clipPath: open || reduce ? "inset(0 round 8px)" : closed,
-          opacity: open ? 1 : 0,
+          opacity: reduce && !open ? 0 : 1,
           visibility: open ? "visible" : "hidden",
-          // Out: grow. Back: shrink onto the button first, then dissolve into it. Visibility waits only on the way
-          // back; on the way in a hidden first frame would refuse focus.
-          transition: reduce
-            ? `opacity 150ms var(--ease-out), visibility 0s ${open ? 0 : 150}ms`
-            : open
-              ? "clip-path 240ms var(--ease-out), opacity 80ms ease-out, background-color 160ms ease"
-              : "clip-path 200ms var(--ease-out), opacity 120ms ease-out 130ms, visibility 0s 250ms",
+          transition: surfaceTransition,
         }}
       >
         {/* The button's own face, exactly over the button: the strip leaves it and lands on it. */}
@@ -226,7 +264,7 @@ function ConfirmMorph({
           <span
             aria-hidden
             className="absolute right-1.5 bottom-1 flex h-9 items-center justify-center gap-2 font-medium whitespace-nowrap [&_svg]:size-4"
-            style={{ left: origin + 6, opacity: open ? 0 : 1, transition: open ? "opacity 90ms ease-out" : "opacity 110ms ease-out 70ms" }}
+            style={{ left, opacity: open ? 0 : 1, filter: open ? "blur(2px)" : "blur(0)", transition: open ? "opacity 70ms ease-out, filter 70ms ease-out" : "opacity 100ms ease-out 70ms, filter 100ms ease-out 70ms" }}
           >
             {icon}
             {label}
@@ -234,42 +272,48 @@ function ConfirmMorph({
         )}
         <div
           ref={content}
-          className="flex min-w-0 flex-1 flex-wrap items-center self-center justify-end gap-x-2 gap-y-1.5 py-1.5 pr-1.5 pl-3.5"
-          style={{ opacity: open ? 1 : 0, transition: `opacity ${open ? "160ms var(--ease-out) 40ms" : "90ms ease-out"}` }}
+          className="relative flex min-w-0 flex-1 flex-wrap items-center self-center justify-end gap-x-2 gap-y-1.5 py-1.5 pr-1.5 pl-3.5"
         >
-          {/* Keyed so the words change in place; the surface itself never remounts. */}
-          <span key={view} className={cn("flex min-w-0 flex-[1_1_9rem] items-center gap-2 font-medium", !reduce && "animate-in duration-220 ease-(--ease-out) fade-in-0 slide-in-from-right-1")}>
-            {view === "pending" && slow && <Spinner />}
-            {view === "done" && <AnimatedCheckIcon />}
-            <span className="min-w-0 leading-snug [overflow-wrap:anywhere]">{message}</span>
+          <span className="min-w-0 flex-[1_1_9rem] font-medium" style={arrive(40, "10px")}>
+            <AnimatePresence key={round} mode="popLayout" initial={false}>
+              <motion.span key={view} {...swap} className="flex min-w-0 items-center gap-2">
+                {view === "pending" && slow && <Spinner />}
+                {view === "done" && <AnimatedCheckIcon />}
+                <span className="min-w-0 leading-snug [overflow-wrap:anywhere]">{message}</span>
+              </motion.span>
+            </AnimatePresence>
           </span>
-          {asks && (
-            <span className="flex shrink-0 gap-1">
-              <Button
-                ref={cancel}
-                type="button"
-                size="sm"
-                variant="ghost"
-                className="text-current hover:bg-current/15 hover:text-current focus-visible:ring-current/50 active:bg-current/20"
-                // The second half of a double click can land on either answer: it was meant for the first button.
-                onClick={(event) => event.detail <= 1 && setPhase("idle")}
-              >
-                {cancelLabel}
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                className={
-                  danger
-                    ? "[--c-fg:var(--destructive)] [--c:var(--destructive-foreground)] focus-visible:ring-destructive-foreground/50"
-                    : "[--c-fg:var(--primary)] [--c:var(--primary-foreground)] focus-visible:ring-primary-foreground/50"
-                }
-                onClick={(event) => event.detail <= 1 && void run()}
-              >
-                {view === "error" ? retryLabel : confirmLabel}
-              </Button>
-            </span>
-          )}
+          <span className="shrink-0 empty:hidden" style={arrive(90, "0")}>
+            <AnimatePresence key={round} mode="popLayout" initial={false}>
+              {asks && (
+                <motion.span key="answers" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: FADE_IN }} exit={{ opacity: 0, transition: FADE_OUT }} className="flex gap-1">
+                  <Button
+                    ref={cancel}
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="text-current hover:bg-current/15 hover:text-current focus-visible:ring-current/50 active:bg-current/20"
+                    // The second half of a double click can land on either answer: it was meant for the first button.
+                    onClick={(event) => event.detail <= 1 && setPhase("idle")}
+                  >
+                    {cancelLabel}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    className={
+                      danger
+                        ? "[--c-fg:var(--destructive)] [--c:var(--destructive-foreground)] focus-visible:ring-destructive-foreground/50"
+                        : "[--c-fg:var(--primary)] [--c:var(--primary-foreground)] focus-visible:ring-primary-foreground/50"
+                    }
+                    onClick={(event) => event.detail <= 1 && void run()}
+                  >
+                    {view === "error" ? retryLabel : confirmLabel}
+                  </Button>
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
         </div>
       </div>
       <span role="status" className="sr-only">
