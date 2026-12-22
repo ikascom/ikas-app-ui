@@ -83,6 +83,7 @@ function HoldButton({ label, icon, pendingLabel, doneLabel, consequence, onConfi
   const fill = React.useRef<HTMLSpanElement>(null)
   const hold = React.useRef<Hold | null>(null)
   const alive = React.useRef(true)
+  const running = React.useRef(false)
   const busy = phase === "pending" || phase === "done"
 
   function paint(state: "filling" | "draining" | "full", instant = false) {
@@ -107,6 +108,9 @@ function HoldButton({ label, icon, pendingLabel, doneLabel, consequence, onConfi
   }
 
   async function commit() {
+    // The dialog can still be clicked while it closes.
+    if (running.current) return
+    running.current = true
     setPhase("pending")
     setNotice(pendingLabel)
     // Only now: a message that left while the press was on would move the button from under the finger.
@@ -122,15 +126,23 @@ function HoldButton({ label, icon, pendingLabel, doneLabel, consequence, onConfi
       setPhase("idle")
       setNotice("")
       setError((reason instanceof Error && reason.message) || text.error)
+    } finally {
+      running.current = false
     }
   }
+
+  // The press takes 1.2 seconds: what runs at its end is the action as it is then.
+  const latest = React.useRef(commit)
+  React.useLayoutEffect(() => {
+    latest.current = commit
+  })
 
   function arm(current: Hold) {
     current.since = performance.now()
     current.inside = true
     current.timer = window.setTimeout(() => {
       current.spent = true
-      void commit()
+      void latest.current()
     }, HOLD_MS)
     paint("filling")
     setPhase("holding")
@@ -254,7 +266,12 @@ function HoldButton({ label, icon, pendingLabel, doneLabel, consequence, onConfi
         }}
         onKeyUp={(event) => {
           if (event.key === " ") event.preventDefault()
-          if (hold.current?.by === "key" && hold.current.key === event.key) release(true)
+          const current = hold.current
+          if (current?.by !== "key" || current.key !== event.key) return
+          // A tap on the key is how someone who cannot hold it asks for the other way.
+          const tapped = !current.spent && performance.now() - current.since < TAP_MS
+          release(true)
+          if (tapped) setAsking(true)
         }}
         onBlur={() => release()}
         // No press behind it: assistive technology. Holding is impossible there, so ask instead.

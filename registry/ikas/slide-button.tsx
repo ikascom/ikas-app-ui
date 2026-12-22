@@ -124,6 +124,7 @@ function SlideButton({
   const fill = React.useRef<HTMLSpanElement>(null)
   const slide = React.useRef<Slide | null>(null)
   const alive = React.useRef(true)
+  const running = React.useRef(false)
   const busy = phase === "pending" || phase === "done"
   const radius = shape === "pill" ? "9999px" : "var(--radius-xl)"
 
@@ -142,6 +143,9 @@ function SlideButton({
   )
 
   async function commit() {
+    // The dialog can still be clicked while it closes.
+    if (running.current || disabled) return
+    running.current = true
     paint(1, true)
     setPhase("pending")
     setError("")
@@ -157,6 +161,8 @@ function SlideButton({
       setPhase("idle")
       setNotice("")
       setError((reason instanceof Error && reason.message) || text.error)
+    } finally {
+      running.current = false
     }
   }
 
@@ -195,6 +201,12 @@ function SlideButton({
       alive.current = false
     }
   }, [])
+
+  // Switched off in the middle of a slide: the knob goes back and nothing runs.
+  const stop = React.useEffectEvent(() => cancel(""))
+  React.useEffect(() => {
+    if (disabled) stop()
+  }, [disabled])
 
   const sliding = phase === "sliding" || phase === "ready"
   const cancelledText = text.cancelled
