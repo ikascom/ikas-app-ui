@@ -13,6 +13,9 @@ import DocumentDesignerExportError from "./document-designer/export-error"
 import DocumentDesignerLabel from "./document-designer/label"
 import DocumentDesignerOrdersError from "./document-designer/orders-error"
 import EditorLayoutStorefront from "./editor-layout/storefront"
+import EmailEditorBasic from "./email-editor/basic"
+import EmailEditorEmpty from "./email-editor/empty"
+import EmailEditorErrors from "./email-editor/errors"
 import FlowCanvasBasic from "./flow-canvas/basic"
 import FlowCanvasEmpty from "./flow-canvas/empty"
 import FlowCanvasLoading from "./flow-canvas/loading"
@@ -45,6 +48,9 @@ export const appBuilderDemos = {
   "document-designer/label": DocumentDesignerLabel,
   "document-designer/orders-error": DocumentDesignerOrdersError,
   "editor-layout/storefront": EditorLayoutStorefront,
+  "email-editor/basic": EmailEditorBasic,
+  "email-editor/empty": EmailEditorEmpty,
+  "email-editor/errors": EmailEditorErrors,
   "flow-canvas/basic": FlowCanvasBasic,
   "flow-canvas/empty": FlowCanvasEmpty,
   "flow-canvas/loading": FlowCanvasLoading,

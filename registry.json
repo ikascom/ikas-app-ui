@@ -939,6 +939,28 @@
       ]
     },
     {
+      "name": "email-content",
+      "type": "registry:lib",
+      "title": "Email Content",
+      "description": "Email data type and the checks to run before saving or sending, client or server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/email-editor",
+      "registryDependencies": [
+        "@ikas/campaign-content",
+        "@ikas/store-color",
+        "@ikas/template-text"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/email-content.ts",
+          "type": "registry:lib",
+          "target": "@lib/email-content.ts"
+        }
+      ]
+    },
+    {
       "name": "experiment-result",
       "type": "registry:lib",
       "title": "Experiment Result",
@@ -3038,6 +3060,43 @@
           "path": "registry/ikas/editor-layout.tsx",
           "type": "registry:component",
           "target": "@components/ikas/editor-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "email-editor",
+      "type": "registry:component",
+      "title": "Email Editor",
+      "description": "Write an email on the letter itself, with inbox preview, variables, checks and test sending.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/email-editor",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/campaign-content",
+        "@ikas/campaign-popup",
+        "@ikas/dropdown-menu",
+        "@ikas/email-content",
+        "@ikas/field",
+        "@ikas/input",
+        "@ikas/segmented-control",
+        "@ikas/select",
+        "@ikas/slider",
+        "@ikas/store-color",
+        "@ikas/studio-kit",
+        "@ikas/template-text",
+        "@ikas/utils",
+        "@ikas/variable-field"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/email-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/email-editor.tsx"
         }
       ]
     },
