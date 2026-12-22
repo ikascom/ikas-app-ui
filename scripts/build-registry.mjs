@@ -41,6 +41,7 @@ const docsPaths = {
   "use-delayed-loading": "components/primitives",
   status: "tokens",
   "store-format": "tokens",
+  "brand-kit": "components/brand-import",
   "flow-logic": "components/flow-canvas",
   "rule-logic": "components/rule-builder",
   "document-file-names": "components/document-designer",
@@ -112,6 +113,7 @@ const meta = {
   "document-file-names": { description: "Builds safe, unique file names for exported documents from a template.", categories: ["utilities"] },
   "rule-logic": { description: "Checks a record against and/or conditions and writes the rule as a sentence.", categories: ["utilities"] },
   "flow-logic": { description: "Follows a record through a branching flow and lists what is still missing.", categories: ["utilities"] },
+  "brand-kit": { description: "Works out the look to use from store, merchant changes and defaults, client or server.", categories: ["utilities"] },
   "ui-rules": { title: "UI Rules for AI agents", description: "ikas-ui.md design rules for AI coding agents; reference it from AGENTS.md or CLAUDE.md.", categories: ["ai"] },
 
   // Primitives (registry/ui)

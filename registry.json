@@ -881,6 +881,26 @@
       }
     },
     {
+      "name": "brand-kit",
+      "type": "registry:lib",
+      "title": "Brand Kit",
+      "description": "Works out the look to use from store, merchant changes and defaults, client or server.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/brand-import",
+      "registryDependencies": [
+        "@ikas/store-color"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/brand-kit.ts",
+          "type": "registry:lib",
+          "target": "@lib/brand-kit.ts"
+        }
+      ]
+    },
+    {
       "name": "campaign-content",
       "type": "registry:lib",
       "title": "Campaign Content",
@@ -891,6 +911,7 @@
       "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/campaign-popup",
       "registryDependencies": [
         "@ikas/store-color",
+        "@ikas/store-format",
         "@ikas/visitor-rules"
       ],
       "files": [
@@ -2494,6 +2515,7 @@
       "registryDependencies": [
         "@ikas/badge",
         "@ikas/banner",
+        "@ikas/brand-kit",
         "@ikas/button",
         "@ikas/color-picker",
         "@ikas/segmented-control",
@@ -4416,6 +4438,7 @@
       "registryDependencies": [
         "@ikas/banner",
         "@ikas/button",
+        "@ikas/campaign-content",
         "@ikas/field",
         "@ikas/input",
         "@ikas/select",

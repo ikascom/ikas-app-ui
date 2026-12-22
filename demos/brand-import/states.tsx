@@ -2,7 +2,8 @@
 
 import * as React from "react"
 
-import { BrandImport, type BrandFont, type BrandKit } from "@/components/ikas/brand-import"
+import type { BrandFont, BrandKit } from "@/lib/brand-kit"
+import { BrandImport } from "@/components/ikas/brand-import"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
 
 const fonts: BrandFont[] = [

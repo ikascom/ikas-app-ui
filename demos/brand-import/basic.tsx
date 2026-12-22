@@ -2,7 +2,8 @@
 
 import * as React from "react"
 
-import { BrandImport, type BrandFont, type BrandKit } from "@/components/ikas/brand-import"
+import type { BrandFont, BrandKit } from "@/lib/brand-kit"
+import { BrandImport } from "@/components/ikas/brand-import"
 
 const fonts: BrandFont[] = [
   { value: "sans", label: "Sade", family: "ui-sans-serif, system-ui, sans-serif" },

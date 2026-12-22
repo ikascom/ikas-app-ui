@@ -3,6 +3,7 @@
 import * as React from "react"
 import { RotateCcwIcon, RotateCwIcon, TriangleAlertIcon } from "lucide-react"
 
+import { cleanBrandKit, resolveBrandKit, type BrandFont, type BrandKit } from "@/lib/brand-kit"
 import { cn } from "@/lib/utils"
 import { contrastRatio, inkOn, normalizeHex, readableOn } from "@/lib/store-color"
 import { Badge } from "@/components/ui/badge"
@@ -12,25 +13,6 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Banner } from "@/components/ikas/banner"
 import { ColorPicker } from "@/components/ikas/color-picker"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
-
-/** The look of the store. Colors are hex strings. */
-type BrandKit = {
-  /** Buttons and highlights. */
-  accent: string
-  background: string
-  text: string
-  /** `value` of one of the font options. */
-  font: string
-  /** Corner radius in pixels. */
-  radius: number
-}
-
-type BrandFont = {
-  value: string
-  label: string
-  /** CSS font-family with a fallback, e.g. "Georgia, serif". Your app loads the font itself. */
-  family: string
-}
 
 type BrandCorner = { value: number; label: string }
 
@@ -106,24 +88,12 @@ type BrandKey = (typeof keys)[number]
 /** Above this many fonts the choice becomes a menu. */
 const MAX_FONT_SEGMENTS = 3
 
-/** Hex values in one spelling; anything unusable counts as not given. */
-function clean(kit: Partial<BrandKit>, fonts: BrandFont[]): Partial<BrandKit> {
-  const color = (value?: string) => (value && normalizeHex(value)) || undefined
-  return {
-    accent: color(kit.accent),
-    background: color(kit.background),
-    text: color(kit.text),
-    font: fonts.some((font) => font.value === kit.font) ? kit.font : undefined,
-    radius: typeof kit.radius === "number" && Number.isFinite(kit.radius) ? kit.radius : undefined,
-  }
-}
-
 type BrandImportProps = Omit<React.ComponentProps<"section">, "children"> & {
   /** What was read from the store's theme. Leave out what was not found. */
   store: Partial<BrandKit>
   /**
-   * Only what the merchant changed. A setting that is not in here follows the store, so
-   * `{ ...defaults, ...store, ...value }` is the look to use. Save this, not the result.
+   * Only what the merchant changed. A setting that is not in here follows the store. Save this, and let
+   * `resolveBrandKit` from `@/lib/brand-kit` work out the look to use.
    */
   value: Partial<BrandKit>
   /** Called with the merchant's changes. A setting put back to the store's value is left out. */
@@ -169,18 +139,9 @@ function BrandImport({
   const id = React.useId()
   const rootRef = React.useRef<HTMLElement>(null)
 
-  const store = clean(storeProp, fonts)
-  const value = clean(valueProp, fonts)
-  const defaults = clean(defaultsProp ?? {}, fonts)
-  const kit: BrandKit = {
-    accent: value.accent ?? store.accent ?? defaults.accent ?? "black",
-    background: value.background ?? store.background ?? defaults.background ?? "white",
-    text: value.text ?? store.text ?? defaults.text ?? "black",
-    font: value.font ?? store.font ?? defaults.font ?? fonts[0]?.value ?? "",
-    radius: value.radius ?? store.radius ?? defaults.radius ?? 6,
-  }
-  // The keyword fallbacks above, in the spelling the rest of the kit uses.
-  for (const key of ["accent", "background", "text"] as const) kit[key] = normalizeHex(kit[key]) ?? kit[key]
+  const store = cleanBrandKit(storeProp, fonts)
+  const value = cleanBrandKit(valueProp, fonts)
+  const kit = resolveBrandKit({ store: storeProp, changes: valueProp, defaults: defaultsProp, fonts })
   const fontFamily = fonts.find((font) => font.value === kit.font)?.family ?? "inherit"
 
   const failed = Boolean(error)
@@ -454,9 +415,7 @@ export {
   BrandImport,
   BrandSample,
   type BrandCorner,
-  type BrandFont,
   type BrandImportLabels,
   type BrandImportProps,
-  type BrandKit,
   type BrandSampleProps,
 }
