@@ -99,6 +99,7 @@ function Button({
   loading = false,
   disabled,
   children,
+  onClick,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button"
@@ -112,6 +113,8 @@ function Button({
       data-size={size}
       aria-busy={loading || undefined}
       disabled={asChild ? undefined : disabled}
+      // `pointer-events: none` stops the mouse only. The button keeps the focus while it waits, so Enter must do nothing too.
+      onClick={loading ? (event: React.MouseEvent<HTMLButtonElement>) => event.preventDefault() : onClick}
       className={cn(buttonVariants({ variant, color, size, className }))}
       {...props}
     >
