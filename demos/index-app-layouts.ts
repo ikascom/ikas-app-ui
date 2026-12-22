@@ -4,6 +4,8 @@ import BoardLayoutBusy from "./board-layout/busy"
 import BoardLayoutCalm from "./board-layout/calm"
 import BoardLayoutLoading from "./board-layout/loading"
 import BoardLayoutMoveError from "./board-layout/move-error"
+import EditorLayoutAnnouncement from "./editor-layout/announcement"
+import EditorLayoutCartGoal from "./editor-layout/cart-goal"
 import GalleryLayoutLoading from "./gallery-layout/loading"
 import GalleryLayoutOpening from "./gallery-layout/opening"
 import GalleryLayoutWidgets from "./gallery-layout/widgets"
@@ -27,6 +29,8 @@ export const appLayoutDemos = {
   "board-layout/calm": BoardLayoutCalm,
   "board-layout/loading": BoardLayoutLoading,
   "board-layout/move-error": BoardLayoutMoveError,
+  "editor-layout/announcement": EditorLayoutAnnouncement,
+  "editor-layout/cart-goal": EditorLayoutCartGoal,
   "gallery-layout/loading": GalleryLayoutLoading,
   "gallery-layout/opening": GalleryLayoutOpening,
   "gallery-layout/widgets": GalleryLayoutWidgets,

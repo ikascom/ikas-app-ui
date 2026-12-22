@@ -2758,6 +2758,27 @@
       ]
     },
     {
+      "name": "editor-layout",
+      "type": "registry:component",
+      "title": "Editor Layout",
+      "description": "Settings beside a sticky live preview, with a switch on narrow widths.",
+      "categories": [
+        "layout"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/editor-layout",
+      "registryDependencies": [
+        "@ikas/segmented-control",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/editor-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/editor-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "empty-state",
       "type": "registry:component",
       "title": "Empty State",
