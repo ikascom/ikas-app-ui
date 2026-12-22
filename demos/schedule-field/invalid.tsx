@@ -3,9 +3,10 @@
 import * as React from "react"
 import { toast } from "sonner"
 
+import { scheduleStatus, type Schedule } from "@/lib/schedule-status"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { ScheduleField, scheduleStatus, type Schedule } from "@/components/ikas/schedule-field"
+import { ScheduleField } from "@/components/ikas/schedule-field"
 
 const now = new Date(2026, 11, 22, 10, 0)
 

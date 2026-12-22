@@ -1128,6 +1128,26 @@
       ]
     },
     {
+      "name": "schedule-status",
+      "type": "registry:lib",
+      "title": "Schedule Status",
+      "description": "Whether a schedule is planned, live or over, and one sentence about it.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/schedule-field",
+      "dependencies": [
+        "date-fns"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/schedule-status.ts",
+          "type": "registry:lib",
+          "target": "@lib/schedule-status.ts"
+        }
+      ]
+    },
+    {
       "name": "sms-length",
       "type": "registry:lib",
       "title": "Sms Length",
@@ -4108,6 +4128,7 @@
         "@ikas/badge",
         "@ikas/date-picker",
         "@ikas/input",
+        "@ikas/schedule-status",
         "@ikas/segmented-control",
         "@ikas/utils"
       ],

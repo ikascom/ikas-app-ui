@@ -2,7 +2,8 @@
 
 import * as React from "react"
 
-import { ScheduleField, type Schedule } from "@/components/ikas/schedule-field"
+import { type Schedule } from "@/lib/schedule-status"
+import { ScheduleField } from "@/components/ikas/schedule-field"
 
 /** A fixed "now" keeps the sample the same. In your app pass the time the page was opened. */
 const now = new Date(2026, 11, 22, 10, 0)

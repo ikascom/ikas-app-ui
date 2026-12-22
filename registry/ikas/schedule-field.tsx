@@ -2,54 +2,13 @@
 
 import * as React from "react"
 import { format } from "date-fns"
-import { tr } from "date-fns/locale"
 
+import { describeSchedule, scheduleStates, scheduleStatus, type Schedule, type ScheduleState } from "@/lib/schedule-status"
 import { cn } from "@/lib/utils"
-import { Badge, type BadgeStatus } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { DatePicker } from "@/components/ikas/date-picker"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
-
-type Schedule = {
-  /** `null`: goes live as soon as it is published. */
-  start: Date | null
-  /** `null`: runs until it is turned off. */
-  end: Date | null
-}
-
-type ScheduleState = "invalid" | "ended" | "scheduled" | "live"
-
-const states: Record<ScheduleState, { label: string; status: BadgeStatus }> = {
-  invalid: { label: "Geçersiz", status: "danger" },
-  ended: { label: "Sona erdi", status: "neutral" },
-  scheduled: { label: "Planlandı", status: "info" },
-  live: { label: "Yayında", status: "success" },
-}
-
-/** Where a schedule stands at `now`: `label` and `status` go straight into a `Badge` in lists, `state` is for your own logic. */
-function scheduleStatus({ start, end }: Schedule, now: Date): { state: ScheduleState; label: string; status: BadgeStatus } {
-  const state: ScheduleState = start && end && end <= start ? "invalid" : end && end <= now ? "ended" : start && start > now ? "scheduled" : "live"
-  return { state, ...states[state] }
-}
-
-const DAY = 86_400_000
-
-function duration(ms: number) {
-  const total = Math.round(ms / 60_000)
-  const days = Math.floor(total / 1440)
-  const hours = Math.floor((total % 1440) / 60)
-  // Next to days, minutes are noise.
-  const minutes = days ? 0 : total % 60
-  return [days && `${days} gün`, hours && `${hours} saat`, minutes && `${minutes} dakika`].filter(Boolean).join(" ")
-}
-
-function summary({ start, end }: Schedule, now: Date) {
-  // The year is written only when the day and month alone could mean another year.
-  const stamp = (date: Date) => format(date, Math.abs(date.getTime() - now.getTime()) < 300 * DAY ? "d MMMM HH:mm" : "d MMMM yyyy HH:mm", { locale: tr })
-  const from = start ?? now
-  const begins = start ? `${stamp(start)} ${start > now ? "başlar" : "başladı"}` : "Yayınladığınız an başlar"
-  return end ? `${begins}, ${stamp(end)} ${end > now ? "biter" : "bitti"}. Toplam ${duration(end.getTime() - from.getTime())}.` : `${begins}, siz kapatana kadar sürer.`
-}
 
 type ScheduleFieldLabels = {
   start: string
@@ -67,6 +26,8 @@ type ScheduleFieldLabels = {
   endInPast: string
   /** The sentence under the fields. */
   summary: (value: Schedule, now: Date) => string
+  /** Badge while `published` is false and nothing holds the start back. */
+  draft: string
   /** Badge texts. */
   states: Record<ScheduleState, string>
 }
@@ -80,8 +41,9 @@ const defaultLabels: ScheduleFieldLabels = {
   time: (edge) => `${edge} saati`,
   endBeforeStart: "Bitiş, başlangıçtan sonra olmalı.",
   endInPast: "Bitiş geçmişte kaldı. İleri bir tarih seçin.",
-  summary,
-  states: { invalid: states.invalid.label, ended: states.ended.label, scheduled: states.scheduled.label, live: states.live.label },
+  summary: describeSchedule,
+  draft: "Hemen",
+  states: { invalid: scheduleStates.invalid.label, ended: scheduleStates.ended.label, scheduled: scheduleStates.scheduled.label, live: scheduleStates.live.label },
 }
 
 type ScheduleFieldProps = Omit<React.ComponentProps<"div">, "children" | "defaultValue"> & {
@@ -89,6 +51,8 @@ type ScheduleFieldProps = Omit<React.ComponentProps<"div">, "children" | "defaul
   value: Schedule
   /** Called on every edit, also while the end is before the start. */
   onValueChange: (value: Schedule) => void
+  /** Set to false while the thing is still a draft: an open start then reads "Hemen", not "Yayında". */
+  published?: boolean
   /** Current time. Pass one value per page view, so the summary does not change while the merchant reads it. */
   now: Date
   /** Replaces the built-in Turkish texts. */
@@ -134,6 +98,8 @@ function Moment({ value, onValueChange, timeLabel, minDate, invalid, errorId }: 
   )
 }
 
+const DAY = 86_400_000
+
 const noStore = () => () => {}
 /** Clock times depend on the browser's time zone, which the server does not know: they show once the page is live. */
 const useInBrowser = () => React.useSyncExternalStore(noStore, () => true, () => false)
@@ -145,7 +111,7 @@ const onTheHour = (time: number) => {
 }
 
 /** When something goes live and when it stops, with the result spelled out in one sentence. Dates are in the browser's time zone. */
-function ScheduleField({ value, onValueChange, now, labels: labelsProp, className, ...props }: ScheduleFieldProps) {
+function ScheduleField({ value, onValueChange, published = true, now, labels: labelsProp, className, ...props }: ScheduleFieldProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const summaryId = React.useId()
   const live = useInBrowser()
@@ -153,6 +119,7 @@ function ScheduleField({ value, onValueChange, now, labels: labelsProp, classNam
   const last = React.useRef<Schedule>({ start: null, end: null })
   const from = value.start ?? now
   const { state, status } = scheduleStatus(value, now)
+  const waiting = !published && state === "live"
   const error = state === "invalid" ? labels.endBeforeStart : !value.start && state === "ended" ? labels.endInPast : null
 
   function setMode(edge: "start" | "end", mode: "open" | "date") {
@@ -205,12 +172,12 @@ function ScheduleField({ value, onValueChange, now, labels: labelsProp, classNam
         <p id={summaryId} role="status" className={cn("min-w-0 text-pretty", error && "text-danger-subtle-foreground")}>
           {error ?? (live ? labels.summary(value, now) : "\u00a0")}
         </p>
-        <Badge status={status} dot>
-          {labels.states[state]}
+        <Badge status={waiting ? "neutral" : status} dot>
+          {waiting ? labels.draft : labels.states[state]}
         </Badge>
       </div>
     </div>
   )
 }
 
-export { ScheduleField, scheduleStatus, type Schedule, type ScheduleFieldLabels, type ScheduleFieldProps, type ScheduleState }
+export { ScheduleField, type ScheduleFieldLabels, type ScheduleFieldProps }
