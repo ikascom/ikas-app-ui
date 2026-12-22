@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Redo2Icon, Undo2Icon, UploadIcon } from "lucide-react"
 
+import { isSafeLink } from "@/lib/campaign-content"
 import { inkOn } from "@/lib/store-color"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -14,7 +15,7 @@ import { Banner } from "@/components/ikas/banner"
 
 /* ---------- Undo and redo ---------- */
 
-type HistoryState<T> = { past: T[]; present: T; future: T[]; tag: string | null }
+type HistoryState<T> = { past: T[]; present: T; future: T[]; tag: string | null; /** Goes up when another record arrives. */ session: number }
 const HISTORY_LIMIT = 60
 
 type StudioHistory<T> = {
@@ -29,6 +30,10 @@ type StudioHistory<T> = {
   seal: () => void
   /** The value right now, also inside a callback that started earlier. */
   latest: () => T
+  /** Goes up when another record arrives from outside. */
+  session: number
+  /** For work that ends later: call it at the start, and what it returns gives the latest value while the same record is open, undefined after that. */
+  track: () => () => T | undefined
 }
 
 type StudioHistoryOptions<T> = {
@@ -41,24 +46,35 @@ type StudioHistoryOptions<T> = {
 
 /** Undo and redo for one plain-data value, controlled or not. */
 function useStudioHistory<T>({ value, initial, onValueChange }: StudioHistoryOptions<T>): StudioHistory<T> {
-  const [stored, setState] = React.useState<HistoryState<T>>({ past: [], present: value ?? initial, future: [], tag: null })
+  const [stored, setState] = React.useState<HistoryState<T>>({ past: [], present: value ?? initial, future: [], tag: null, session: 0 })
   let state = stored
   if (value !== undefined && value !== stored.present) {
     // The app may hand back a copy of what it was given; only a really different value is a new start.
     const copy = JSON.stringify(value) === JSON.stringify(stored.present)
-    state = copy ? { ...stored, present: value } : { past: [], present: value, future: [], tag: null }
+    state = copy ? { ...stored, present: value } : { past: [], present: value, future: [], tag: null, session: stored.session + 1 }
     setState(state)
   }
   const current = React.useRef(state)
+  // An upload that ends later must reach the handler of that moment; an old one would put old data back.
+  const notify = React.useRef(onValueChange)
+  const open = React.useRef(true)
   React.useLayoutEffect(() => {
     current.current = state
+    notify.current = onValueChange
   })
+  React.useLayoutEffect(() => {
+    open.current = true
+    return () => {
+      open.current = false
+    }
+  }, [])
 
-  function commit(next: HistoryState<T>) {
+  function commit(change: Omit<HistoryState<T>, "session">) {
+    const next = { ...change, session: current.current.session }
     const changed = next.present !== current.current.present
     current.current = next
     setState(next)
-    if (changed) onValueChange?.(next.present)
+    if (changed) notify.current?.(next.present)
   }
 
   return {
@@ -82,6 +98,11 @@ function useStudioHistory<T>({ value, initial, onValueChange }: StudioHistoryOpt
     },
     seal: () => commit({ ...current.current, tag: null }),
     latest: () => current.current.present,
+    session: state.session,
+    track: () => {
+      const { session } = current.current
+      return () => (open.current && current.current.session === session ? current.current.present : undefined)
+    },
   }
 }
 
@@ -167,12 +188,19 @@ type StudioAction = {
 /** For the root of an editor: marks it as a studio, so closed messages can hand the focus back to it. */
 const studioRoot = { "data-studio": "", tabIndex: -1 } as const
 
-/** Saving, sending or uploading: one request at a time, its error kept until it is retried or closed. */
-function useStudioAction(): StudioAction {
-  const [state, setState] = React.useState<{ pending: boolean; error: string | null }>({ pending: false, error: null })
-  const busy = React.useRef(false)
+type ActionState = { pending: boolean; error: string | null; scope: unknown }
+type ActionRun = { task: () => Promise<void>; scope: unknown }
+
+/**
+ * Saving, sending or uploading: one request at a time, its error kept until it is retried or closed. With `scope`
+ * (e.g. `history.session`) a request belongs to that record: its spinner and error do not follow to the next one.
+ */
+function useStudioAction(scope?: unknown): StudioAction {
+  const [state, setState] = React.useState<ActionState>({ pending: false, error: null, scope })
+  const running = React.useRef<ActionRun | null>(null)
+  const last = React.useRef<ActionRun | null>(null)
   const alive = React.useRef(true)
-  const last = React.useRef<(() => Promise<void>) | null>(null)
+  const own = Object.is(state.scope, scope)
   React.useEffect(() => {
     alive.current = true
     return () => {
@@ -181,26 +209,30 @@ function useStudioAction(): StudioAction {
   }, [])
 
   async function start(task: () => Promise<void>, again: boolean) {
-    if (busy.current) return
-    busy.current = true
-    last.current = task
+    if (running.current && Object.is(running.current.scope, scope)) return
+    const run: ActionRun = { task, scope }
+    running.current = run
+    last.current = run
     // While a retry runs the message stays, with the spinner on its own button.
-    setState((state) => ({ pending: true, error: again ? state.error : null }))
+    setState((state) => ({ pending: true, error: again ? state.error : null, scope }))
     let error: string | null = null
     try {
       await task()
     } catch (reason) {
       error = reason instanceof Error ? reason.message : ""
     }
-    busy.current = false
-    if (alive.current) setState({ pending: false, error })
+    // A later request of another record has taken over.
+    if (running.current !== run) return
+    running.current = null
+    if (alive.current) setState({ pending: false, error, scope: run.scope })
   }
 
   return {
-    ...state,
+    pending: own && state.pending,
+    error: own ? state.error : null,
     run: (task) => void start(task, false),
     retry: () => {
-      if (last.current) void start(last.current, true)
+      if (last.current && Object.is(last.current.scope, scope)) void start(last.current.task, true)
     },
     dismiss: () => setState((state) => ({ ...state, error: null })),
   }
@@ -395,8 +427,34 @@ type DesignTextProps = Omit<React.ComponentProps<"textarea">, "value" | "default
   label: string
 }
 
+/** `text` on one line: breaks at its ends go, the ones inside become a space. */
+const oneLine = (text: string) => text.replace(/^\s*[\r\n]+\s*|\s*[\r\n]+\s*$/g, "").replace(/\s*[\r\n]+\s*/g, " ")
+
+/**
+ * Handlers that keep a textarea on one line. Breaks are stopped before they get in: taking one out afterwards would
+ * throw the caret to the end of the text.
+ */
+const oneLineKeys = {
+  onKeyDown: (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // Enter that only picks a word from an input method is not a line break; Safari marks it with 229.
+    if (event.key === "Enter" && !event.nativeEvent.isComposing && event.keyCode !== 229) event.preventDefault()
+  },
+  onPaste: (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const text = event.clipboardData.getData("text/plain")
+    if (event.defaultPrevented || !/[\r\n]/.test(text)) return
+    event.preventDefault()
+    const field = event.currentTarget
+    const clean = oneLine(text)
+    if (field.readOnly || field.disabled || !clean) return
+    // The browser's own editing, so its undo works and `onChange` runs as if it were typed.
+    if (document.execCommand("insertText", false, clean)) return
+    field.setRangeText(clean, field.selectionStart, field.selectionEnd, "end")
+    field.dispatchEvent(new Event("input", { bubbles: true }))
+  },
+}
+
 /** Text typed on the design itself: takes font, size, color and alignment from around it and grows with its text. One line of text, no breaks. */
-function DesignText({ value, onValueChange, label, className, ...props }: DesignTextProps) {
+function DesignText({ value, onValueChange, label, className, onKeyDown, onPaste, ...props }: DesignTextProps) {
   return (
     // The hidden copy gives the field its size, so typing never scrolls or jumps.
     <span data-slot="design-text" className={cn("relative inline-grid w-full *:[grid-area:1/1]", className)}>
@@ -410,6 +468,14 @@ function DesignText({ value, onValueChange, label, className, ...props }: Design
         value={value}
         placeholder={label}
         onChange={(event) => onValueChange(event.target.value.replace(/\s*\n\s*/g, " "))}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          oneLineKeys.onKeyDown(event)
+        }}
+        onPaste={(event) => {
+          onPaste?.(event)
+          oneLineKeys.onPaste(event)
+        }}
         // A little taller than the copy: tight headline leading would cut the tails of ğ and ş.
         className="absolute inset-x-0 top-0 h-[calc(100%+0.25em)] w-full resize-none overflow-hidden bg-transparent p-0 text-inherit outline-none [font:inherit] [letter-spacing:inherit] [text-align:inherit] placeholder:text-current placeholder:italic placeholder:opacity-100"
         {...props}
@@ -419,7 +485,7 @@ function DesignText({ value, onValueChange, label, className, ...props }: Design
 }
 
 type StudioLink = {
-  /** What is saved, e.g. the address of the page. */
+  /** What is saved: the address of the page, e.g. "/sepet". It must pass `isSafeLink`. */
   value: string
   /** What the merchant reads, e.g. "Sepet". */
   label: string
@@ -432,19 +498,38 @@ type LinkFieldProps = {
   links?: StudioLink[]
   label?: string
   placeholder?: string
+  /** Shown while there is no address yet. */
+  emptyMessage?: string
+  /** Shown for an address `isSafeLink` refuses. */
+  invalidMessage?: string
 }
 
-/** Where a button goes: one of the store's pages, or an address. */
-function LinkField({ value, onValueChange, links, label = "Nereye gitsin", placeholder = "Sayfa seçin" }: LinkFieldProps) {
+const linkStarts = ["https://", "http://", "mailto:", "tel:"]
+
+/** Where a button goes: one of the store's pages, or an address. Says what is wrong with an address that cannot be used. */
+function LinkField({
+  value,
+  onValueChange,
+  links,
+  label = "Nereye gitsin",
+  placeholder = "Sayfa seçin",
+  emptyMessage = "Butonun gideceği yer eksik.",
+  invalidMessage = "Bu adres kullanılamaz. https:// ya da / ile başlayan bir adres yazın.",
+}: LinkFieldProps) {
   const id = React.useId()
   // A saved address that is no longer on the list is still shown, not silently dropped.
   const options = links && value && !links.some((link) => link.value === value) ? [{ value, label: value }, ...links] : links
+  const address = (value ?? "").trim().toLowerCase()
+  // "htt" on the way to "https://" is unfinished, not wrong.
+  const unfinished = linkStarts.some((start) => start.startsWith(address))
+  const problem = isSafeLink(value) ? null : unfinished ? emptyMessage : invalidMessage
+  const described = problem ? `${id}-problem` : undefined
   return (
     <Field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       {options ? (
         <Select value={value ?? ""} onValueChange={onValueChange}>
-          <SelectTrigger id={id} aria-invalid={!value || undefined} className="w-full">
+          <SelectTrigger id={id} aria-invalid={!!problem || undefined} aria-describedby={described} className="w-full">
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent position="popper">
@@ -456,7 +541,13 @@ function LinkField({ value, onValueChange, links, label = "Nereye gitsin", place
           </SelectContent>
         </Select>
       ) : (
-        <Input id={id} type="url" inputMode="url" placeholder="https://" value={value ?? ""} aria-invalid={!value || undefined} onChange={(event) => onValueChange(event.target.value)} />
+        // Not type="url": inside a form the browser would refuse "/sepet".
+        <Input id={id} inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="https://" value={value ?? ""} aria-invalid={!!problem || undefined} aria-describedby={described} onChange={(event) => onValueChange(event.target.value)} />
+      )}
+      {problem && (
+        <p id={described} className="text-[13px] text-danger-subtle-foreground">
+          {problem}
+        </p>
       )}
     </Field>
   )
@@ -555,6 +646,7 @@ export {
   HistoryButtons,
   ImageField,
   LinkField,
+  oneLineKeys,
   partFrame,
   ShrinkToFit,
   studioRoot,

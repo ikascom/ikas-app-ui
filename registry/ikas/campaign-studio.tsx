@@ -8,6 +8,8 @@ import { RadioGroup as RadioGroupPrimitive, Toolbar as ToolbarPrimitive } from "
 import {
   blankCampaign,
   campaignHero,
+  isSafeLink,
+  parseEnd,
   type Campaign,
   type CampaignBlock,
   type CampaignBlockKind,
@@ -87,6 +89,12 @@ type CampaignStudioLabels = {
   endsAt: string
   endDay: string
   endTime: string
+  /** Under the end when it is already over. */
+  endPast: string
+  /** Under the address of a button while it is empty. */
+  linkEmpty: string
+  /** Under an address that cannot be used. */
+  linkInvalid: string
   /** Name of a tool whose panel still waits for an answer. */
   missing: (tool: string) => string
   /** Name of each kind of part. */
@@ -145,6 +153,9 @@ const defaultLabels: CampaignStudioLabels = {
   endsAt: "Bitiş zamanı",
   endDay: "Bitiş günü",
   endTime: "Bitiş saati",
+  endPast: "Bitiş geçmişte kaldı. İleri bir zaman seçin.",
+  linkEmpty: "Butonun gideceği yer eksik.",
+  linkInvalid: "Bu adres kullanılamaz. https:// ya da / ile başlayan bir adres yazın.",
   missing: (tool) => `${tool}, eksik`,
   parts: partTexts("label"),
   fields: partTexts("field"),
@@ -237,7 +248,12 @@ function CampaignStudio({
   const focusNext = useFocusNext(root)
   const history = useStudioHistory({ value, initial: defaultValue, onValueChange })
   const saving = useStudioAction()
-  const uploading = useStudioAction()
+  const uploading = useStudioAction(history.session)
+  // What runs later calls the handlers of that moment, not the ones of the render it started in.
+  const handlers = React.useRef({ onSave })
+  React.useLayoutEffect(() => {
+    handlers.current = { onSave }
+  })
   const [selected, setSelected] = React.useState<string | null>(null)
   const [adding, setAdding] = React.useState(false)
   const campaign = history.value
@@ -292,11 +308,22 @@ function CampaignStudio({
     leave()
   }
 
+  function save() {
+    const [record, value, first] = [history.track(), history.latest(), onSave]
+    // A retry sends what is on screen now; after a switch it still belongs to the campaign it was pressed on.
+    saving.run(async () => {
+      const now = record()
+      await (now ? handlers.current.onSave?.(now) : first?.(value))
+    })
+  }
+
   function upload(id: string, file: File) {
     if (!onImageUpload) return
+    const record = history.track()
     uploading.run(async () => {
       const image = await onImageUpload(file)
-      updateBlock(id, { image })
+      // Another record is open by now, or the part is gone: this picture has no place here.
+      if (record()?.blocks.some((block) => block.id === id)) updateBlock(id, { image })
     })
   }
 
@@ -334,7 +361,7 @@ function CampaignStudio({
           <div className="ml-1 flex shrink-0 items-center gap-2">
             {actions}
             {onSave && (
-              <Button type="button" size="sm" loading={saving.pending} onClick={() => saving.run(() => onSave(history.latest()))}>
+              <Button type="button" size="sm" loading={saving.pending} onClick={save}>
                 {labels.save}
               </Button>
             )}
@@ -588,16 +615,18 @@ function OwnTool({ block, labels, links, now, submits, uploading, onPick, onChan
     )
   if (block.kind === "button" && !submits)
     return (
-      <ToolPanel icon={LinkIcon} label={labels.link} missingName={block.link ? undefined : labels.missing(labels.link)}>
-        <LinkField links={links} value={block.link} onValueChange={(link) => onChange({ link }, "link")} />
+      <ToolPanel icon={LinkIcon} label={labels.link} missingName={isSafeLink(block.link) ? undefined : labels.missing(labels.link)}>
+        <LinkField links={links} emptyMessage={labels.linkEmpty} invalidMessage={labels.linkInvalid} value={block.link} onValueChange={(link) => onChange({ link }, "link")} />
       </ToolPanel>
     )
-  if (block.kind === "countdown")
+  if (block.kind === "countdown") {
+    const end = parseEnd(block.endsAt)
     return (
-      <ToolPanel icon={TimerIcon} label={labels.endsAt} missingName={block.endsAt ? undefined : labels.missing(labels.endsAt)}>
+      <ToolPanel icon={TimerIcon} label={labels.endsAt} missingName={end && !(now && end <= now) ? undefined : labels.missing(labels.endsAt)}>
         <EndField value={block.endsAt} now={now} labels={labels} onValueChange={(endsAt) => onChange({ endsAt }, "endsAt")} />
       </ToolPanel>
     )
+  }
   return (
     <Tool label={labels.duplicate} onClick={onDuplicate}>
       <CopyIcon />
@@ -632,20 +661,21 @@ function ToolPanel({ icon: Icon, label, loading, missingName, children }: { icon
 /** Day and time in the browser's time zone, saved as an ISO date. */
 function EndField({ value, now, labels, onValueChange }: { value: string | undefined; now?: Date; labels: CampaignStudioLabels; onValueChange: (value: string) => void }) {
   const id = React.useId()
-  const date = value ? new Date(value) : undefined
+  const date = parseEnd(value)
+  const past = !!date && !!now && date <= now
   function set(day: Date, hours: number, minutes: number) {
     const next = new Date(day)
     next.setHours(hours, minutes, 0, 0)
     onValueChange(next.toISOString())
   }
   return (
-    <div className="flex gap-2">
+    <div className="flex flex-wrap gap-2">
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <label htmlFor={`${id}-day`} className="text-sm font-medium">
           {labels.endDay}
         </label>
         {/* The end of the day is what a merchant means by "ends on the 10th". */}
-        <DatePicker id={`${id}-day`} value={date} minDate={now} onValueChange={(day) => day && set(day, date?.getHours() ?? 23, date?.getMinutes() ?? 59)} className="sm:w-full" />
+        <DatePicker id={`${id}-day`} value={date} minDate={now} aria-invalid={past || undefined} onValueChange={(day) => day && set(day, date?.getHours() ?? 23, date?.getMinutes() ?? 59)} className="sm:w-full" />
       </div>
       <div className="flex w-28 shrink-0 flex-col gap-2">
         <label htmlFor={`${id}-time`} className="text-sm font-medium">
@@ -655,6 +685,8 @@ function EndField({ value, now, labels, onValueChange }: { value: string | undef
           id={`${id}-time`}
           type="time"
           disabled={!date}
+          aria-invalid={past || undefined}
+          aria-describedby={past ? `${id}-past` : undefined}
           value={date ? format(date, "HH:mm") : ""}
           onChange={(event) => {
             // Empty while a part is being typed or cleared: the last full time stays.
@@ -664,6 +696,11 @@ function EndField({ value, now, labels, onValueChange }: { value: string | undef
           className="tabular-nums"
         />
       </div>
+      {past && (
+        <p id={`${id}-past`} className="w-full text-[13px] text-danger-subtle-foreground">
+          {labels.endPast}
+        </p>
+      )}
     </div>
   )
 }

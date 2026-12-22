@@ -16,7 +16,7 @@ export default function CampaignStudioTemplates() {
   const [campaign, setCampaign] = React.useState<Campaign | null>(null)
 
   if (campaign) {
-    const problem = checkCampaign(campaign).find((check) => check.blocking && !check.ok)
+    const problem = checkCampaign(campaign, now).find((check) => check.blocking && !check.ok)
     return (
       <div className="flex w-full max-w-6xl flex-col gap-3">
         <Button type="button" variant="ghost" size="sm" className="self-start" onClick={() => setCampaign(null)}>

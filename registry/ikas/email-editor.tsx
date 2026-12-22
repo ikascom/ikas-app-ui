@@ -21,6 +21,7 @@ import {
   HistoryButtons,
   ImageField,
   LinkField,
+  oneLineKeys,
   partFrame,
   StudioButton,
   StudioError,
@@ -156,6 +157,10 @@ type EmailEditorLabels = {
   /** Name of the size, by kind of part. */
   sizes: Record<CampaignBlockKind, string>
   link: string
+  /** Under the address of a button while it is empty. */
+  linkEmpty: string
+  /** Under an address that cannot be used. */
+  linkInvalid: string
   /** Texts inside the letter. */
   letter?: Partial<EmailLetterLabels>
   /** Texts of the picture panel. */
@@ -208,6 +213,8 @@ const defaultLabels: EmailEditorLabels = {
   fields: partTexts("field"),
   sizes: partTexts("sizeLabel"),
   link: "Nereye gitsin",
+  linkEmpty: "Butonun gideceği yer eksik.",
+  linkInvalid: "Bu adres kullanılamaz. https:// ya da / ile başlayan bir adres yazın.",
 }
 
 const emailKinds: CampaignBlockKind[] = ["title", "text", "image", "products", "coupon", "button"]
@@ -293,7 +300,12 @@ function EmailEditor({
   const history = useStudioHistory({ value, initial: defaultValue, onValueChange })
   const saving = useStudioAction()
   const sending = useStudioAction()
-  const uploading = useStudioAction()
+  const uploading = useStudioAction(history.session)
+  // What runs later calls the handlers of that moment, not the ones of the render it started in.
+  const handlers = React.useRef({ onSave, onSendTest })
+  React.useLayoutEffect(() => {
+    handlers.current = { onSave, onSendTest }
+  })
   const [selected, setSelected] = React.useState<string | null>(null)
   const [personId, setPersonId] = React.useState<string | null>(null)
   const newest = React.useRef<string | null>(null)
@@ -377,9 +389,20 @@ function EmailEditor({
 
   function upload(id: string, file: File) {
     if (!onImageUpload) return
+    const record = history.track()
     uploading.run(async () => {
       const image = await onImageUpload(file)
-      updateBlock(id, { image })
+      // Another record is open by now, or the part is gone: this picture has no place here.
+      if (record()?.blocks.some((block) => block.id === id)) updateBlock(id, { image })
+    })
+  }
+
+  function sendTest() {
+    if (!onSendTest) return
+    const [record, value] = [history.track(), history.latest()]
+    sending.run(async () => {
+      const now = record()
+      await (now ? handlers.current.onSendTest?.(now, person) : onSendTest(value, person))
     })
   }
 
@@ -391,7 +414,12 @@ function EmailEditor({
       focusNext("[data-checks]")
       return
     }
-    saving.run(() => onSave(history.latest()))
+    const [record, value] = [history.track(), history.latest()]
+    // A retry sends what is on screen now; after a switch it still belongs to the e-mail it was pressed on.
+    saving.run(async () => {
+      const now = record()
+      await (now ? handlers.current.onSave?.(now) : onSave(value))
+    })
   }
 
   const overview = (
@@ -403,7 +431,7 @@ function EmailEditor({
             {subjectLength} / {SUBJECT_MAX}
           </span>
         </div>
-        <VariableField id={`${id}-subject`} aria-describedby={`${id}-length`} rows={1} value={email.subject} variables={variables} values={person?.values} onBlur={history.seal} onValueChange={(subject) => update({ subject: oneLine(subject) }, "subject")} />
+        <VariableField {...oneLineKeys} id={`${id}-subject`} aria-describedby={`${id}-length`} rows={1} value={email.subject} variables={variables} values={person?.values} onBlur={history.seal} onValueChange={(subject) => update({ subject: oneLine(subject) }, "subject")} />
       </div>
       <Field>
         <FieldLabel htmlFor={`${id}-preheader`}>{labels.preheader}</FieldLabel>
@@ -469,7 +497,7 @@ function EmailEditor({
       {touch && active.kind !== "image" && (
         <Field>
           <FieldLabel htmlFor={`${id}-text`}>{labels.fields[active.kind]}</FieldLabel>
-          <VariableField id={`${id}-text`} rows={1} value={active.text} variables={personal.includes(active.kind) ? variables : []} values={person?.values} onValueChange={(text) => updateBlock(active.id, { text: oneLine(text) }, "text")} />
+          <VariableField {...oneLineKeys} id={`${id}-text`} rows={1} value={active.text} variables={personal.includes(active.kind) ? variables : []} values={person?.values} onValueChange={(text) => updateBlock(active.id, { text: oneLine(text) }, "text")} />
         </Field>
       )}
       {!touch && personal.includes(active.kind) && variables.length > 0 && (
@@ -500,7 +528,7 @@ function EmailEditor({
           onAltChange={(text) => updateBlock(active.id, { text }, "text")}
         />
       )}
-      {active.kind === "button" && <LinkField label={labels.link} links={links} value={active.link} onValueChange={(link) => updateBlock(active.id, { link }, "link")} />}
+      {active.kind === "button" && <LinkField label={labels.link} emptyMessage={labels.linkEmpty} invalidMessage={labels.linkInvalid} links={links} value={active.link} onValueChange={(link) => updateBlock(active.id, { link }, "link")} />}
       {active.kind === "products" && <p className="text-[13px] text-muted-foreground">{labels.products}</p>}
       <SliderField
         label={labels.sizes[active.kind]}
@@ -614,7 +642,7 @@ function EmailEditor({
             />
           )}
           {onSendTest && (
-            <Button type="button" variant="outline" size="sm" loading={sending.pending} onClick={() => sending.run(() => onSendTest(history.latest(), person))}>
+            <Button type="button" variant="outline" size="sm" loading={sending.pending} onClick={sendTest}>
               <SendIcon data-icon="inline-start" />
               {labels.sendTest}
             </Button>

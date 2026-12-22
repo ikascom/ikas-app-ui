@@ -19,7 +19,7 @@ const campaign: Campaign = {
 }
 
 export default function CampaignPopupChecks() {
-  const checks = checkCampaign(campaign)
+  const checks = checkCampaign(campaign, now)
   const blocked = checks.some((check) => check.blocking && !check.ok)
 
   return (
