@@ -155,6 +155,7 @@ const meta = {
   "media-thumb": { description: "Product image for lists and panels, with a neutral area when it is missing.", categories: ["data-display"] },
   "file-upload": { description: "Takes one file by drop or click, with checks, progress, cancel and retry.", categories: ["forms"] },
   "variable-field": { description: "Text field with variables: insert at the caret, highlight, and flag missing values.", categories: ["forms"] },
+  "schedule-field": { description: "Start and end date with time, a plain summary sentence and a status badge.", categories: ["forms"] },
   "resource-picker": { description: "Pick products and variants with search, filters and a limit; field, dialog or inline list.", categories: ["forms"] },
   "change-review": { description: "Review old and new values, apply the ticked changes, retry failures and undo.", categories: ["data-display", "feedback"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },

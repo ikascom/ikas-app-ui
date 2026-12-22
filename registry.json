@@ -2783,6 +2783,33 @@
       ]
     },
     {
+      "name": "schedule-field",
+      "type": "registry:component",
+      "title": "Schedule Field",
+      "description": "Start and end date with time, a plain summary sentence and a status badge.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/schedule-field",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/date-picker",
+        "@ikas/input",
+        "@ikas/segmented-control",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/schedule-field.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/schedule-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "script-installer",
       "type": "registry:component",
       "title": "Script Installer",

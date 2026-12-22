@@ -14,6 +14,9 @@ import ResourcePickerField from "./resource-picker/field"
 import ResourcePickerPanel from "./resource-picker/panel"
 import ResourcePickerServerSearch from "./resource-picker/server-search"
 import ResourcePickerStates from "./resource-picker/states"
+import ScheduleFieldBasic from "./schedule-field/basic"
+import ScheduleFieldInvalid from "./schedule-field/invalid"
+import ScheduleFieldOpenEnded from "./schedule-field/open-ended"
 import SliderFields from "./slider/fields"
 import SliderMarks from "./slider/marks"
 import SliderRange from "./slider/range"
@@ -36,6 +39,9 @@ export const appBasicsDemos = {
   "resource-picker/panel": ResourcePickerPanel,
   "resource-picker/server-search": ResourcePickerServerSearch,
   "resource-picker/states": ResourcePickerStates,
+  "schedule-field/basic": ScheduleFieldBasic,
+  "schedule-field/invalid": ScheduleFieldInvalid,
+  "schedule-field/open-ended": ScheduleFieldOpenEnded,
   "slider/fields": SliderFields,
   "slider/marks": SliderMarks,
   "slider/range": SliderRange,
