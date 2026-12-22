@@ -152,21 +152,21 @@ function WeeklyHours({ value, onValueChange, defaultRange = { from: "09:00", to:
           const name = labels.days[day]
           return (
             // Narrow: the hours get their own full-width line under the day. Wide: one line per day.
-            <li key={day} className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 py-2 @min-[31rem]:grid-cols-[8.5rem_1fr_auto]">
+            <li key={day} className="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 py-2 @min-[32rem]:grid-cols-[8.5rem_1fr_auto]">
               <div className="flex h-9 items-center gap-2.5">
                 <Switch id={`${id}-${day}`} checked={open} onCheckedChange={(next) => toggle(day, next)} />
                 <label htmlFor={`${id}-${day}`} className={cn("text-sm font-medium", !open && "text-muted-foreground")}>
                   {name}
                 </label>
               </div>
-              {!open && <span className="flex h-9 items-center text-[13px] text-muted-foreground @min-[31rem]:col-span-2">{labels.closed}</span>}
+              {!open && <span className="flex h-9 items-center text-[13px] text-muted-foreground @min-[32rem]:col-span-2">{labels.closed}</span>}
               {open && (
-                <div className="col-span-2 row-start-2 flex min-w-0 flex-col gap-1.5 pb-1 @min-[31rem]:col-span-1 @min-[31rem]:row-start-auto @min-[31rem]:pb-0">
+                <div className="col-span-2 row-start-2 flex min-w-0 flex-col gap-1.5 pb-1 @min-[32rem]:col-span-1 @min-[32rem]:row-start-auto @min-[32rem]:pb-0">
                   {ranges.map((range, index) => {
                     const problem = rangeProblem(ranges, index)
                     const errorId = `${id}-${day}-${index}-error`
                     const update = (patch: Partial<HourRange>) => set(day, ranges.map((item, at) => (at === index ? { ...item, ...patch } : item)))
-                    const field = { type: "time", "aria-invalid": !!problem || undefined, "aria-describedby": problem ? errorId : undefined, className: "min-w-0 flex-1 tabular-nums @min-[31rem]:w-26 @min-[31rem]:flex-none" } as const
+                    const field = { type: "time", "aria-invalid": !!problem || undefined, "aria-describedby": problem ? errorId : undefined, className: "min-w-0 flex-1 px-2.5 tabular-nums @min-[32rem]:w-28 @min-[32rem]:flex-none md:@min-[32rem]:w-26" } as const
                     return (
                       <div key={index} className="flex flex-col gap-1">
                         <div className="flex items-center gap-1.5">
@@ -192,7 +192,7 @@ function WeeklyHours({ value, onValueChange, defaultRange = { from: "09:00", to:
                 </div>
               )}
               {open && (
-                <div className="col-start-2 row-start-1 flex h-9 items-center @min-[31rem]:col-start-3">
+                <div className="col-start-2 row-start-1 flex h-9 items-center @min-[32rem]:col-start-3">
                   {maxRanges > 1 && (
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -215,7 +215,7 @@ function WeeklyHours({ value, onValueChange, defaultRange = { from: "09:00", to:
               )}
               {/* Next to the button that was pressed: the end of the list may be off the screen. The status line below announces it. */}
               {copied?.day === day && (
-                <div className="col-span-2 flex flex-wrap items-center gap-x-3 pb-1 text-[13px] text-muted-foreground @min-[31rem]:col-start-2">
+                <div className="col-span-2 flex flex-wrap items-center gap-x-3 pb-1 text-[13px] text-muted-foreground @min-[32rem]:col-start-2">
                   <span aria-hidden>{labels.copied}</span>
                   <Button
                     type="button"
