@@ -1916,6 +1916,36 @@
       ]
     },
     {
+      "name": "activity-timeline",
+      "type": "registry:component",
+      "title": "Activity Timeline",
+      "description": "Log of what happened, when and by whom, grouped by day with repeats counted.",
+      "categories": [
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/activity-timeline",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/collapse",
+        "@ikas/empty-state",
+        "@ikas/skeleton",
+        "@ikas/status",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/activity-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/activity-timeline.tsx"
+        }
+      ]
+    },
+    {
       "name": "animated-badge",
       "type": "registry:component",
       "title": "Animated Badge",

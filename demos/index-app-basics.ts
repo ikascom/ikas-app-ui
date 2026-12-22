@@ -1,5 +1,9 @@
 import type * as React from "react"
 
+import ActivityTimelineBasic from "./activity-timeline/basic"
+import ActivityTimelineEmpty from "./activity-timeline/empty"
+import ActivityTimelineError from "./activity-timeline/error"
+import ActivityTimelineLoadMore from "./activity-timeline/load-more"
 import ChangeReviewPartialFailure from "./change-review/partial-failure"
 import ChangeReviewPrices from "./change-review/prices"
 import ChangeReviewRequestError from "./change-review/request-error"
@@ -36,6 +40,10 @@ import WeeklyHoursClosed from "./weekly-hours/closed"
 import WeeklyHoursConflict from "./weekly-hours/conflict"
 
 export const appBasicsDemos = {
+  "activity-timeline/basic": ActivityTimelineBasic,
+  "activity-timeline/empty": ActivityTimelineEmpty,
+  "activity-timeline/error": ActivityTimelineError,
+  "activity-timeline/load-more": ActivityTimelineLoadMore,
   "change-review/partial-failure": ChangeReviewPartialFailure,
   "change-review/prices": ChangeReviewPrices,
   "change-review/request-error": ChangeReviewRequestError,
