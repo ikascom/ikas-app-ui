@@ -4531,6 +4531,34 @@
       ]
     },
     {
+      "name": "version-history",
+      "type": "registry:component",
+      "title": "Version History",
+      "description": "Shows earlier versions of a design beside the current one and restores them.",
+      "categories": [
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/version-history",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/skeleton",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/version-history.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/version-history.tsx"
+        }
+      ]
+    },
+    {
       "name": "weekly-hours",
       "type": "registry:component",
       "title": "Weekly Hours",

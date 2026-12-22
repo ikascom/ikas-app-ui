@@ -33,6 +33,10 @@ import RunHistoryLoadMore from "./run-history/load-more"
 import TemplateEditorEmail from "./template-editor/email"
 import TemplateEditorProblems from "./template-editor/problems"
 import TemplateEditorSms from "./template-editor/sms"
+import VersionHistoryBasic from "./version-history/basic"
+import VersionHistoryLoading from "./version-history/loading"
+import VersionHistoryRestoreError from "./version-history/restore-error"
+import VersionHistorySingle from "./version-history/single"
 
 export const appBuilderDemos = {
   "campaign-popup/checks": CampaignPopupChecks,
@@ -68,4 +72,8 @@ export const appBuilderDemos = {
   "template-editor/email": TemplateEditorEmail,
   "template-editor/problems": TemplateEditorProblems,
   "template-editor/sms": TemplateEditorSms,
+  "version-history/basic": VersionHistoryBasic,
+  "version-history/loading": VersionHistoryLoading,
+  "version-history/restore-error": VersionHistoryRestoreError,
+  "version-history/single": VersionHistorySingle,
 } satisfies Record<string, () => React.ReactNode>

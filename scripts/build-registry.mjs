@@ -222,6 +222,7 @@ const meta = {
   "campaign-studio": { description: "Popup editor: type on the popup itself, everything else in one small dock.", categories: ["forms"] },
   "email-editor": { description: "Write an email on the letter itself, with inbox preview, variables, checks and test sending.", categories: ["forms"] },
   "form-builder": { description: "Builds a product personalisation form with conditional questions and a working live preview.", categories: ["forms"] },
+  "version-history": { description: "Shows earlier versions of a design beside the current one and restores them.", categories: ["data-display"] },
   "template-editor": { description: "Edits SMS and e-mail templates with variables, a live preview and SMS count.", categories: ["forms"] },
   "document-designer": { description: "Designs order receipts, packing slips and shipping labels, with an export dialog.", categories: ["layout", "forms"] },
   "rule-builder": { description: "And/or conditions with a plain-sentence summary and a count of matching records.", categories: ["forms"] },
