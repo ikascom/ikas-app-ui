@@ -2649,6 +2649,36 @@
       ]
     },
     {
+      "name": "job-monitor",
+      "type": "registry:component",
+      "title": "Job Monitor",
+      "description": "Bulk job progress: plan limit before the start, time left, stop, resume, failures by reason.",
+      "categories": [
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/job-monitor",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/collapse",
+        "@ikas/confirm-morph",
+        "@ikas/progress-bar",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/job-monitor.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/job-monitor.tsx"
+        }
+      ]
+    },
+    {
       "name": "launchpad",
       "type": "registry:component",
       "title": "Launchpad",
