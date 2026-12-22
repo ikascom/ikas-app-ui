@@ -45,7 +45,7 @@ function StatCard({
         <p className="flex items-center gap-1.5 text-[13px]">
           <span
             className={cn(
-              "inline-flex items-center gap-0.5 font-medium tabular-nums [&>svg]:size-3.5 [&>svg]:text-(--s-icon)",
+              "inline-flex items-center gap-0.5 font-medium whitespace-nowrap tabular-nums [&>svg]:size-3.5 [&>svg]:text-(--s-icon)",
               isFlat ? "text-muted-foreground" : cn(isGood ? statusTint.success : statusTint.danger, "text-(--s-text)")
             )}
           >
