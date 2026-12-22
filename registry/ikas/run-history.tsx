@@ -166,7 +166,10 @@ function RunHistory<R extends HistoryRun>({
   const [moreError, setMoreError] = React.useState("")
   const [notice, setNotice] = React.useState("")
   const back = React.useRef<HTMLButtonElement>(null)
+  const root = React.useRef<HTMLElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
+  /** The run on screen, for a request that comes back later. */
+  const shown = React.useRef<string | null>(null)
   const working = React.useRef(new Set<string>())
   const alive = React.useRef(true)
   /** Where the focus goes after the next switch between list and run: the run that was left, or the back button. */
@@ -177,6 +180,10 @@ function RunHistory<R extends HistoryRun>({
   const active = loading || error ? undefined : runs.find((run) => run.id === activeId)
   const visible = filter === "all" ? runs : runs.filter((run) => run.state === filter)
   const countOf = (state: RunState) => counts?.[state] ?? runs.filter((run) => run.state === state).length
+
+  React.useEffect(() => {
+    shown.current = active?.id ?? null
+  })
 
   React.useEffect(() => {
     alive.current = true
@@ -211,8 +218,9 @@ function RunHistory<R extends HistoryRun>({
       await onResume(run)
       if (!alive.current) return
       setNotice(text.resumed(run.title))
-      // The button is usually gone now; the keyboard stays in the run.
-      back.current?.focus({ preventScroll: true })
+      // The button is usually gone now, or about to be: its focus stays in the run. Anyone who moved on is left alone.
+      const focused = document.activeElement
+      if (shown.current === run.id && (!focused || focused === document.body || (root.current?.contains(focused) && focused.hasAttribute("data-resume")))) back.current?.focus({ preventScroll: true })
     } catch (reason) {
       if (alive.current) setFailures((all) => ({ ...all, [run.id]: messageOf(reason, text.resumeError) }))
     } finally {
@@ -235,7 +243,7 @@ function RunHistory<R extends HistoryRun>({
   }
 
   return (
-    <section data-slot="run-history" aria-labelledby={`${id}-title`} aria-busy={loading || undefined} className={cn("flex min-h-0 w-full min-w-0 flex-col bg-card", className)} {...props}>
+    <section data-slot="run-history" aria-labelledby={`${id}-title`} aria-busy={loading || undefined} className={cn("flex min-h-0 w-full min-w-0 flex-col bg-card", className)} {...props} ref={root}>
       <div className="flex h-12 shrink-0 items-center gap-1.5 border-b pr-2 pl-4">
         {active && (
           <Button ref={back} type="button" variant="ghost" size="icon-xs" className="-ml-2" aria-label={text.back} onClick={() => open(null)}>
@@ -392,7 +400,7 @@ function RunDetail({ run, steps, labels, busy, failure, onStepSelect, onResume }
               <span className="min-w-0 [overflow-wrap:anywhere]">{failure}</span>
             </p>
           )}
-          <Button type="button" variant="outline" className="w-full" loading={busy} aria-describedby={failure ? errorId : undefined} onClick={onResume}>
+          <Button type="button" variant="outline" className="w-full" data-resume loading={busy} aria-describedby={failure ? errorId : undefined} onClick={onResume}>
             {run.resumeLabel}
           </Button>
         </div>

@@ -1,4 +1,4 @@
-import { isCompleteRule, testRule, type RuleField, type RuleGroup, type RuleRecord } from "@/lib/rule-logic"
+import { isCompleteRule, isEmptyRule, testRule, type RuleField, type RuleGroup, type RuleRecord } from "@/lib/rule-logic"
 
 /**
  * A flow of steps with branches: its data, the way one record takes through it, what is still missing, and where
@@ -61,28 +61,37 @@ export function mapLane(steps: FlowStep[], lane: string, change: (steps: FlowSte
 
 /** The branch a record takes. One without conditions is unfinished and takes nobody. */
 export const branchFor = (step: FlowSplitStep, record: RuleRecord): FlowBranch | undefined =>
-  step.branches.find((branch) => (branch.rule ? branch.rule.items.length > 0 && testRule(branch.rule, record) : true))
+  step.branches.find((branch) => (branch.rule ? !isEmptyRule(branch.rule) && testRule(branch.rule, record) : true))
 
 export type FlowPath = {
   /** The steps the record goes through, in order, splits included. */
   path: FlowStep[]
   /** How far it gets in each lane it enters: the index of the step it reached, or the lane's length once it is through. */
   reached: Map<string, number>
+  /**
+   * The way ended at `stopAt`. False when `stopAt` was not met: the step was taken out of the flow, or the record now
+   * goes another way. `path` then says nothing about what already happened.
+   */
+  stopped: boolean
 }
 
 /**
  * The way one record takes. On the server: run the steps of `path` until a `wait`, and later go on behind that step
  * with the record you kept from the start, so an edited cart does not move a customer to another branch halfway.
- * With `stopAt` the way ends at that step.
+ * With `stopAt` the way ends at that step; check `stopped` before you go on from there.
  */
 export function followFlow(steps: FlowStep[], record: RuleRecord, stopAt?: string): FlowPath {
   const reached = new Map<string, number>()
   const path: FlowStep[] = []
+  let stopped = false
   const walk = (list: FlowStep[], lane: string): boolean => {
     for (const [index, step] of list.entries()) {
       reached.set(lane, index)
       path.push(step)
-      if (step.id === stopAt) return false
+      if (step.id === stopAt) {
+        stopped = true
+        return false
+      }
       if (step.type !== "split") continue
       const branch = branchFor(step, record)
       if (!branch || !walk(branch.steps, branch.id) || branch.ends) return false
@@ -91,7 +100,7 @@ export function followFlow(steps: FlowStep[], record: RuleRecord, stopAt?: strin
     return true
   }
   walk(steps, ROOT_LANE)
-  return { path, reached }
+  return { path, reached, stopped }
 }
 
 /** What your app offers. A step that points at anything else has to be chosen again. */
@@ -106,8 +115,8 @@ export type FlowIssue = {
   /** Id of the step, or "trigger". */
   step: string
   branch?: string
-  /** `rule`: a branch without conditions or with an unfinished one. `unreachable`: every branch before it ends. */
-  kind: "trigger" | "empty" | "option" | "rule" | "unreachable"
+  /** `rule`: a branch without conditions or with an unfinished one. `wait`: not a whole number from 1. `unreachable`: every branch before it ends. */
+  kind: "trigger" | "empty" | "option" | "rule" | "wait" | "unreachable"
 }
 
 /** No record ever gets past these steps. */
@@ -126,9 +135,10 @@ export function flowIssues({ trigger, steps }: FlowValue, { triggers, actions, f
         const action = actions.find((item) => item.id === step.action)
         if (!action || (action.options.length > 0 && !action.options.some((option) => option.value === step.option))) issues.push({ step: step.id, kind: "option" })
       }
+      if (step.type === "wait" && !(Number.isInteger(step.amount) && step.amount >= 1)) issues.push({ step: step.id, kind: "wait" })
       if (step.type !== "split") return
       for (const branch of step.branches) {
-        if (branch.rule && (branch.rule.items.length === 0 || !isCompleteRule(branch.rule, fields))) issues.push({ step: step.id, branch: branch.id, kind: "rule" })
+        if (branch.rule && (isEmptyRule(branch.rule) || !isCompleteRule(branch.rule, fields))) issues.push({ step: step.id, branch: branch.id, kind: "rule" })
         visit(branch.steps)
       }
     })

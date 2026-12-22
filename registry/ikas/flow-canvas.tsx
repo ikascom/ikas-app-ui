@@ -132,6 +132,10 @@ type FlowCanvasLabels = {
   othersHint: string
   branchEnds: string
   removeBranch: string
+  /** Over the canvas when a run went a way the flow no longer has. */
+  runChanged: string
+  /** In the history, for a step that was taken out of the flow. */
+  stepGone: string
   /** In the history, on the split. */
   branchTaken: (branch: string) => string
   stopped: Record<Exclude<RunState, "done">, string>
@@ -154,6 +158,7 @@ const defaultLabels: FlowCanvasLabels = {
       empty: "Akışta henüz adım yok. Çizgideki + ile ekleyin.",
       option: "Bu adım için bir seçim yapın.",
       rule: `“${branch}” kolunun koşulları tamamlanmadı.`,
+      wait: "Bekleme süresini girin.",
       unreachable: "Bu adıma kimse ulaşamaz: önceki ayrımın bütün kolları bitiyor.",
     })[kind],
   publish: "Yayına al",
@@ -196,6 +201,8 @@ const defaultLabels: FlowCanvasLabels = {
   othersHint: "Diğer kollara uymayan herkes buraya girer.",
   branchEnds: "Akış bu kolda bitsin",
   removeBranch: "Bu kolu kaldır",
+  runChanged: "Akış bu çalışmadan sonra değişti. Yalnız kaydı olan adımlar işaretli.",
+  stepGone: "Akıştan kaldırılmış adım",
   branchTaken: (branch) => `${branch} koluna girdi`,
   stopped: { failed: "Burada hata oldu", waiting: "Burada bekliyor" },
 }
@@ -244,6 +251,12 @@ type Spot = { x: number; y: number }
  */
 function useCamera({ width, height }: FlowDrawing, smooth: boolean) {
   const view = React.useRef<HTMLDivElement>(null)
+  /** The same element as state: it only appears once the flow is loaded, and the listeners have to notice. */
+  const [frame, setFrame] = React.useState<HTMLDivElement | null>(null)
+  const attach = React.useCallback((node: HTMLDivElement | null) => {
+    view.current = node
+    setFrame(node)
+  }, [])
   const sheet = React.useRef<HTMLDivElement>(null)
   const [camera, setCamera] = React.useState({ zoom: 1 })
   /** What the next wheel or pinch event builds on; may be ahead of the screen. */
@@ -326,7 +339,7 @@ function useCamera({ width, height }: FlowDrawing, smooth: boolean) {
     latest.current = { setZoom, center, zoomTo, planPoint, width }
   })
   React.useEffect(() => {
-    const box = view.current
+    const box = frame
     if (!box) return
     let before = 0
     const observer = new ResizeObserver(() => {
@@ -377,9 +390,9 @@ function useCamera({ width, height }: FlowDrawing, smooth: boolean) {
       box.removeEventListener("touchend", onTouchEnd)
       box.removeEventListener("touchcancel", onTouchEnd)
     }
-  }, [])
+  }, [frame])
 
-  return { view, sheet, zoom: camera.zoom, zoomStep, fit, bring }
+  return { view, attach, sheet, zoom: camera.zoom, zoomStep, fit, bring }
 }
 
 /** Dragging the ground with a mouse or pen moves the view. Touch does that by itself. Tells whether a click was one. */
@@ -417,24 +430,19 @@ function useGroundDrag(view: React.RefObject<HTMLDivElement | null>) {
 
 /* -------------------------------------------------------------- component */
 
-/** An id for a new step, branch or rule that nothing in the flow has yet. */
-function idMaker(value: FlowValue) {
-  const taken = new Set(allSteps(value.steps).flatMap((step) => [step.id, ...(step.type === "split" ? step.branches.flatMap((branch) => [branch.id, branch.rule?.id ?? ""]) : [])]))
-  let count = taken.size
-  return () => {
-    let id: string
-    do id = `yeni-${++count}`
-    while (taken.has(id))
-    taken.add(id)
-    return id
-  }
-}
-
-const newBranch = (nextId: () => string, name: string): FlowBranch => ({ id: nextId(), name, rule: { id: nextId(), kind: "group", join: "all", items: [] }, steps: [] })
+/** Customers wait at a step by its id, so one that was used is never given out again. Only called from events. */
+const newId = () => `yeni-${Math.random().toString(36).slice(2, 10)}`
+const newBranch = (name: string): FlowBranch => ({ id: newId(), name, rule: { id: newId(), kind: "group", join: "all", items: [] }, steps: [] })
 const addKey = (edge: FlowEdge) => `add:${edge.lane}:${edge.index}`
 
 /** Who is being followed through the flow: a sample or a real run. */
-type Traveller = { key: string; path: FlowPath; stop?: { step: string; state: RunState } }
+type Traveller = {
+  key: string
+  path: FlowPath
+  stop?: { step: string; state: RunState }
+  /** The flow no longer leads the way the run went: only what its log has is shown. */
+  changed?: boolean
+}
 
 /** An automation on a canvas: compact steps, + on every line, branches that part and meet again. */
 function FlowCanvas({
@@ -462,7 +470,9 @@ function FlowCanvas({
   const [sampleId, setSampleId] = React.useState<string | null>(null)
   const [historyOpen, setHistoryOpen] = React.useState(false)
   const [runId, setRunId] = React.useState<string | null>(null)
-  const [undo, setUndo] = React.useState<{ value: FlowValue; text: string } | null>(null)
+  /** What was taken away last. `after` is the flow without it: once that is no longer on screen there is nothing to take back. */
+  const [removed, setRemoved] = React.useState<{ before: FlowValue; after: string; text: string } | null>(null)
+  const undo = removed && !loading && JSON.stringify(value) === removed.after ? removed : null
   /** The one item of the canvas that Tab reaches; the arrow keys move it. */
   const [current, setCurrent] = React.useState("trigger")
   const [publishing, setPublishing] = React.useState(false)
@@ -474,17 +484,16 @@ function FlowCanvas({
 
   const drawing = React.useMemo(() => layoutFlow(value), [value])
   const camera = useCamera(drawing, !reduce)
-  const { view, sheet, zoom } = camera
+  const { view, attach, sheet, zoom } = camera
   const ground = useGroundDrag(view)
 
   const issues = loading ? [] : flowIssues(value, { triggers, actions, fields })
   const sample = samples.find((item) => item.id === sampleId)
   const run = historyOpen ? history?.runs.find((item) => item.id === runId) : undefined
-  const follow = (item: FlowSample | FlowRun, stopAt?: string) => followFlow(value.steps, item.record, stopAt)
   const traveller: Traveller | null = run
-    ? { key: `run-${run.id}-${run.state}`, path: follow(run, run.stopAt), stop: run.stopAt ? { step: run.stopAt, state: run.state } : undefined }
+    ? { key: `run-${run.id}-${run.state}`, ...wayOf(run, value), stop: run.stopAt ? { step: run.stopAt, state: run.state } : undefined }
     : sample
-      ? { key: `sample-${sample.id}`, path: follow(sample) }
+      ? { key: `sample-${sample.id}`, path: followFlow(value.steps, sample.record) }
       : null
   const step = selected && selected !== "trigger" ? findStep(value.steps, selected)?.step : undefined
   const panelOpen = !loading && (selected === "trigger" || Boolean(step))
@@ -512,14 +521,14 @@ function FlowCanvas({
   }, [selected, drawing])
 
   function edit(next: FlowValue) {
-    setUndo(null)
+    setRemoved(null)
     setPublishError("")
     onValueChange(next)
   }
   /** An edit that takes something away. It can be taken back until the next edit. */
   function takeAway(next: FlowValue, text: string) {
     edit(next)
-    setUndo({ value, text })
+    setRemoved({ before: value, after: JSON.stringify(next), text })
   }
 
   const updateStep = (next: FlowStep, removed?: string) => {
@@ -549,8 +558,8 @@ function FlowCanvas({
 
   function takeBack() {
     if (!undo) return
-    setUndo(null)
-    onValueChange(undo.value)
+    setRemoved(null)
+    onValueChange(undo.before)
   }
 
   function open(target: string, byKeyboard: boolean) {
@@ -595,14 +604,21 @@ function FlowCanvas({
     }
   }
 
-  const stepsOf = (item: FlowRun): RunStep[] => [
-    { id: "trigger", label: triggerLabel, at: item.log?.trigger ?? item.at },
-    ...follow(item, item.stopAt).path.map((passed) => {
-      const { title, kind } = describe(passed)
-      const branch = passed.type === "split" ? branchFor(passed, item.record) : undefined
-      return { id: passed.id, label: title, detail: branch ? labels.branchTaken(branch.name) : passed.type === "action" ? kind : undefined, at: item.log?.[passed.id] }
-    }),
-  ]
+  function stepsOf(item: FlowRun): RunStep[] {
+    const { path, changed } = wayOf(item, value)
+    const ids = changed ? loggedSteps(item) : path.path.map((passed) => passed.id)
+    return [
+      { id: "trigger", label: triggerLabel, at: item.log?.trigger ?? item.at },
+      ...ids.map((passedId) => {
+        const at = item.log?.[passedId]
+        const passed = findStep(value.steps, passedId)?.step
+        if (!passed) return { id: passedId, label: labels.stepGone, at }
+        const { title, kind } = describe(passed)
+        const branch = passed.type === "split" && !changed ? branchFor(passed, item.record) : undefined
+        return { id: passedId, label: title, detail: branch ? labels.branchTaken(branch.name) : passed.type === "action" ? kind : undefined, at }
+      }),
+    ]
+  }
 
   return (
     <div
@@ -706,7 +722,7 @@ function FlowCanvas({
       )}
 
       <div className="relative">
-        <div role="status" className={cn(sample && !loading && "border-b px-4 py-2 text-[13px] @2xl/flow:absolute @2xl/flow:top-4 @2xl/flow:left-4 @2xl/flow:z-10 @2xl/flow:rounded-lg @2xl/flow:border-0 @2xl/flow:bg-card @2xl/flow:px-3 @2xl/flow:shadow-raised")}>
+        <div role="status" className={cn((sample || traveller?.changed) && !loading && "border-b px-4 py-2 text-[13px]", sample && !loading && "@2xl/flow:absolute @2xl/flow:top-4 @2xl/flow:left-4 @2xl/flow:z-10 @2xl/flow:rounded-lg @2xl/flow:border-0 @2xl/flow:bg-card @2xl/flow:px-3 @2xl/flow:shadow-raised")}>
           {sample && traveller && !loading && (
             <>
               <strong className="font-medium">{sample.label}</strong>{" "}
@@ -718,6 +734,7 @@ function FlowCanvas({
               </span>
             </>
           )}
+          {traveller?.changed && !loading && <span className="text-muted-foreground">{labels.runChanged}</span>}
         </div>
 
         <div className="relative flex @max-2xl/flow:flex-col" style={{ height }}>
@@ -726,7 +743,7 @@ function FlowCanvas({
               <LoadingFlow />
             ) : (
               <div
-                ref={view}
+                ref={attach}
                 role="group"
                 aria-label={labels.canvas}
                 aria-describedby={`${id}-hint`}
@@ -815,7 +832,7 @@ function FlowCanvas({
                     <Undo2Icon data-icon="inline-start" />
                     {labels.undo}
                   </Button>
-                  <Button type="button" variant="ghost" size="icon-xs" aria-label={labels.closeNotice} onClick={() => setUndo(null)}>
+                  <Button type="button" variant="ghost" size="icon-xs" aria-label={labels.closeNotice} onClick={() => setRemoved(null)}>
                     <XIcon />
                   </Button>
                 </div>
@@ -879,6 +896,22 @@ function FlowCanvas({
       </div>
     </div>
   )
+}
+
+/** The steps a run has a time for, in the order it logged them, and the one it stands at. */
+const loggedSteps = ({ log = {}, stopAt }: FlowRun) => [...Object.keys(log).filter((id) => id !== "trigger" && id !== stopAt), ...(stopAt ? [stopAt] : [])]
+
+/**
+ * The way a run went. It is worked out from today's flow, so it only counts while the two agree: the run stands on it,
+ * and every action on it is in the log. Otherwise the log alone is shown, without lines between the steps.
+ */
+function wayOf(run: FlowRun, { steps }: FlowValue): { path: FlowPath; changed: boolean } {
+  const path = followFlow(steps, run.record, run.stopAt)
+  const { log } = run
+  const agrees = (!run.stopAt || path.stopped) && (!log || (path.path.every((step) => step.type !== "action" || step.id === run.stopAt || step.id in log) && loggedSteps(run).every((id) => path.path.some((step) => step.id === id))))
+  if (agrees) return { path, changed: false }
+  const known = new Set(loggedSteps(run))
+  return { path: { path: allSteps(steps).filter((step) => known.has(step.id)), reached: new Map(), stopped: path.stopped }, changed: true }
 }
 
 const laneSteps = (steps: FlowStep[], lane: string): FlowStep[] => {
@@ -1016,7 +1049,6 @@ function Drawing({ drawing, zoom, reduce, traveller, current, selected, issues, 
                 nested={item.lane !== ROOT_LANE}
                 actions={actions}
                 labels={labels}
-                nextId={() => idMaker(value)}
                 onAdd={(step) => onInsert(item.lane, item.index, step)}
                 onAdded={onInserted}
               />
@@ -1180,13 +1212,12 @@ type AddStepProps = {
   nested: boolean
   actions: FlowAction[]
   labels: FlowCanvasLabels
-  nextId: () => () => string
   onAdd: (step: FlowStep) => void
   /** The menu is gone after a choice: the focus may move on. */
   onAdded: () => void
 }
 
-function AddStep({ item, at, zoom, focusable, hidden, label, nested, actions, labels, nextId, onAdd, onAdded }: AddStepProps) {
+function AddStep({ item, at, zoom, focusable, hidden, label, nested, actions, labels, onAdd, onAdded }: AddStepProps) {
   const [open, setOpen] = React.useState(false)
   const picked = React.useRef(false)
   const touched = React.useRef(false)
@@ -1194,9 +1225,9 @@ function AddStep({ item, at, zoom, focusable, hidden, label, nested, actions, la
   const target = Math.min(60, Math.max(32, 24 / zoom))
   const circle = Math.min(target, Math.max(22, 18 / zoom))
 
-  function add(make: (id: () => string) => FlowStep) {
+  function add(step: FlowStep) {
     picked.current = true
-    onAdd(make(nextId()))
+    onAdd(step)
   }
 
   return (
@@ -1240,18 +1271,18 @@ function AddStep({ item, at, zoom, focusable, hidden, label, nested, actions, la
       >
         <DropdownMenuLabel>{labels.addTitle}</DropdownMenuLabel>
         {actions.map((action) => (
-          <DropdownMenuItem key={action.id} onSelect={() => add((id) => ({ id: id(), type: "action", action: action.id, option: action.options[0]?.value ?? "" }))}>
+          <DropdownMenuItem key={action.id} onSelect={() => add({ id: newId(), type: "action", action: action.id, option: action.options[0]?.value ?? "" })}>
             {action.icon}
             {action.label}
           </DropdownMenuItem>
         ))}
         {actions.length > 0 && <DropdownMenuSeparator />}
-        <DropdownMenuItem onSelect={() => add((id) => ({ id: id(), type: "wait", amount: 1, unit: "day" }))}>
+        <DropdownMenuItem onSelect={() => add({ id: newId(), type: "wait", amount: 1, unit: "day" })}>
           <ClockIcon />
           {labels.wait}
         </DropdownMenuItem>
         {!nested && (
-          <DropdownMenuItem onSelect={() => add((id) => ({ id: id(), type: "split", branches: [newBranch(id, labels.newBranch(1)), { id: id(), name: labels.others, rule: null, steps: [] }] }))}>
+          <DropdownMenuItem onSelect={() => add({ id: newId(), type: "split", branches: [newBranch(labels.newBranch(1)), { id: newId(), name: labels.others, rule: null, steps: [] }] })}>
             <SplitIcon />
             {labels.split}
           </DropdownMenuItem>
@@ -1337,17 +1368,17 @@ function StepPanel({ title, step, value, triggers, actions, fields, record, issu
             </div>
           </Field>
         )}
-        {step?.type === "split" && <SplitForm step={step} value={value} fields={fields} record={record} issues={issues} labels={labels} onChange={onStepChange} />}
+        {step?.type === "split" && <SplitForm step={step} fields={fields} record={record} issues={issues} labels={labels} onChange={onStepChange} />}
       </div>
     </>
   )
 }
 
-type SplitFormProps = { step: FlowSplitStep; value: FlowValue; fields: RuleField[]; record?: RuleRecord; issues: FlowIssue[]; labels: FlowCanvasLabels; onChange: (step: FlowStep, removed?: string) => void }
+type SplitFormProps = { step: FlowSplitStep; fields: RuleField[]; record?: RuleRecord; issues: FlowIssue[]; labels: FlowCanvasLabels; onChange: (step: FlowStep, removed?: string) => void }
 
 const MAX_BRANCHES = 4
 
-function SplitForm({ step, value, fields, record, issues, labels, onChange }: SplitFormProps) {
+function SplitForm({ step, fields, record, issues, labels, onChange }: SplitFormProps) {
   // Opens where something is missing.
   const [open, setOpen] = React.useState(() => issues.find((issue) => issue.branch)?.branch ?? step.branches[0]?.id)
   const tabs = React.useRef<HTMLDivElement>(null)
@@ -1356,7 +1387,7 @@ function SplitForm({ step, value, fields, record, issues, labels, onChange }: Sp
   const change = (patch: Partial<FlowBranch>) => onChange({ ...step, branches: step.branches.map((branch) => (branch.id === current.id ? { ...branch, ...patch } : branch)) })
 
   function addBranch() {
-    const branch = newBranch(idMaker(value), labels.newBranch(step.branches.length))
+    const branch = newBranch(labels.newBranch(step.branches.length))
     // Before the last one: "everyone else" has to stay last.
     onChange({ ...step, branches: [...step.branches.slice(0, -1), branch, step.branches[step.branches.length - 1]] })
     setOpen(branch.id)

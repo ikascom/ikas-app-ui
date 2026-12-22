@@ -93,7 +93,6 @@ const MAX_DOTS = 30
 const STAGGER = 25
 const MAX_DELAY = 150
 
-const idsOf = (rule: RuleCondition | RuleGroup): string[] => [rule.id, ...(rule.kind === "group" ? rule.items.flatMap(idsOf) : [])]
 const firstCondition = (rule: RuleCondition | RuleGroup): string => (rule.kind === "group" && rule.items.length > 0 ? firstCondition(rule.items[0]) : rule.id)
 const otherJoin = (join: RuleJoin): RuleJoin => (join === "all" ? "any" : "all")
 const stagger = (index: number) => ({ transitionDelay: `${Math.min(MAX_DELAY, index * STAGGER)}ms` })
@@ -104,14 +103,32 @@ function startCondition(id: string, field: RuleField): RuleCondition {
     : { id, kind: "condition", field: field.id, operator: "is", value: field.options[0]?.value ?? "" }
 }
 
+/** Only called from events. */
+const newId = () => `yeni-${Math.random().toString(36).slice(2, 10)}`
+
+/**
+ * A typed or pasted amount as a plain number with at most two decimals. A comma starts the decimals. So does a point,
+ * unless three digits follow it: "1.500" is one thousand five hundred, "499.90" comes from another keyboard.
+ */
+function parseAmount(text: string) {
+  const clean = text.replace(/[^\d.,]/g, "")
+  const [comma, point] = [clean.lastIndexOf(","), clean.lastIndexOf(".")]
+  const single = (sign: string) => clean.indexOf(sign) === clean.lastIndexOf(sign)
+  let at = -1
+  if (comma >= 0 && point >= 0) at = Math.max(comma, point)
+  else if (comma >= 0) at = single(",") ? comma : -1
+  else if (point >= 0 && single(".") && (clean.length - point !== 4 || Number(clean.slice(0, point)) === 0)) at = point
+  const whole = (at < 0 ? clean : clean.slice(0, at)).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 9)
+  const decimals = at < 0 ? "" : clean.slice(at + 1).replace(/\D/g, "").slice(0, 2).replace(/0+$/, "")
+  return whole || decimals ? `${whole || 0}${decimals && `.${decimals}`}` : ""
+}
+
 /** What every row needs, whatever its depth. */
 type Shared = {
   fields: RuleField[]
   record: RuleRecord | null
   maxDepth: number
   labels: RuleBuilderLabels
-  /** An id that no part of the rule has yet. */
-  nextId: () => string
   /** Where the focus goes once the edit is on screen: a `data-focus` name. */
   focusAfter: (target: string) => void
   /** Read out by screen readers. */
@@ -125,7 +142,6 @@ type Shared = {
 function RuleBuilder({ fields, value, onValueChange, samples, record = null, maxDepth = 1, labels: labelsProp, className, ...props }: RuleBuilderProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const root = React.useRef<HTMLDivElement>(null)
-  const added = React.useRef(0)
   const focusNext = React.useRef<string | null>(null)
   const [notice, setNotice] = React.useState("")
   const matching = samples?.filter((sample) => testRule(value, sample)).length ?? 0
@@ -142,13 +158,6 @@ function RuleBuilder({ fields, value, onValueChange, samples, record = null, max
     record,
     maxDepth,
     labels,
-    nextId() {
-      const taken = idsOf(value)
-      let id: string
-      do id = `yeni-${++added.current}`
-      while (taken.includes(id))
-      return id
-    },
     focusAfter(target) {
       focusNext.current = target
     },
@@ -199,7 +208,7 @@ function RuleBuilder({ fields, value, onValueChange, samples, record = null, max
 type GroupProps = { group: RuleGroup; depth: number; shared: Shared; onChange: (group: RuleGroup | null) => void }
 
 function Group({ group, depth, shared, onChange }: GroupProps) {
-  const { fields, maxDepth, labels, nextId, focusAfter, announce } = shared
+  const { fields, maxDepth, labels, focusAfter, announce } = shared
   /** The switch is pointed at or focused: the whole rail it governs answers. */
   const [hot, setHot] = React.useState(false)
   const empty = group.items.length === 0
@@ -215,12 +224,12 @@ function Group({ group, depth, shared, onChange }: GroupProps) {
 
   function addCondition() {
     const used = group.items.flatMap((item) => (item.kind === "condition" ? [item.field] : []))
-    add(startCondition(nextId(), fields.find((field) => !used.includes(field.id)) ?? fields[0]))
+    add(startCondition(newId(), fields.find((field) => !used.includes(field.id)) ?? fields[0]))
   }
 
   function addGroup() {
     // The other way round: "and" inside "and" would say nothing new.
-    add({ id: nextId(), kind: "group", join: otherJoin(group.join), items: [startCondition(nextId(), fields[0]), startCondition(nextId(), fields[1] ?? fields[0])] })
+    add({ id: newId(), kind: "group", join: otherJoin(group.join), items: [startCondition(newId(), fields[0]), startCondition(newId(), fields[1] ?? fields[0])] })
   }
 
   function remove(index: number) {
@@ -435,17 +444,12 @@ function ConditionRow({ condition, shared, onChange, onRemove }: ConditionRowPro
           )}
         >
           {field.prefix && <span className="font-normal text-muted-foreground">{field.prefix}</span>}
-          <input
-            aria-label={labels.value}
-            aria-invalid={problem ? true : undefined}
-            aria-describedby={problem ? errorId : undefined}
-            inputMode="numeric"
-            autoComplete="off"
+          <AmountInput
+            label={labels.value}
+            errorId={problem ? errorId : undefined}
+            money={Boolean(field.prefix)}
             value={condition.value}
-            onChange={(event) => onChange({ ...condition, value: event.target.value.replace(/\D/g, "").slice(0, 9) })}
-            // ch fits digits exactly; `size` counts average letters.
-            style={{ width: `${Math.max(1, condition.value.length) + 0.4}ch` }}
-            className="bg-transparent outline-none"
+            onChange={(value) => onChange({ ...condition, value })}
           />
           {field.unit && <span className="font-normal text-muted-foreground">{field.unit}</span>}
         </label>
@@ -475,6 +479,35 @@ function ConditionRow({ condition, shared, onChange, onRemove }: ConditionRowPro
         <MinusIcon />
       </Button>
     </div>
+  )
+}
+
+type AmountInputProps = { label: string; errorId?: string; /** Two decimals or none. */ money: boolean; value: string; onChange: (value: string) => void }
+
+function AmountInput({ label, errorId, money, value, onChange }: AmountInputProps) {
+  /** What is being typed: "499," is not a number yet, and must not lose its comma. */
+  const [draft, setDraft] = React.useState("")
+  const [whole, decimals] = value.split(".")
+  const text = draft && parseAmount(draft) === value ? draft : decimals ? `${whole},${money ? decimals.padEnd(2, "0") : decimals}` : value
+
+  return (
+    <input
+      aria-label={label}
+      aria-invalid={errorId ? true : undefined}
+      aria-describedby={errorId}
+      inputMode="decimal"
+      autoComplete="off"
+      value={text}
+      onChange={(event) => {
+        const typed = event.target.value.replace(/[^\d.,]/g, "").slice(0, 14)
+        setDraft(typed)
+        onChange(parseAmount(typed))
+      }}
+      onBlur={() => setDraft("")}
+      // ch fits digits exactly; `size` counts average letters.
+      style={{ width: `${Math.max(1, text.length) + 0.4}ch` }}
+      className="bg-transparent outline-none"
+    />
   )
 }
 

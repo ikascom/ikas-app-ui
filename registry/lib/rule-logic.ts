@@ -28,7 +28,7 @@ export type RuleCondition = {
   /** Id of a `RuleField`. */
   field: string
   operator: RuleOperator
-  /** Digits for a number, the option's `value` for a choice. Empty while the merchant has not filled it in. */
+  /** A number with a point for its decimals ("499.9"), or the option's `value`. Empty while the merchant has not filled it in. */
   value: string
 }
 
@@ -53,11 +53,15 @@ export function testCondition({ field, operator, value }: RuleCondition, record:
   return operator === "min" ? Number(actual) >= Number(value) : Number(actual) <= Number(value)
 }
 
-/** Does the record fit? An empty group lets everything through: no condition means no limit. */
+/** No condition anywhere in it. */
+export const isEmptyRule = (rule: RuleCondition | RuleGroup): boolean => rule.kind === "group" && rule.items.every(isEmptyRule)
+
+/** Does the record fit? A rule without conditions lets everything through; an empty group inside a rule says nothing and is left out. */
 export function testRule(rule: RuleCondition | RuleGroup, record: RuleRecord): boolean {
   if (rule.kind === "condition") return testCondition(rule, record)
-  if (rule.items.length === 0) return true
-  return rule.join === "all" ? rule.items.every((item) => testRule(item, record)) : rule.items.some((item) => testRule(item, record))
+  const items = rule.items.filter((item) => !isEmptyRule(item))
+  if (items.length === 0) return true
+  return rule.join === "all" ? items.every((item) => testRule(item, record)) : items.some((item) => testRule(item, record))
 }
 
 /** What is wrong with one condition: its field or option is no longer offered, or it has no value. Null when nothing is. */
@@ -65,12 +69,15 @@ export function conditionProblem({ field: id, operator, value }: RuleCondition, 
   const field = fields.find((item) => item.id === id)
   if (!field) return "field"
   if (field.type === "choice") return (operator === "is" || operator === "not") && field.options.some((option) => option.value === value) ? null : "value"
-  return (operator === "min" || operator === "max") && /^\d+$/.test(value) ? null : "value"
+  return (operator === "min" || operator === "max") && /^\d+(\.\d+)?$/.test(value) ? null : "value"
 }
 
-/** False while a condition is unfinished or points at something you no longer offer. Check it before saving, on the server too. */
+/**
+ * False while a condition is unfinished or points at something you no longer offer, or a group inside the rule is
+ * empty. A rule without any condition is complete. Check it before saving, on the server too.
+ */
 export const isCompleteRule = (rule: RuleCondition | RuleGroup, fields: RuleField[]): boolean =>
-  rule.kind === "condition" ? conditionProblem(rule, fields) === null : rule.items.every((item) => isCompleteRule(item, fields))
+  rule.kind === "condition" ? conditionProblem(rule, fields) === null : rule.items.every((item) => (item.kind === "condition" || item.items.length > 0) && isCompleteRule(item, fields))
 
 /** The words of the sentence. Replace them for another language. */
 export type RuleWords = {
@@ -95,12 +102,16 @@ export const ruleWords: RuleWords = {
   missing: "?",
 }
 
-/** A value as the merchant reads it: "₺1.500", "3 adet", "Kart". Empty when there is none. */
+const cents = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+/** A value as the merchant reads it: "₺1.500", "₺499,90", "3 adet", "Kart". Empty when there is none. */
 export function ruleValueText(field: RuleField, value: string | number | null | undefined): string {
   if (value == null || value === "") return ""
   if (field.type === "choice") return field.options.find((option) => option.value === String(value))?.label ?? ""
   const number = Number(value)
-  return `${field.prefix ?? ""}${Number.isFinite(number) ? formatCount(number) : value}${field.unit ? ` ${field.unit}` : ""}`
+  // Behind a sign it is money, and money has two decimals or none.
+  const text = !Number.isFinite(number) ? value : field.prefix && !Number.isInteger(number) ? cents.format(number) : formatCount(number)
+  return `${field.prefix ?? ""}${text}${field.unit ? ` ${field.unit}` : ""}`
 }
 
 /** A stretch of the sentence. `join` is set on the "and" / "or" words: the id of the group they belong to. */
@@ -113,7 +124,7 @@ export function ruleParts(rule: RuleCondition | RuleGroup, fields: RuleField[], 
     return [{ text: words[rule.operator](field?.label ?? words.missing, (field && ruleValueText(field, rule.value)) || words.missing) }]
   }
   return rule.items
-    .filter((item) => item.kind === "condition" || item.items.length > 0)
+    .filter((item) => !isEmptyRule(item))
     .flatMap((item, index) => {
       const inner = ruleParts(item, fields, words)
       const parts = item.kind === "group" && item.items.length > 1 ? [{ text: "(" }, ...inner, { text: ")" }] : inner
