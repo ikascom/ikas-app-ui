@@ -4,6 +4,9 @@ import AppStatusBasic from "./app-status/basic"
 import AppStatusCheckError from "./app-status/check-error"
 import AppStatusFixError from "./app-status/fix-error"
 import AppStatusLoading from "./app-status/loading"
+import BrandImportBasic from "./brand-import/basic"
+import BrandImportNotFound from "./brand-import/not-found"
+import BrandImportStates from "./brand-import/states"
 import DataViewerBroken from "./data-viewer/broken"
 import DataViewerEmpty from "./data-viewer/empty"
 import DataViewerLarge from "./data-viewer/large"
@@ -60,6 +63,9 @@ export const appDataDemos = {
   "app-status/check-error": AppStatusCheckError,
   "app-status/fix-error": AppStatusFixError,
   "app-status/loading": AppStatusLoading,
+  "brand-import/basic": BrandImportBasic,
+  "brand-import/not-found": BrandImportNotFound,
+  "brand-import/states": BrandImportStates,
   "data-viewer/broken": DataViewerBroken,
   "data-viewer/empty": DataViewerEmpty,
   "data-viewer/large": DataViewerLarge,

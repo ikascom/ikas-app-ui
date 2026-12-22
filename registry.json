@@ -988,6 +988,23 @@
       ]
     },
     {
+      "name": "store-color",
+      "type": "registry:lib",
+      "title": "Store Color",
+      "description": "Contrast, readable text color and mixing for hex colors picked by the merchant.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/brand-import",
+      "files": [
+        {
+          "path": "registry/lib/store-color.ts",
+          "type": "registry:lib",
+          "target": "@lib/store-color.ts"
+        }
+      ]
+    },
+    {
       "name": "store-format",
       "type": "registry:lib",
       "title": "Store Format",
@@ -2227,6 +2244,38 @@
           "path": "registry/ikas/bar-list.tsx",
           "type": "registry:component",
           "target": "@components/ikas/bar-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-import",
+      "type": "registry:component",
+      "title": "Brand Import",
+      "description": "Starts from the store's colors, font and corners, and tracks what the merchant changed.",
+      "categories": [
+        "forms",
+        "theme"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/brand-import",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/color-picker",
+        "@ikas/segmented-control",
+        "@ikas/select",
+        "@ikas/skeleton",
+        "@ikas/store-color",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/brand-import.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/brand-import.tsx"
         }
       ]
     },
