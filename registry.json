@@ -3611,6 +3611,30 @@
       ]
     },
     {
+      "name": "split-layout",
+      "type": "registry:component",
+      "title": "Split Layout",
+      "description": "A queue beside the open record, for work done one item after another.",
+      "categories": [
+        "layout"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/split-layout",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/split-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/split-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "stat-card",
       "type": "registry:component",
       "title": "Stat Card",
@@ -3669,6 +3693,9 @@
         "motion"
       ],
       "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/steps",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
         "@ikas/collapse",
         "@ikas/step-kit",

@@ -11,6 +11,7 @@ import { overlayDemos } from "./index-overlays"
 import { progressDemos } from "./index-progress"
 import { appBasicsDemos } from "./index-app-basics"
 import { appDataDemos } from "./index-app-data"
+import { appLayoutDemos } from "./index-app-layouts"
 
 import BadgeVariants from "./badge/variants"
 import BadgeColors from "./badge/colors"
@@ -92,6 +93,7 @@ export const demos = {
   ...progressDemos,
   ...appBasicsDemos,
   ...appDataDemos,
+  ...appLayoutDemos,
   "badge/variants": BadgeVariants,
   "badge/colors": BadgeColors,
   "badge/order-statuses": BadgeOrderStatuses,
