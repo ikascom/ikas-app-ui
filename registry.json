@@ -970,6 +970,26 @@
       ]
     },
     {
+      "name": "rule-logic",
+      "type": "registry:lib",
+      "title": "Rule Logic",
+      "description": "Checks a record against and/or conditions and writes the rule as a sentence.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/rule-builder",
+      "registryDependencies": [
+        "@ikas/store-format"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/rule-logic.ts",
+          "type": "registry:lib",
+          "target": "@lib/rule-logic.ts"
+        }
+      ]
+    },
+    {
       "name": "status",
       "type": "registry:lib",
       "title": "Status",
@@ -3561,6 +3581,35 @@
           "path": "registry/ikas/resource-picker.tsx",
           "type": "registry:component",
           "target": "@components/ikas/resource-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rule-builder",
+      "type": "registry:component",
+      "title": "Rule Builder",
+      "description": "And/or conditions with a plain-sentence summary and a count of matching records.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/rule-builder",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/animated-number",
+        "@ikas/button",
+        "@ikas/rule-logic",
+        "@ikas/select",
+        "@ikas/store-format",
+        "@ikas/swap-text",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/rule-builder.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/rule-builder.tsx"
         }
       ]
     },

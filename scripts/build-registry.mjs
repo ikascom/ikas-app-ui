@@ -103,6 +103,7 @@ const meta = {
   "experiment-result": { description: "A/B test verdict from visitors and orders, safe to check daily, on client or server.", categories: ["utilities"] },
   "prize-draw": { description: "Weighted prize draw and trial runs for wheels and scratch cards; draw on the server.", categories: ["utilities"] },
   "cart-tiers": { description: "Works out which cart goal rewards a total has earned, on the client or server.", categories: ["utilities"] },
+  "rule-logic": { description: "Checks a record against and/or conditions and writes the rule as a sentence.", categories: ["utilities"] },
   "ui-rules": { title: "UI Rules for AI agents", description: "ikas-ui.md design rules for AI coding agents; reference it from AGENTS.md or CLAUDE.md.", categories: ["ai"] },
 
   // Primitives (registry/ui)
@@ -208,6 +209,7 @@ const meta = {
   "settings-layout": { description: "Long settings page with a menu that follows scroll and counts unsaved changes.", categories: ["layout", "forms"] },
   "editor-layout": { description: "Settings beside a sticky live preview, with a switch on narrow widths.", categories: ["layout"] },
   "slide-button": { description: "Runs an irreversible action when a knob is slid to the end and released.", categories: ["feedback", "forms"] },
+  "rule-builder": { description: "And/or conditions with a plain-sentence summary and a count of matching records.", categories: ["forms"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },
