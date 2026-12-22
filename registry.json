@@ -935,6 +935,23 @@
       ]
     },
     {
+      "name": "form-answers",
+      "type": "registry:lib",
+      "title": "Form Answers",
+      "description": "Decides which form questions are asked and checks the customer's answers.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/form-builder",
+      "files": [
+        {
+          "path": "registry/lib/form-answers.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-answers.ts"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "Motion",
@@ -3020,6 +3037,42 @@
           "path": "registry/ikas/flow-canvas.tsx",
           "type": "registry:component",
           "target": "@components/ikas/flow-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-builder",
+      "type": "registry:component",
+      "title": "Form Builder",
+      "description": "Builds a product personalisation form with conditional questions and a working live preview.",
+      "categories": [
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/form-builder",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/checkbox",
+        "@ikas/collapse",
+        "@ikas/dropdown-menu",
+        "@ikas/field",
+        "@ikas/form-answers",
+        "@ikas/input",
+        "@ikas/radio-group",
+        "@ikas/select",
+        "@ikas/skeleton",
+        "@ikas/sortable-stack",
+        "@ikas/switch",
+        "@ikas/textarea",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/form-builder.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/form-builder.tsx"
         }
       ]
     },
