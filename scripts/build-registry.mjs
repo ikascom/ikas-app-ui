@@ -161,6 +161,7 @@ const meta = {
   "change-review": { description: "Review old and new values, apply the ticked changes, retry failures and undo.", categories: ["data-display", "feedback"] },
   "confirm-morph": { description: "Dialog footer action that asks, runs and reports its result in place.", categories: ["feedback", "overlays"] },
   "hold-button": { description: "Button that runs an irreversible action only after an unbroken 1.2 second press.", categories: ["feedback", "forms"] },
+  "connection-card": { description: "Credentials for an outside service, tested before saving, with retest and disconnect.", categories: ["forms", "data-display"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

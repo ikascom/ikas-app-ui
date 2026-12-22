@@ -7,6 +7,9 @@ import ChangeReviewTexts from "./change-review/texts"
 import ConfirmMorphInDialog from "./confirm-morph/in-dialog"
 import ConfirmMorphPublish from "./confirm-morph/publish"
 import ConfirmMorphRules from "./confirm-morph/rules"
+import ConnectionCardBasic from "./connection-card/basic"
+import ConnectionCardFailing from "./connection-card/failing"
+import ConnectionCardLoading from "./connection-card/loading"
 import FileUploadBasic from "./file-upload/basic"
 import FileUploadFailed from "./file-upload/failed"
 import FileUploadInvalid from "./file-upload/invalid"
@@ -40,6 +43,9 @@ export const appBasicsDemos = {
   "confirm-morph/in-dialog": ConfirmMorphInDialog,
   "confirm-morph/publish": ConfirmMorphPublish,
   "confirm-morph/rules": ConfirmMorphRules,
+  "connection-card/basic": ConnectionCardBasic,
+  "connection-card/failing": ConnectionCardFailing,
+  "connection-card/loading": ConnectionCardLoading,
   "file-upload/basic": FileUploadBasic,
   "file-upload/failed": FileUploadFailed,
   "file-upload/invalid": FileUploadInvalid,

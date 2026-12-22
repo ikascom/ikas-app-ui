@@ -2302,6 +2302,39 @@
       ]
     },
     {
+      "name": "connection-card",
+      "type": "registry:component",
+      "title": "Connection Card",
+      "description": "Credentials for an outside service, tested before saving, with retest and disconnect.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/connection-card",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/card",
+        "@ikas/confirm-button",
+        "@ikas/description-list",
+        "@ikas/field",
+        "@ikas/input",
+        "@ikas/input-group",
+        "@ikas/skeleton",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/connection-card.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/connection-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
