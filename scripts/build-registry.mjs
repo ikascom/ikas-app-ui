@@ -173,6 +173,7 @@ const meta = {
   "job-monitor": { description: "Bulk job progress: plan limit before the start, time left, stop, resume, failures by reason.", categories: ["feedback"] },
   "app-status": { description: "Shows whether the app works in the store and the most important fix first.", categories: ["feedback"] },
   "health-check": { description: "Scan score with the issues behind it, their effect and one-click fixes.", categories: ["data-display", "feedback"] },
+  "profit-breakdown": { description: "Revenue to net profit: one bar, a cost table, and missing costs called out.", categories: ["data-display", "charts"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

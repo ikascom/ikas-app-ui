@@ -2951,6 +2951,35 @@
       ]
     },
     {
+      "name": "profit-breakdown",
+      "type": "registry:component",
+      "title": "Profit Breakdown",
+      "description": "Revenue to net profit: one bar, a cost table, and missing costs called out.",
+      "categories": [
+        "data-display",
+        "charts"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/profit-breakdown",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/animated-number",
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/profit-breakdown.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/profit-breakdown.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress-bar",
       "type": "registry:component",
       "title": "Progress Bar",

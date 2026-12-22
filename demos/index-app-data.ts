@@ -17,6 +17,10 @@ import JobMonitorStartError from "./job-monitor/start-error"
 import PlanUsageBasic from "./plan-usage/basic"
 import PlanUsageFull from "./plan-usage/full"
 import PlanUsageLoading from "./plan-usage/loading"
+import ProfitBreakdownBasic from "./profit-breakdown/basic"
+import ProfitBreakdownError from "./profit-breakdown/error"
+import ProfitBreakdownLoss from "./profit-breakdown/loss"
+import ProfitBreakdownNoSales from "./profit-breakdown/no-sales"
 
 export const appDataDemos = {
   "app-status/basic": AppStatusBasic,
@@ -36,4 +40,8 @@ export const appDataDemos = {
   "plan-usage/basic": PlanUsageBasic,
   "plan-usage/full": PlanUsageFull,
   "plan-usage/loading": PlanUsageLoading,
+  "profit-breakdown/basic": ProfitBreakdownBasic,
+  "profit-breakdown/error": ProfitBreakdownError,
+  "profit-breakdown/loss": ProfitBreakdownLoss,
+  "profit-breakdown/no-sales": ProfitBreakdownNoSales,
 } satisfies Record<string, () => React.ReactNode>
