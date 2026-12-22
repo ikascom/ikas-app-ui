@@ -110,7 +110,7 @@ type ProfitBreakdownProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 /**
  * What is left of a sale. The answer first, then one bar cut into where the money went, then the same cuts as a
- * table. Costs share one neutral on purpose: their names are in the table, and only the result needs a color.
+ * table. Each cost keeps one color in both; green is only ever what stays with the merchant.
  */
 function ProfitBreakdown({ revenue, costs, per, loading = false, error, onRetry, formatMoney = wholeMoney, labels: labelsProp, className, ...props }: ProfitBreakdownProps) {
   const labels = { ...defaultLabels, ...labelsProp }
@@ -131,6 +131,10 @@ function ProfitBreakdown({ revenue, costs, per, loading = false, error, onRetry,
     </div>
   )
 }
+
+/** Chart colors without green and teal, which would read as the profit. Costs beyond these share a neutral. */
+const costColors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-4)", "var(--chart-6)"]
+const colorOf = (index: number) => costColors[index] ?? "color-mix(in oklab, var(--chart-ink) 45%, var(--card))"
 
 type BreakdownProps = Required<Pick<ProfitBreakdownProps, "revenue" | "costs" | "formatMoney">> & Pick<ProfitBreakdownProps, "per"> & { labels: ProfitBreakdownLabels }
 
@@ -159,7 +163,8 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
 
   // A credit has no length of its own in the bar. In a loss the costs are longer than the revenue, so they set
   // the scale and revenue becomes a mark on it.
-  const drawn = costs.filter((cost) => cost.amount > 0)
+  const drawn = costs.map((cost, index) => ({ ...cost, color: colorOf(index) })).filter((cost) => cost.amount > 0)
+  const pointed = drawn.find((cost) => cost.id === active)
   const revenueAt = Math.min(100, (Math.max(0, revenue) / Math.max(1, drawn.reduce((sum, cost) => sum + cost.amount, 0))) * 100)
   const hover = (id: string) => ({ onPointerEnter: () => setActive(id), onPointerLeave: () => setActive(null) })
 
@@ -181,26 +186,18 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
 
       {/* The table says all of this in words. */}
       <div aria-hidden className="flex flex-col gap-2">
-        <div className="relative flex h-11 gap-0.5">
-          {drawn.map((cost, index) => (
-            // The name wraps to a second, hidden line where it does not fit; the table below names them all.
+        <div className="relative flex h-4 gap-[3px]">
+          {drawn.map((cost) => (
             <span
               key={cost.id}
               {...hover(cost.id)}
-              className={cn(
-                "flex min-w-1 flex-wrap items-center overflow-hidden bg-foreground/20 text-xs whitespace-nowrap transition-[flex-grow,background-color,color] duration-300 ease-(--ease-out) first:rounded-l-lg motion-reduce:transition-none",
-                net <= 0 && index === drawn.length - 1 && "rounded-r-lg",
-                active === cost.id && "bg-foreground/75 text-background"
-              )}
-              style={{ flex: `${cost.amount} 0 0` }}
-            >
-              <span className="h-full w-0" />
-              <span className="px-2.5">{cost.label}</span>
-            </span>
+              className={cn("min-w-1 rounded-[5px] transition-[flex-grow,opacity] duration-300 ease-(--ease-out) motion-reduce:transition-none", pointed && pointed.id !== cost.id && "opacity-30")}
+              style={{ flex: `${cost.amount} 0 0`, background: cost.color }}
+            />
           ))}
           {net > 0 && (
             <span
-              className="rounded-r-lg bg-success transition-[flex-grow] duration-300 ease-(--ease-out) first:rounded-l-lg motion-reduce:transition-none"
+              className={cn("min-w-1 rounded-[5px] bg-success transition-[flex-grow,opacity] duration-300 ease-(--ease-out) motion-reduce:transition-none", pointed && "opacity-30")}
               style={{ flex: `${net} 0 0` }}
             />
           )}
@@ -219,22 +216,33 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
                 {labels.revenueEnds}
               </span>
             ) : (
-              <span className="absolute right-0 text-success-subtle-foreground">{labels.left(percent(of(net)))}</span>
+              <>
+                {pointed && (
+                  <span className="absolute left-0 max-w-[60%] truncate">
+                    {pointed.label} <span className="text-muted-foreground">{share(pointed.amount)}</span>
+                  </span>
+                )}
+                <span className="absolute right-0 text-success-subtle-foreground">{labels.left(percent(of(net)))}</span>
+              </>
             )}
           </div>
         )}
       </div>
 
-      <table className="w-full text-sm">
+      {/* Wider than the text by the padding of a row, so names line up with the bar and a pointed row has air around it. */}
+      <table className="-mx-2.5 w-[calc(100%+1.25rem)] text-sm">
         <TableHead labels={labels} compared={compared} />
-        {costs.map((cost) => {
+        {costs.map((cost, index) => {
           const change = cost.before === undefined || !sold ? null : Math.round(of(cost.amount)) - Math.round(cost.before)
           const unknown = cost.amount === 0 && Boolean(cost.missing)
           return (
-            <tbody key={cost.id} {...hover(cost.id)} className={cn("border-t tabular-nums transition-colors duration-100", active === cost.id && "bg-muted/70")}>
-              <tr className={cn("align-top *:pt-2.5", !cost.missing && "*:pb-2.5")}>
+            <tbody key={cost.id} {...hover(cost.id)} className={cn("tabular-nums *:*:transition-colors *:*:duration-100", active === cost.id && "*:*:bg-muted")}>
+              <tr className={cn("align-top *:pt-2 *:first:rounded-tl-lg *:first:pl-2.5 *:last:rounded-tr-lg *:last:pr-2.5", !cost.missing && "*:pb-2 *:first:rounded-bl-lg *:last:rounded-br-lg")}>
                 <th scope="row" className="text-left font-normal break-words">
-                  {cost.label}
+                  <span className="flex items-start gap-2.5">
+                    <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-[3px]" style={{ background: colorOf(index) }} />
+                    <span className="min-w-0">{cost.label}</span>
+                  </span>
                 </th>
                 <td className="pl-3 text-right">{unknown ? <span className="text-muted-foreground">{labels.unknown}</span> : signed(cost.amount / count)}</td>
                 <td className="pl-3 text-right">{unknown ? "–" : share(cost.amount)}</td>
@@ -246,7 +254,7 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
               </tr>
               {cost.missing && (
                 <tr>
-                  <td colSpan={columns} className="pb-2.5">
+                  <td colSpan={columns} className="rounded-b-lg pr-2.5 pb-2 pl-7">
                     <span className="flex items-start gap-1.5 text-[13px] text-warning-subtle-foreground">
                       <CircleAlertIcon aria-hidden className="mt-0.75 size-3.5 shrink-0" />
                       <span className="flex flex-wrap items-center gap-x-1.5">
@@ -264,8 +272,14 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
             </tbody>
           )
         })}
-        <tbody className="border-t border-border-strong tabular-nums">
-          <tr className="font-medium *:pt-3">
+        <tbody className="tabular-nums">
+          {/* The one line in the table: under it the parts add up. */}
+          <tr aria-hidden>
+            <td colSpan={columns} className="px-2.5 pt-1.5">
+              <span className="block border-t" />
+            </td>
+          </tr>
+          <tr className="font-medium *:pt-3 *:first:pl-2.5 *:last:pr-2.5">
             <th scope="row" className="text-left font-medium">
               {labels.revenue}
             </th>
@@ -282,7 +296,7 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
 function TableHead({ labels, compared }: { labels: ProfitBreakdownLabels; compared: boolean }) {
   return (
     <thead>
-      <tr className="align-bottom text-[13px] text-muted-foreground *:pb-2 *:font-normal">
+      <tr className="align-bottom text-[13px] text-muted-foreground *:pb-1.5 *:font-normal *:first:pl-2.5 *:last:pr-2.5">
         <th scope="col" className="text-left">
           {labels.costColumn}
         </th>
@@ -312,14 +326,14 @@ function LoadingBreakdown({ labels }: { labels: ProfitBreakdownLabels }) {
         <Skeleton className="mt-2 h-4 w-60 max-w-full" />
       </div>
       <div className="flex flex-col gap-2">
-        <Skeleton className="h-11 rounded-lg" />
+        <Skeleton className="h-4" />
         <Skeleton className="h-4 w-24 self-end" />
       </div>
-      <table className="w-full text-sm">
+      <table className="-mx-2.5 w-[calc(100%+1.25rem)] text-sm">
         <TableHead labels={labels} compared={false} />
         <tbody>
           {["w-24", "w-14", "w-20", "w-16"].map((width) => (
-            <tr key={width} className="border-t *:h-10">
+            <tr key={width} className="*:h-9 *:first:pl-2.5 *:last:pr-2.5">
               <td>
                 <Skeleton className={cn("h-4", width)} />
               </td>
