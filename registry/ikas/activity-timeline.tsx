@@ -81,7 +81,7 @@ const icons: Record<Status, React.ReactNode> = {
 }
 
 /** What happened, when, and who did it: newest first, grouped by day. */
-function ActivityTimeline({ events, loading = false, error, onRetry, emptyState, onLoadMore, labels, className, ...props }: ActivityTimelineProps) {
+function ActivityTimeline({ events, loading = false, error, onRetry, emptyState, onLoadMore, labels, className, ref, ...props }: ActivityTimelineProps) {
   const text = { ...defaultLabels, ...labels }
   const id = React.useId()
   const [open, setOpen] = React.useState<string[]>([])
@@ -89,6 +89,7 @@ function ActivityTimeline({ events, loading = false, error, onRetry, emptyState,
   const [moreError, setMoreError] = React.useState("")
   const [notice, setNotice] = React.useState("")
   const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current as HTMLDivElement)
   const alive = React.useRef(true)
   /** Events on screen when "load more" was pressed; what follows them is new. */
   const before = React.useRef<number | null>(null)

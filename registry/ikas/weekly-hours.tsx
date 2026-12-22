@@ -94,10 +94,11 @@ type WeeklyHoursProps = Omit<React.ComponentProps<"div">, "children" | "defaultV
 }
 
 /** Opening hours by weekday, with breaks. Fill one day in and copy it to the others that are open. */
-function WeeklyHours({ value, onValueChange, defaultRange = { from: "09:00", to: "18:00" }, maxRanges = 3, labels: labelsProp, className, ...props }: WeeklyHoursProps) {
+function WeeklyHours({ value, onValueChange, defaultRange = { from: "09:00", to: "18:00" }, maxRanges = 3, labels: labelsProp, className, ref, ...props }: WeeklyHoursProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const id = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current as HTMLDivElement)
   /** Hours of days that were switched off, so switching back on does not lose them. */
   const closedHours = React.useRef<Partial<WeeklySchedule>>({})
   const focusNext = React.useRef<string | null>(null)

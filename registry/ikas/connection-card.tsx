@@ -230,7 +230,7 @@ function ConnectionCard({
             event.preventDefault()
             // The card may sit in a page that is a form itself (a portal keeps React's bubbling).
             event.stopPropagation()
-            if (complete) void run("connect", () => onConnect(values))
+            if (complete) void run("connect", () => onConnect(Object.fromEntries(fields.map((field) => [field.id, (values[field.id] ?? "").trim()]))))
           }}
         >
           {fields.map((field) => {

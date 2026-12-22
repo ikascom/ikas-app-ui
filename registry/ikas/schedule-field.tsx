@@ -89,7 +89,7 @@ type ScheduleFieldProps = Omit<React.ComponentProps<"div">, "children" | "defaul
   value: Schedule
   /** Called on every edit, also while the end is before the start. */
   onValueChange: (value: Schedule) => void
-  /** Current time, passed in so the field renders the same on the server and in tests. */
+  /** Current time. Pass one value per page view, so the summary does not change while the merchant reads it. */
   now: Date
   /** Replaces the built-in Turkish texts. */
   labels?: Partial<ScheduleFieldLabels>
@@ -134,6 +134,10 @@ function Moment({ value, onValueChange, timeLabel, minDate, invalid, errorId }: 
   )
 }
 
+const noStore = () => () => {}
+/** Clock times depend on the browser's time zone, which the server does not know: they show once the page is live. */
+const useInBrowser = () => React.useSyncExternalStore(noStore, () => true, () => false)
+
 const onTheHour = (time: number) => {
   const date = new Date(time)
   date.setMinutes(0, 0, 0)
@@ -144,6 +148,7 @@ const onTheHour = (time: number) => {
 function ScheduleField({ value, onValueChange, now, labels: labelsProp, className, ...props }: ScheduleFieldProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const summaryId = React.useId()
+  const live = useInBrowser()
   // A date the merchant already set comes back when they switch away and return.
   const last = React.useRef<Schedule>({ start: null, end: null })
   const from = value.start ?? now
@@ -181,7 +186,8 @@ function ScheduleField({ value, onValueChange, now, labels: labelsProp, classNam
                   { value: "date", label: labels.pickDate },
                 ]}
               />
-              {current && (
+              {current && !live && <div className="h-9" />}
+              {current && live && (
                 <Moment
                   value={current}
                   onValueChange={(next) => onValueChange({ ...value, [edge]: next })}
@@ -197,7 +203,7 @@ function ScheduleField({ value, onValueChange, now, labels: labelsProp, classNam
       })}
       <div className="flex flex-col-reverse items-start gap-2 rounded-lg bg-muted px-3 py-2.5 text-[13px] @md:flex-row @md:items-center @md:justify-between @md:gap-3">
         <p id={summaryId} role="status" className={cn("min-w-0 text-pretty", error && "text-danger-subtle-foreground")}>
-          {error ?? labels.summary(value, now)}
+          {error ?? (live ? labels.summary(value, now) : "\u00a0")}
         </p>
         <Badge status={status} dot>
           {labels.states[state]}

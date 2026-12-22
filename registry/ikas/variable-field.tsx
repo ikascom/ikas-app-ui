@@ -23,8 +23,12 @@ function edit(field: TextControl, text: string) {
  * token would stick to a word. `VariableField` uses it; call it yourself for a field you draw.
  */
 function insertVariable(field: TextControl, id: string) {
-  const before = field.value.slice(0, field.selectionStart ?? field.value.length)
-  edit(field, `${/[\p{L}\p{N}.,;:!?}]$/u.test(before) ? " " : ""}{${id}}`)
+  const start = field.selectionStart ?? field.value.length
+  const token = `${/[\p{L}\p{N}.,;:!?}]$/u.test(field.value.slice(0, start)) ? " " : ""}{${id}}`
+  const left = field.maxLength - (field.value.length - ((field.selectionEnd ?? start) - start))
+  // The browser would cut it at the limit, and half a variable is sent as it is.
+  if (field.maxLength >= 0 && token.length > left) return
+  edit(field, token)
 }
 
 type VariableFieldLabels = {

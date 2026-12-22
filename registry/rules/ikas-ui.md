@@ -92,6 +92,7 @@ Before writing your own, install the missing piece with `npx shadcn@latest add @
 - **Status colors have meaning.** `status` values: `success` = done/healthy,
   `warning` = needs attention soon, `danger` = broken/blocked/irreversible, `info` = informational,
   `neutral` = no status. Don't use them for decoration.
+- **Toasts and `UnsavedBar` share the bottom edge.** In an app with an `UnsavedBar`, set `<Toaster position="top-center" />` so a toast never covers Save.
 - **Don't color toasts; the status does.** `toast.success/info/warning/error` is enough: the icon (plus a thin
   border on warning and error) carries the status. For more prominent toasts, use `<Toaster variant="soft" />` in one place; never
   color individual toasts with `className`.

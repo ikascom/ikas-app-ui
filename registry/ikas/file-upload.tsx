@@ -94,7 +94,7 @@ const icons: [LucideIcon, RegExp][] = [
 const iconFor = (name: string) => icons.find(([, pattern]) => pattern.test(name))?.[0] ?? FileIcon
 
 /** One file: dropped, clicked or picked with the keyboard. A rejected file is told why, a failed upload can be retried. */
-function FileUpload({ label, extensions, maxSize, value, onValueChange, onUpload, error, labels: labelsProp, className, ...props }: FileUploadProps) {
+function FileUpload({ label, extensions, maxSize, value, onValueChange, onUpload, error, labels: labelsProp, className, ref, ...props }: FileUploadProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const id = React.useId()
   const [over, setOver] = React.useState(false)
@@ -103,6 +103,7 @@ function FileUpload({ label, extensions, maxSize, value, onValueChange, onUpload
   const [announcement, setAnnouncement] = React.useState("")
 
   const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current as HTMLDivElement)
   const picker = React.useRef<HTMLInputElement>(null)
   /** What to focus in the current view, when the control that was used is gone. */
   const target = React.useRef<HTMLElement | null>(null)
@@ -129,7 +130,7 @@ function FileUpload({ label, extensions, maxSize, value, onValueChange, onUpload
 
   function check(file: File) {
     if (!extensions.some((extension) => file.name.toLowerCase().endsWith(extension.toLowerCase()))) return labels.wrongType(file.name, extensions)
-    if (maxSize && file.size > maxSize * 1_000_000) return labels.tooBig(file.name, formatSize(file.size), maxSize)
+    if (maxSize && file.size > maxSize * 1_000_000) return labels.tooBig(file.name, `${(Math.ceil(file.size / 10_000) / 100).toLocaleString("tr-TR")} MB`, maxSize)
     if (file.size === 0) return labels.emptyFile(file.name)
     return null
   }
@@ -152,7 +153,8 @@ function FileUpload({ label, extensions, maxSize, value, onValueChange, onUpload
       await onUpload(file, {
         signal: controller.signal,
         onProgress: (percent) => {
-          if (current()) setJob({ file, percent: Math.min(100, Math.max(0, percent)) })
+          // An unknown total ends up as NaN: that is a bar without a number.
+          if (current()) setJob({ file, percent: Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) : undefined })
         },
       })
       if (!current()) return

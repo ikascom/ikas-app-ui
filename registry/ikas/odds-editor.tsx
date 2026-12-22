@@ -96,11 +96,12 @@ type OddsEditorProps = Omit<React.ComponentProps<"div">, "children" | "defaultVa
 const columns = "@xl:grid-cols-[1rem_minmax(0,1fr)_7.5rem_4rem_4.5rem_2rem] @xl:gap-x-3"
 
 /** Prizes and their chances for wheels and scratch cards, with what they will cost before going live. */
-function OddsEditor({ value, onValueChange, min = 2, max = 6, random = Math.random, formatMoney = defaultFormatMoney, labels: labelsProp, className, ...props }: OddsEditorProps) {
+function OddsEditor({ value, onValueChange, min = 2, max = 6, random = Math.random, formatMoney = defaultFormatMoney, labels: labelsProp, className, ref, ...props }: OddsEditorProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const id = React.useId()
   const [trial, setTrial] = React.useState<{ wins: Record<string, number>; key: string } | null>(null)
   const root = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => root.current as HTMLDivElement)
   const added = React.useRef(0)
   const focusNext = React.useRef<string | null>(null)
 

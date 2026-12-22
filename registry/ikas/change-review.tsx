@@ -152,10 +152,12 @@ type TextDiffProps = Omit<React.ComponentProps<"p">, "children"> & {
   removedLabel?: string
   /** Read out before an added part. */
   addedLabel?: string
+  /** Shown when only spaces or line breaks differ, which no word can show. */
+  spacingLabel?: string
 }
 
 /** Two versions of a text in one paragraph: removed words struck through, added words marked. */
-function TextDiff({ before, after, removedLabel = "Çıkarılan:", addedLabel = "Eklenen:", className, ...props }: TextDiffProps) {
+function TextDiff({ before, after, removedLabel = "Çıkarılan:", addedLabel = "Eklenen:", spacingLabel = "Yalnız boşluklar ve satır sonları değişti.", className, ...props }: TextDiffProps) {
   const parts = React.useMemo(() => diffWords(before, after), [before, after])
   return (
     <p data-slot="text-diff" className={cn("text-[13px] leading-5.5 break-words", className)} {...props}>
@@ -176,6 +178,7 @@ function TextDiff({ before, after, removedLabel = "Çıkarılan:", addedLabel = 
           )}{" "}
         </React.Fragment>
       ))}
+      {before !== after && parts.every((part) => part.type === "same") && <em className="text-muted-foreground not-italic">{spacingLabel}</em>}
     </p>
   )
 }
@@ -204,7 +207,7 @@ type ChangeReviewProps = Omit<React.ComponentProps<"div">, "children"> & {
 type Filter = "all" | "warned" | "failed"
 
 /** Nothing is written until the merchant has seen it: old and new per item, then apply, then a way back. */
-function ChangeReview({ changes, onApply, onUndo, formatMoney = defaultFormatMoney, labels: labelsProp, className, ...props }: ChangeReviewProps) {
+function ChangeReview({ changes, onApply, onUndo, formatMoney = defaultFormatMoney, labels: labelsProp, className, ref, ...props }: ChangeReviewProps) {
   const labels = { ...defaultLabels, ...labelsProp }
   const id = React.useId()
   const [texts, setTexts] = React.useState<Record<string, string>>({})
@@ -221,6 +224,7 @@ function ChangeReview({ changes, onApply, onUndo, formatMoney = defaultFormatMon
   const run = React.useRef(0)
   const busy = React.useRef(false)
   const rootRef = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => rootRef.current as HTMLDivElement)
   const footerRef = React.useRef<HTMLDivElement>(null)
 
   const current = changes.map((change) => (change.kind === "text" && texts[change.id] !== undefined ? { ...change, after: texts[change.id] } : change))
