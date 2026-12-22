@@ -106,7 +106,7 @@ function EmptyState({
       {(onRetry || actions) && (
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
           {onRetry && (
-            <Button variant="outline" size={size === "inline" ? "sm" : "default"} loading={retrying} onClick={onRetry}>
+            <Button type="button" variant="outline" size={size === "inline" ? "sm" : "default"} loading={retrying} onClick={onRetry}>
               <RotateCwIcon data-icon="inline-start" data-anim="spin" />
               {retryLabel}
             </Button>
