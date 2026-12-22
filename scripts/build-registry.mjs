@@ -159,6 +159,7 @@ const meta = {
   "weekly-hours": { description: "Opening hours by weekday with breaks, copy to other days and a weekly total.", categories: ["forms"] },
   "resource-picker": { description: "Pick products and variants with search, filters and a limit; field, dialog or inline list.", categories: ["forms"] },
   "change-review": { description: "Review old and new values, apply the ticked changes, retry failures and undo.", categories: ["data-display", "feedback"] },
+  "hold-button": { description: "Button that runs an irreversible action only after an unbroken 1.2 second press.", categories: ["feedback", "forms"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

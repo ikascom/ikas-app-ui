@@ -8,6 +8,8 @@ import FileUploadBasic from "./file-upload/basic"
 import FileUploadFailed from "./file-upload/failed"
 import FileUploadInvalid from "./file-upload/invalid"
 import FileUploadProgress from "./file-upload/progress"
+import HoldButtonBasic from "./hold-button/basic"
+import HoldButtonError from "./hold-button/error"
 import MediaThumbList from "./media-thumb/list"
 import MediaThumbSizes from "./media-thumb/sizes"
 import ResourcePickerField from "./resource-picker/field"
@@ -36,6 +38,8 @@ export const appBasicsDemos = {
   "file-upload/failed": FileUploadFailed,
   "file-upload/invalid": FileUploadInvalid,
   "file-upload/progress": FileUploadProgress,
+  "hold-button/basic": HoldButtonBasic,
+  "hold-button/error": HoldButtonError,
   "media-thumb/list": MediaThumbList,
   "media-thumb/sizes": MediaThumbSizes,
   "resource-picker/field": ResourcePickerField,

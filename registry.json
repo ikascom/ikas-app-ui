@@ -2507,6 +2507,33 @@
       ]
     },
     {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "Button that runs an irreversible action only after an unbroken 1.2 second press.",
+      "categories": [
+        "feedback",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/hold-button",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/alert-dialog",
+        "@ikas/animated-check",
+        "@ikas/motion",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/hold-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/hold-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "launchpad",
       "type": "registry:component",
       "title": "Launchpad",
