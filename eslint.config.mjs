@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "preview/.next/**",
     "preview/out/**",
     "preview/next-env.d.ts",
+    "canvas/**",
     "dist/**",
   ]),
 ]);
