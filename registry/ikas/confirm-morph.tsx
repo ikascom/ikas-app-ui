@@ -37,7 +37,7 @@ type ConfirmMorphProps = Omit<React.ComponentProps<"div">, "color" | "children">
   disabled?: boolean
   /** Runs the action. Reject with an Error to show its message and offer a retry. */
   onConfirm: () => Promise<unknown>
-  /** Called after the result has been readable for a moment: close the dialog here. Without it the button comes back. */
+  /** Called after the result has been readable for a moment, also when the dialog is closed before that: close the dialog and refresh here. Without it the button comes back. */
   onDone?: () => void
   /** The other footer buttons, e.g. Vazgeç. Covered while the question is open. */
   children?: React.ReactNode
@@ -47,6 +47,8 @@ type ConfirmMorphProps = Omit<React.ComponentProps<"div">, "color" | "children">
 const DONE_MS = 1100
 /** A faster answer never shows a spinner. */
 const SPINNER_DELAY = 300
+/** Long on paper: the edge is past the footer after about 160ms, the rest of the curve runs out of sight. */
+const CLOSE_MS = 380
 const DIALOG = "[role=dialog],[role=alertdialog]"
 
 /** A held Enter must not run through question and answer. */
@@ -76,6 +78,7 @@ function ConfirmMorph({
   children,
   className,
   style,
+  ref,
   ...props
 }: ConfirmMorphProps) {
   const reduce = usePrefersReducedMotion()
@@ -92,10 +95,14 @@ function ConfirmMorph({
   const [height, setHeight] = React.useState(0)
   const root = React.useRef<HTMLDivElement>(null)
   const trigger = React.useRef<HTMLButtonElement>(null)
+  React.useImperativeHandle(ref, () => root.current as HTMLDivElement)
   const cancel = React.useRef<HTMLButtonElement>(null)
   const surface = React.useRef<HTMLDivElement>(null)
   const content = React.useRef<HTMLDivElement>(null)
   const alive = React.useRef(true)
+  /** The action is done but `onDone` has not been called yet. */
+  const owed = React.useRef(false)
+  const finish = React.useRef(onDone)
   const open = phase !== "idle"
 
   function setPhase(next: ConfirmPhase) {
@@ -107,8 +114,15 @@ function ConfirmMorph({
     alive.current = true
     return () => {
       alive.current = false
+      // Closed while the result was still being read: what was to happen afterwards still happens.
+      if (owed.current) finish.current?.()
+      owed.current = false
     }
   }, [])
+
+  React.useLayoutEffect(() => {
+    finish.current = onDone
+  })
 
   // Known before the first press: the strip must already lie on the button when it starts to grow.
   React.useLayoutEffect(() => {
@@ -163,8 +177,10 @@ function ConfirmMorph({
       await onConfirm()
       if (!alive.current) return
       setPhase("done")
+      owed.current = true
       window.setTimeout(() => {
         if (!alive.current) return
+        owed.current = false
         if (onDone) onDone()
         else setPhase("idle")
       }, DONE_MS)
@@ -180,6 +196,13 @@ function ConfirmMorph({
   function start() {
     setHeight(0)
     setRound(round + 1)
+    const strip = surface.current
+    // Starts as the button, 36px high and 4px above the strip's own edge. While it is still leaving it turns around where it is.
+    if (strip && !reduce && getComputedStyle(strip).visibility === "hidden") {
+      strip.style.transition = "none"
+      strip.style.clipPath = `inset(calc(100% - 40px) 6px 4px ${(trigger.current?.offsetLeft ?? 0) + 6}px round 8px)`
+      void strip.offsetWidth
+    }
     if (direct) void run()
     else setPhase("asking")
   }
@@ -188,19 +211,19 @@ function ConfirmMorph({
   const message = view === "pending" ? pendingLabel : view === "done" ? doneLabel : view === "error" ? error : question
   const asks = view === "asking" || view === "error"
   const danger = view !== "done" && (color === "red" || view === "error")
-  // 40px: the button and the 4px the strip reaches below it. A taller strip still closes onto the button.
   const left = (origin ?? 0) + 6
-  const closed = `inset(calc(100% - 40px) 6px 4px ${left}px round 8px)`
-  // Out, one move: the button turns solid under the press and that same shape grows over the footer.
-  // Back: the words go first, the shape returns to the button and only there takes its colors again, so
-  // two texts never lie on top of each other. Visibility waits only on the way back; on the way in a
-  // hidden first frame would refuse focus.
   const settling = phase === "done" || phase === "error" ? 160 : 0
+  // Out: the button turns solid under the press and that same shape grows over the footer.
+  // Back: nothing fades and no color changes. One edge runs to the right and uncovers the real button, words and
+  // all, the way HoldButton takes its fill back. Visibility waits only on the way back; on the way in a hidden
+  // first frame would refuse focus.
   const surfaceTransition = reduce
     ? `opacity 150ms var(--ease-out), visibility 0s ${open ? 0 : 150}ms`
     : open
       ? `clip-path 260ms var(--ease-drawer), background-color ${settling}ms ease, color ${settling}ms ease`
-      : "clip-path 200ms var(--ease-drawer), background-color 130ms ease 100ms, color 130ms ease 100ms, visibility 0s 230ms"
+      : `clip-path ${CLOSE_MS}ms var(--ease-drawer), visibility 0s ${CLOSE_MS}ms`
+  /** Once the strip is gone its parts go back to where they come in from, unseen. */
+  const reset = (...properties: string[]) => properties.map((property) => `${property} 0s ${CLOSE_MS}ms`).join(", ")
   /** The words arrive once there is a surface to read them on, moving the way the strip opens. */
   const arrive = (delay: number, from: string): React.CSSProperties =>
     reduce
@@ -209,9 +232,7 @@ function ConfirmMorph({
           opacity: open ? 1 : 0,
           translate: open ? "0" : from,
           filter: open ? "blur(0)" : "blur(2px)",
-          transition: open
-            ? `opacity 140ms ease-out ${delay}ms, filter 140ms ease-out ${delay}ms, translate 220ms var(--ease-out) ${delay}ms`
-            : "opacity 70ms ease-out, filter 70ms ease-out, translate 0s 230ms",
+          transition: open ? `opacity 140ms ease-out ${delay}ms, filter 140ms ease-out ${delay}ms, translate 220ms var(--ease-out) ${delay}ms` : reset("opacity", "filter", "translate"),
         }
   const swap = {
     initial: { opacity: 0, y: reduce ? 0 : 6, filter: reduce ? "blur(0px)" : "blur(2px)" },
@@ -249,22 +270,22 @@ function ConfirmMorph({
         onKeyDown={ignoreRepeat}
         className={cn(
           "absolute -inset-x-1.5 -bottom-1 z-10 flex min-h-[calc(100%+8px)] rounded-lg text-sm outline-none forced-colors:border",
-          // Closed it wears the button's own colors, so the hand-over at the end cannot be seen.
-          !open && !reduce && color === "red" ? "bg-card text-red-subtle-foreground" : danger ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
+          danger ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"
         )}
         style={{
-          clipPath: open || reduce ? "inset(0 round 8px)" : closed,
+          // Closing aims past the edge: the curve slows down out of sight, not as a thin line at the end of the footer.
+          clipPath: open || reduce ? "inset(0 round 8px)" : "inset(0 0 0 calc(100% + 32px) round 8px)",
           opacity: reduce && !open ? 0 : 1,
           visibility: open ? "visible" : "hidden",
           transition: surfaceTransition,
         }}
       >
-        {/* The button's own face, exactly over the button: the strip leaves it and lands on it. */}
+        {/* The button's own face, exactly over the button: what the strip grows out of. */}
         {!reduce && (
           <span
             aria-hidden
             className="absolute right-1.5 bottom-1 flex h-9 items-center justify-center gap-2 font-medium whitespace-nowrap [&_svg]:size-4"
-            style={{ left, opacity: open ? 0 : 1, filter: open ? "blur(2px)" : "blur(0)", transition: open ? "opacity 70ms ease-out, filter 70ms ease-out" : "opacity 100ms ease-out 70ms, filter 100ms ease-out 70ms" }}
+            style={{ left, opacity: open ? 0 : 1, filter: open ? "blur(2px)" : "blur(0)", transition: open ? "opacity 70ms ease-out, filter 70ms ease-out" : reset("opacity", "filter") }}
           >
             {icon}
             {label}
