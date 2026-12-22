@@ -3920,6 +3920,31 @@
       ]
     },
     {
+      "name": "wizard-layout",
+      "type": "registry:component",
+      "title": "Wizard Layout",
+      "description": "One task over a few steps: progress, one card, back and next.",
+      "categories": [
+        "layout",
+        "navigation"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/wizard-layout",
+      "registryDependencies": [
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/card",
+        "@ikas/steps",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/wizard-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/wizard-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "use-delayed-loading",
       "type": "registry:hook",
       "title": "Use Delayed Loading",

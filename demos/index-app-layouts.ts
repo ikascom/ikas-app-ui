@@ -8,6 +8,8 @@ import SplitLayoutEmpty from "./split-layout/empty"
 import SplitLayoutLoading from "./split-layout/loading"
 import SplitLayoutQuestions from "./split-layout/questions"
 import StepsBars from "./steps/bars"
+import WizardLayoutNextError from "./wizard-layout/next-error"
+import WizardLayoutPriceImport from "./wizard-layout/price-import"
 
 export const appLayoutDemos = {
   "board-layout/busy": BoardLayoutBusy,
@@ -18,4 +20,6 @@ export const appLayoutDemos = {
   "split-layout/loading": SplitLayoutLoading,
   "split-layout/questions": SplitLayoutQuestions,
   "steps/bars": StepsBars,
+  "wizard-layout/next-error": WizardLayoutNextError,
+  "wizard-layout/price-import": WizardLayoutPriceImport,
 } satisfies Record<string, () => React.ReactNode>
