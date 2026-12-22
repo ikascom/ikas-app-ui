@@ -898,6 +898,26 @@
       ]
     },
     {
+      "name": "document-file-names",
+      "type": "registry:lib",
+      "title": "Document File Names",
+      "description": "Builds safe, unique file names for exported documents from a template.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/document-designer",
+      "registryDependencies": [
+        "@ikas/template-text"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/document-file-names.ts",
+          "type": "registry:lib",
+          "target": "@lib/document-file-names.ts"
+        }
+      ]
+    },
+    {
       "name": "experiment-result",
       "type": "registry:lib",
       "title": "Experiment Result",
@@ -2804,6 +2824,45 @@
           "path": "registry/ikas/description-list.tsx",
           "type": "registry:component",
           "target": "@components/ikas/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "document-designer",
+      "type": "registry:component",
+      "title": "Document Designer",
+      "description": "Designs order receipts, packing slips and shipping labels, with an export dialog.",
+      "categories": [
+        "layout",
+        "forms"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/document-designer",
+      "dependencies": [
+        "lucide-react",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@ikas/banner",
+        "@ikas/button",
+        "@ikas/checkbox",
+        "@ikas/dialog",
+        "@ikas/document-file-names",
+        "@ikas/empty-state",
+        "@ikas/field",
+        "@ikas/input",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/switch",
+        "@ikas/template-text",
+        "@ikas/utils",
+        "@ikas/variable-field"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/document-designer.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/document-designer.tsx"
         }
       ]
     },

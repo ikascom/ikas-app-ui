@@ -1,5 +1,9 @@
 import type * as React from "react"
 
+import DocumentDesignerBasic from "./document-designer/basic"
+import DocumentDesignerExportError from "./document-designer/export-error"
+import DocumentDesignerLabel from "./document-designer/label"
+import DocumentDesignerOrdersError from "./document-designer/orders-error"
 import EditorLayoutStorefront from "./editor-layout/storefront"
 import FlowCanvasBasic from "./flow-canvas/basic"
 import FlowCanvasEmpty from "./flow-canvas/empty"
@@ -20,6 +24,10 @@ import TemplateEditorProblems from "./template-editor/problems"
 import TemplateEditorSms from "./template-editor/sms"
 
 export const appBuilderDemos = {
+  "document-designer/basic": DocumentDesignerBasic,
+  "document-designer/export-error": DocumentDesignerExportError,
+  "document-designer/label": DocumentDesignerLabel,
+  "document-designer/orders-error": DocumentDesignerOrdersError,
   "editor-layout/storefront": EditorLayoutStorefront,
   "flow-canvas/basic": FlowCanvasBasic,
   "flow-canvas/empty": FlowCanvasEmpty,
