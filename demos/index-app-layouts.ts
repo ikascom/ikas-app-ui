@@ -4,6 +4,8 @@ import BoardLayoutBusy from "./board-layout/busy"
 import BoardLayoutCalm from "./board-layout/calm"
 import BoardLayoutLoading from "./board-layout/loading"
 import BoardLayoutMoveError from "./board-layout/move-error"
+import ReportLayoutRequestError from "./report-layout/request-error"
+import ReportLayoutSales from "./report-layout/sales"
 import SplitLayoutEmpty from "./split-layout/empty"
 import SplitLayoutLoading from "./split-layout/loading"
 import SplitLayoutQuestions from "./split-layout/questions"
@@ -16,6 +18,8 @@ export const appLayoutDemos = {
   "board-layout/calm": BoardLayoutCalm,
   "board-layout/loading": BoardLayoutLoading,
   "board-layout/move-error": BoardLayoutMoveError,
+  "report-layout/request-error": ReportLayoutRequestError,
+  "report-layout/sales": ReportLayoutSales,
   "split-layout/empty": SplitLayoutEmpty,
   "split-layout/loading": SplitLayoutLoading,
   "split-layout/questions": SplitLayoutQuestions,

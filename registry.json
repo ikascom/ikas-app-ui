@@ -3452,6 +3452,29 @@
       ]
     },
     {
+      "name": "report-layout",
+      "type": "registry:component",
+      "title": "Report Layout",
+      "description": "Many reports in one frame: navigation beside content that keeps its place.",
+      "categories": [
+        "layout",
+        "charts"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/report-layout",
+      "registryDependencies": [
+        "@ikas/empty-state",
+        "@ikas/select",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/report-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/report-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "resource-picker",
       "type": "registry:component",
       "title": "Resource Picker",
