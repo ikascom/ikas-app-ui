@@ -191,6 +191,7 @@ const meta = {
   "odds-editor": { description: "Prize weights for wheels and scratch cards, with chances, expected cost and a trial run.", categories: ["forms"] },
   "tier-editor": { description: "Cart goal tiers with rewards and a sample cart that shows what customers earn.", categories: ["forms"] },
   "split-layout": { description: "A queue beside the open record, for work done one item after another.", categories: ["layout"] },
+  "board-layout": { description: "Work moving through stages: drag, next-stage arrow, stage menu, limits.", categories: ["layout", "data-display"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

@@ -2279,6 +2279,35 @@
       ]
     },
     {
+      "name": "board-layout",
+      "type": "registry:component",
+      "title": "Board Layout",
+      "description": "Work moving through stages: drag, next-stage arrow, stage menu, limits.",
+      "categories": [
+        "layout",
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/board-layout",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/dropdown-menu",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/board-layout.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/board-layout.tsx"
+        }
+      ]
+    },
+    {
       "name": "brand-import",
       "type": "registry:component",
       "title": "Brand Import",
