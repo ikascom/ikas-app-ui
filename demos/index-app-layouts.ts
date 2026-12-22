@@ -10,6 +10,9 @@ import SplitLayoutEmpty from "./split-layout/empty"
 import SplitLayoutLoading from "./split-layout/loading"
 import SplitLayoutQuestions from "./split-layout/questions"
 import StepsBars from "./steps/bars"
+import WidgetSketchBlank from "./widget-sketch/blank"
+import WidgetSketchParts from "./widget-sketch/parts"
+import WidgetSketchSurfaces from "./widget-sketch/surfaces"
 import WizardLayoutNextError from "./wizard-layout/next-error"
 import WizardLayoutPriceImport from "./wizard-layout/price-import"
 
@@ -24,6 +27,9 @@ export const appLayoutDemos = {
   "split-layout/loading": SplitLayoutLoading,
   "split-layout/questions": SplitLayoutQuestions,
   "steps/bars": StepsBars,
+  "widget-sketch/blank": WidgetSketchBlank,
+  "widget-sketch/parts": WidgetSketchParts,
+  "widget-sketch/surfaces": WidgetSketchSurfaces,
   "wizard-layout/next-error": WizardLayoutNextError,
   "wizard-layout/price-import": WizardLayoutPriceImport,
 } satisfies Record<string, () => React.ReactNode>

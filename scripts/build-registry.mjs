@@ -194,6 +194,7 @@ const meta = {
   "board-layout": { description: "Work moving through stages: drag, next-stage arrow, stage menu, limits.", categories: ["layout", "data-display"] },
   "wizard-layout": { description: "One task over a few steps: progress, one card, back and next.", categories: ["layout", "navigation"] },
   "report-layout": { description: "Many reports in one frame: navigation beside content that keeps its place.", categories: ["layout", "charts"] },
+  "widget-sketch": { description: "Skeleton drawings of storefront widgets, composed from parts, with a short motion.", categories: ["data-display", "motion"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

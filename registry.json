@@ -3943,6 +3943,34 @@
       ]
     },
     {
+      "name": "widget-sketch",
+      "type": "registry:component",
+      "title": "Widget Sketch",
+      "description": "Skeleton drawings of storefront widgets, composed from parts, with a short motion.",
+      "categories": [
+        "data-display",
+        "motion"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/widget-sketch",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@ikas/animated-check",
+        "@ikas/motion",
+        "@ikas/swap-text",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/widget-sketch.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/widget-sketch.tsx"
+        }
+      ]
+    },
+    {
       "name": "wizard-layout",
       "type": "registry:component",
       "title": "Wizard Layout",
