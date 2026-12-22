@@ -118,6 +118,7 @@ const meta = {
   "use-delayed-loading": { description: "Delays a loading flag and holds it briefly so quick loads never flash.", categories: ["feedback", "utilities"] },
   "island-toast": { description: "Dynamic-island toast stack: pills that open, fold behind each other and swipe away.", categories: ["feedback", "motion"] },
   sonner: { description: "Toaster for short confirmations: status types, surface or soft variant, optional countdown bar.", categories: ["primitives", "feedback"] },
+  slider: { description: "Drag to pick a number or a range; SliderField adds the label and value.", categories: ["primitives", "forms"] },
   spinner: { description: "Loading indicator for buttons and pending sections; rotating, dots, bars, pulse and shape variants.", categories: ["primitives", "feedback"] },
   switch: { description: "Toggle switch for settings that turn on or off immediately.", categories: ["primitives", "forms"] },
   table: { description: "Basic table building blocks: header, body, rows, cells, footer and caption.", categories: ["primitives", "data-display"] },
