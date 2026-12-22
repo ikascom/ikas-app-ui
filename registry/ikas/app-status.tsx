@@ -55,6 +55,9 @@ const defaultLabels: AppStatusLabels = {
   error: "İşlem tamamlanamadı. Tekrar deneyin.",
 }
 
+/** Stands for the check itself where failures are kept by part id. */
+const CHECK = "\u0000check"
+
 type AppStatusProps = Omit<React.ComponentProps<"section">, "children"> & {
   /** What has to work for the app to work. Among equally bad parts the first one is shown on top. */
   parts: AppPart[]
@@ -119,8 +122,9 @@ function AppStatus({ parts, summary, onFix, loading = false, error, onRetry, lab
   const status = loading || unknown ? "neutral" : (worst?.status ?? "success")
   const Icon = icons[status]
   const title = unknown ? text.checkError : !worst ? text.working : (worst.title ?? text[worst.status === "danger" ? "danger" : "warning"])
-  const key = unknown ? "" : (worst?.id ?? "")
-  const failed = failure?.key === key && !loading ? failure.message : undefined
+  /** The check itself has no part, and neither has a healthy app: they must not share a key. */
+  const key = unknown ? CHECK : worst?.id
+  const failed = key !== undefined && failure?.key === key && !loading ? failure.message : undefined
   const description = unknown ? (failed ?? error) : (worst?.text ?? summary)
 
   return (
@@ -161,7 +165,7 @@ function AppStatus({ parts, summary, onFix, loading = false, error, onRetry, lab
           )}
         </div>
         {unknown && onRetry && (
-          <Button key="retry" type="button" variant="outline" className="shrink-0 @max-md:w-full" loading={busy} onClick={() => void run("", onRetry)}>
+          <Button key="retry" type="button" variant="outline" className="shrink-0 @max-md:w-full" loading={busy} onClick={() => void run(CHECK, onRetry)}>
             <RefreshCwIcon data-icon="inline-start" data-anim="spin" />
             {text.retry}
           </Button>

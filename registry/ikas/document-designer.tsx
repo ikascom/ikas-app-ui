@@ -766,6 +766,8 @@ type DocumentExportScope = {
   label: string
   /** Orders in it. */
   count: number
+  /** The order's values, for the file name of a scope with one order. Without it `values` of the dialog is used. */
+  values?: VariableValues
 }
 
 type DocumentExportRequest = {
@@ -876,7 +878,7 @@ function DocumentExport({ scopes, variables, values, onExport, formats = allForm
   const count = scope?.count ?? 0
   const many = count > 1
   const apart = many && split
-  const [named] = documentFileNames(template, variables, [values], format)
+  const [named] = documentFileNames(template, variables, [scope?.values ?? values], format)
   // One file for many orders cannot carry one order's number.
   const bundle = documentFileNames(labels.bundle(count), [], [{}], apart ? "zip" : format)[0]
 

@@ -113,13 +113,26 @@ function guessNextSize(sizes: string[]) {
   return next && !sizes.includes(next) ? next : null
 }
 
-/** A block copied from a spreadsheet, without the headers that came along: a first row or column that holds names, not measures. */
-function readBlock(text: string, unit: MeasureUnit) {
-  let lines = text.replace(/\r\n?/g, "\n").replace(/\n+$/, "").split("\n").map((line) => line.split("\t").map((cell) => readMeasure(cell, unit)))
-  const names = (cells: (number | null | undefined)[]) => cells.some((cell) => cell === undefined) && cells.every((cell) => typeof cell !== "number")
-  if (lines.length > 1 && names(lines[0])) lines = lines.slice(1)
-  if (lines[0].length > 1 && names(lines.map((line) => line[0]))) lines = lines.map((line) => line.slice(1))
-  return lines
+/**
+ * A block copied from a spreadsheet, without the headers that came along: a first row or column that holds names,
+ * not measures. Sizes such as 36 and 38 look like measures, so they are also known by what the table says.
+ */
+function readBlock(text: string, unit: MeasureUnit, { sizes, measures }: MeasureTable, row: number) {
+  const same = (a = "", b = "") => foldText(a.trim()) === foldText(b.trim())
+  let raw = text.replace(/\r\n?/g, "\n").replace(/\n+$/, "").split("\n").map((line) => line.split("\t"))
+  const names = (cells: string[]) => cells.some((cell) => readMeasure(cell, unit) === undefined) && cells.every((cell) => typeof readMeasure(cell, unit) !== "number")
+  let corner: string | undefined
+  if (raw.length > 1 && names(raw[0])) {
+    corner = raw[0][0]
+    raw = raw.slice(1)
+  }
+  if (raw[0].length > 1) {
+    const first = raw.map((line) => line[0])
+    const areSizes = first.every((cell, index) => sizes[row + index] !== undefined && same(cell, sizes[row + index]))
+    const cornerIsNoMeasure = corner !== undefined && !measures.some((measure) => same(measure, corner))
+    if (names(first) || areSizes || cornerIsNoMeasure) raw = raw.map((line) => line.slice(1))
+  }
+  return raw.map((line) => line.map((cell) => readMeasure(cell, unit)))
 }
 
 type MeasureGridProps = Omit<React.ComponentProps<"div">, "children" | "defaultValue"> & {
@@ -145,7 +158,8 @@ function MeasureGrid({ value, onValueChange, defaultUnit = "cm", editableSizes =
   const [draft, setDraft] = React.useState<{ row: number; column: number; text: string } | null>(null)
   const [change, setChange] = React.useState<{ text: string; before: MeasureTable; after: MeasureTable } | null>(null)
   // Any later edit replaces the value, and with it the chance to undo.
-  const notice = change && change.after === value ? change : null
+  // Compared by content: a form library may hand back a copy.
+  const notice = change && (change.after === value || JSON.stringify(change.after) === JSON.stringify(value)) ? change : null
   const root = React.useRef<HTMLDivElement>(null)
   const focusNext = React.useRef<string | null>(null)
 
@@ -210,7 +224,7 @@ function MeasureGrid({ value, onValueChange, defaultUnit = "cm", editableSizes =
     // A plain number goes in like typing, at the caret.
     if (isTyping(text)) return
     event.preventDefault()
-    const cells = readBlock(text, unit).flatMap((line, down) => line.map((cm, right) => ({ row: row + down, column: column + right, cm })))
+    const cells = readBlock(text, unit, value, row).flatMap((line, down) => line.map((cm, right) => ({ row: row + down, column: column + right, cm })))
     const inside = cells.filter((cell) => cell.row < sizes.length && cell.column < measures.length)
     const read = inside.flatMap((cell) => (cell.cm === undefined ? [] : [{ ...cell, cm: cell.cm }]))
     setDraft(null)

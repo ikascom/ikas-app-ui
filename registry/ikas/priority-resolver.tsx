@@ -70,7 +70,7 @@ type PriorityResolverLabels = {
   nothingLeft: string
   /** Fits, but loses to a rule above it. */
   behind: (winner: string) => string
-  /** Fits, but the winner takes off at least as much. */
+  /** Fits, but the winner takes off more. In a tie `behind` is used. */
   lower: (winner: string) => string
   /** Read out when the result changes. */
   result: (total: string, applied: string[]) => string
@@ -138,8 +138,9 @@ function PriorityResolver<C extends PriorityCart>({
     if (text !== null) return { text, fits: false, amount: 0 }
     const amount = result.applied.find((item) => item.rule.id === rule.id)?.amount
     if (amount !== undefined) return { text: amount > 0 ? labels.applied : labels.nothingLeft, fits: true, amount }
-    const winner = result.applied[0].rule.name
-    return { text: policy === "best" ? labels.lower(winner) : labels.behind(winner), fits: true, amount: 0 }
+    const [winner] = result.applied
+    const less = policy === "best" && resolvePriority([rule], cart, "first").applied[0].amount < winner.amount
+    return { text: less ? labels.lower(winner.rule.name) : labels.behind(winner.rule.name), fits: true, amount: 0 }
   }
 
   if (rules.length === 0)

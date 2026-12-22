@@ -173,7 +173,7 @@ function Breakdown({ revenue, costs, per, formatMoney, labels }: BreakdownProps)
       <div className="flex flex-col gap-1">
         <span className="text-sm text-muted-foreground">
           {loss ? labels.loss : labels.profit}
-          {per && `, ${per.label}`}
+          {per && per.count > 0 && `, ${per.label}`}
           {costs.some((cost) => cost.missing) && ` (${labels.estimated})`}
         </span>
         <AnimatedNumber

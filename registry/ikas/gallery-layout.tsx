@@ -13,6 +13,8 @@ import { EmptyState } from "@/components/ikas/empty-state"
 import { SegmentedControl } from "@/components/ikas/segmented-control"
 import { BlankSketch } from "@/components/ikas/widget-sketch"
 
+const isPromise = (value: unknown): value is PromiseLike<unknown> => typeof (value as PromiseLike<unknown> | null | undefined)?.then === "function"
+
 type GalleryItem = {
   id: string
   title: string
@@ -113,7 +115,7 @@ function GalleryLayout({ items, groups: groupsProp, blank, onPick, loading = fal
     setFailed(null)
     try {
       const result = onPick(item)
-      if (result instanceof Promise) {
+      if (isPromise(result)) {
         setBusy(key)
         await result
       }

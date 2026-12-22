@@ -73,7 +73,7 @@ const defaultLabels: FirstSyncLabels = {
   runningDescription: (minutes) =>
     minutes === undefined
       ? "Ne kadar süreceği birazdan belli olur. Sayfayı kapatabilirsiniz, eşitleme sürer."
-      : `Yaklaşık ${formatCount(minutes)} dakika kaldı. Sayfayı kapatabilirsiniz, eşitleme sürer.`,
+      : `${minutes < 1 ? "Bir dakikadan az" : `Yaklaşık ${formatCount(Math.round(minutes))} dakika`} kaldı. Sayfayı kapatabilirsiniz, eşitleme sürer.`,
   sources: "Okunan bilgiler",
   waiting: "Sırada",
   syncing: "Geliyor",
@@ -313,6 +313,7 @@ function FirstSync({
                 <Switch
                   id={`${id}-notify`}
                   checked={notify}
+                  disabled={busy.includes("notify")}
                   aria-describedby={errors.notify ? `${id}-notify-error` : undefined}
                   onCheckedChange={(next) => void run("notify", () => onNotifyChange(next))}
                 />

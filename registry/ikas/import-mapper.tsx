@@ -35,15 +35,22 @@ type ImportMapping = Record<string, number>
 
 const headerKey = (text: string) => foldText(text).replace(/[^\p{L}\p{N}]/gu, "")
 
-/** First guess from the headers. A column and a field are used once; anything unsure stays out. */
+/**
+ * First guess from the headers. A column and a field are used once; anything unsure stays out. A field's own
+ * name comes before its aliases, so "Satış fiyatı" is not taken by an earlier column called "Fiyat".
+ */
 function guessMapping(columns: ImportColumn[], fields: ImportField[]): ImportMapping {
   const mapping: ImportMapping = {}
-  columns.forEach((column, index) => {
-    const header = headerKey(column.name)
-    if (!header) return
-    const field = fields.find((item) => !(item.id in mapping) && [item.label, ...(item.aliases ?? [])].some((name) => headerKey(name) === header))
-    if (field) mapping[field.id] = index
-  })
+  const used = new Set<number>()
+  for (const namesOf of [(field: ImportField) => [field.label], (field: ImportField) => field.aliases ?? []])
+    columns.forEach((column, index) => {
+      const header = headerKey(column.name)
+      if (!header || used.has(index)) return
+      const field = fields.find((item) => !(item.id in mapping) && namesOf(item).some((name) => headerKey(name) === header))
+      if (!field) return
+      mapping[field.id] = index
+      used.add(index)
+    })
   return mapping
 }
 

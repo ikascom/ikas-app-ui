@@ -135,6 +135,13 @@ function HealthCheck({ result, scanning = false, error, onScan, onFix, unit = "Ã
     if (hasFocus.current && document.activeElement === document.body) list.current?.focus({ preventScroll: true })
   })
 
+  // A scan the app ran itself, or a new result, answers an earlier failure.
+  const [seen, setSeen] = React.useState({ scanning, result })
+  if (seen.scanning !== scanning || seen.result !== result) {
+    setSeen({ scanning, result })
+    if (scanning || seen.result !== result) setScanFailure(null)
+  }
+
   const pending = scanning || starting
   const failure = pending ? null : (scanFailure ?? error ?? null)
   const issues = [...(result?.issues ?? [])].sort((a, b) => b.points - a.points)

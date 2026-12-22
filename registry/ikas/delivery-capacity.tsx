@@ -99,7 +99,7 @@ type DeliveryCapacityProps = Omit<React.ComponentProps<"div">, "children"> & {
   onDaysChange: (days: CapacityDay[]) => void
   /** Orders added or removed per click. A typed capacity is rounded to it. */
   step?: number
-  /** Highest capacity of one day. */
+  /** Highest capacity of one day. A day that is saved with more keeps its value. */
   maxCapacity?: number
   /** Shows a skeleton instead of the days. */
   loading?: boolean
@@ -200,7 +200,7 @@ function DeliveryCapacity({ days, onDaysChange, step = 1, maxCapacity = 500, loa
           className="gap-4 last:pb-3.5"
           title={labels.capacity}
           description={(over(day) > 0 ? labels.bookedOver(day.booked, over(day)) : labels.booked(day.booked)) + slots}
-          control={<NumberStepper label={`${fullName}: ${labels.capacity}`} value={day.capacity} step={step} min={0} max={maxCapacity} onValueChange={(capacity) => change({ capacity })} />}
+          control={<NumberStepper label={`${fullName}: ${labels.capacity}`} value={day.capacity} step={step} min={0} max={Math.max(maxCapacity, day.capacity)} onValueChange={(capacity) => change({ capacity })} />}
         />
       </div>
     </div>
@@ -284,7 +284,10 @@ function useGlance() {
       onFocus: (event: React.FocusEvent<HTMLElement>) => {
         if (event.currentTarget.matches(":focus-visible")) show(date, event.currentTarget, "key")
       },
-      onBlur: close,
+      // Picking another day moves the focus within the row; the bubble under the pointer stays.
+      onBlur: (event: React.FocusEvent<HTMLElement>) => {
+        if (!(event.relatedTarget instanceof HTMLElement) || event.relatedTarget.role !== "radio") close()
+      },
     }),
   }
 }

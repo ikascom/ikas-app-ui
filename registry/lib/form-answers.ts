@@ -86,11 +86,13 @@ function problemOf(question: FormQuestion, answer: string): AnswerProblem | null
  * not what came in. `problems` is by question id and empty when the form is complete. Takes any value, so it can run
  * on a request body as it arrived.
  */
-export function checkAnswers(questions: FormQuestion[], sent: Record<string, unknown>) {
+export function checkAnswers(questions: FormQuestion[], sent: unknown) {
+  const body: Record<string, unknown> = typeof sent === "object" && sent !== null ? { ...sent } : {}
   const clean = Object.fromEntries(
     questions.map((question): [string, string] => {
-      const value = sent[question.id]
-      return [question.id, typeof value === "string" ? value.trim() : ""]
+      const value = body[question.id]
+      // A posted form writes line breaks as two signs; the field counted them as one.
+      return [question.id, typeof value === "string" ? value.replace(/\r\n?/g, "\n").trim() : ""]
     })
   )
   const answers: FormAnswers = {}

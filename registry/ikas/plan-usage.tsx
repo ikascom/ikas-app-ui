@@ -190,6 +190,8 @@ function PlanUsage({
   const limit = current?.limit ?? null
   const full = limit !== null && used >= limit
   const near = !full && limit !== null && (runsOut !== undefined || used >= limit * 0.9)
+  /** A plan without a yearly price is paid monthly, whichever prices are on screen. */
+  const cycleOf = (plan: Plan): PlanCycle => (cycle === "yearly" && plan.yearlyPrice !== undefined ? "yearly" : "monthly")
   /** The smallest larger plan this month's use fits in: the one worth pointing at. */
   const fits = plans.find((plan, index) => index > at && !plan.blocked && (plan.limit === null || plan.limit > used))
 
@@ -201,7 +203,7 @@ function PlanUsage({
     setFailure(null)
     try {
       // Staying on the current plan keeps how it is paid, whichever prices are on screen.
-      await onPlanChange(plan, plan.id === currentPlanId && scheduledPlanId ? currentCycle : cycle)
+      await onPlanChange(plan, plan.id === currentPlanId && scheduledPlanId ? currentCycle : cycleOf(plan))
     } catch (reason) {
       if (alive.current) setFailure({ planId: plan.id, message: (reason instanceof Error && reason.message) || text.error })
     } finally {
@@ -247,7 +249,8 @@ function PlanUsage({
             <span className="font-medium tabular-nums">
               {formatCount(used)} {unit}
             </span>
-            <span className="text-muted-foreground">, {text.unlimited}</span>
+            {/* A plan that is not in the list, such as a retired one, has a limit we do not know. */}
+            {current && <span className="text-muted-foreground">, {text.unlimited}</span>}
           </p>
         ) : (
           <Meter
@@ -314,7 +317,7 @@ function PlanUsage({
                   const staying = mine && Boolean(scheduledPlanId) && scheduledPlanId !== plan.id
                   const open = (!mine || toYearly || staying) && !scheduled
                   const now = index > at || toYearly
-                  const due = open && now ? getDueToday?.(plan, cycle) : undefined
+                  const due = open && now ? getDueToday?.(plan, cycleOf(plan)) : undefined
                   const error = failure?.planId === plan.id ? failure.message : undefined
                   const amount = due === undefined ? undefined : formatMoney(due)
                   const note = `${id}-${plan.id}-note`

@@ -64,6 +64,7 @@ function WizardLayout({
   const [running, setRunning] = React.useState(false)
   /** Kept with its step, so it is gone as soon as another one opens. */
   const [failure, setFailure] = React.useState<{ step: number; message: string } | null>(null)
+  if (failure && failure.step !== current) setFailure(null)
   const failed = failure?.step === current && !running
 
   // A new step starts from its heading, for keyboard and screen reader users as well. Only a real change

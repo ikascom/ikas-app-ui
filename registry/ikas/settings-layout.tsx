@@ -62,6 +62,9 @@ function SettingsLayout({
   // A click names its section at once; the scroll it causes must not flicker through the ones in between.
   const jumping = React.useRef(0)
 
+  // Sections may arrive after their data; the menu then needs a first reading again.
+  const ids = sections.map((section) => section.id).join("\n")
+
   React.useEffect(() => {
     const area = scroller?.current
     const target = area ?? window
@@ -101,7 +104,7 @@ function SettingsLayout({
       target.removeEventListener("touchmove", release)
       window.removeEventListener("resize", read)
     }
-  }, [scroller])
+  }, [scroller, ids])
 
   // In the narrow row the current section may be out of sight. Moves the row only, never the page.
   React.useEffect(() => {
