@@ -2595,6 +2595,33 @@
       ]
     },
     {
+      "name": "first-sync",
+      "type": "registry:component",
+      "title": "First Sync",
+      "description": "First screen after install: store data arriving per source, tasks meanwhile, failed sources with retry.",
+      "categories": [
+        "feedback"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/first-sync",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/store-format",
+        "@ikas/swap-text",
+        "@ikas/switch",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/first-sync.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/first-sync.tsx"
+        }
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:component",
       "title": "Hold Button",
