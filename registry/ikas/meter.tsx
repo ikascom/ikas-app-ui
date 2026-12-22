@@ -45,16 +45,21 @@ type MeterProps = {
   /** Formats value and max in the caption. */
   valueFormat?: (value: number) => string
   size?: "sm" | "default"
+  /**
+   * Line under the bar, for every status: what is left, or what happens at the limit. Replaces the
+   * built-in "Limite yaklaşıyor" and "Limit doldu", whose icon stays. `null` leaves the line out.
+   */
+  note?: React.ReactNode
   className?: string
 }
 
 /** Usage against a limit: plan quotas, API calls, storage. */
-function Meter({ value, max, label, status = "auto", valueFormat = defaultNumberFormat, size = "default", className }: MeterProps) {
+function Meter({ value, max, label, status = "auto", valueFormat = defaultNumberFormat, size = "default", note, className }: MeterProps) {
   const reduce = useReducedMotion()
   const ratio = max > 0 ? Math.min(value / max, 1) : 0
   const resolved = resolveStatus(status, ratio)
   const colors = statusColors[resolved]
-  const note = statusNote[resolved]
+  const builtIn = statusNote[resolved]
   const labelId = React.useId()
 
   return (
@@ -85,11 +90,17 @@ function Meter({ value, max, label, status = "auto", valueFormat = defaultNumber
           transition={springOrInstant(reduce)}
         />
       </div>
-      {note && (
-        <span className={cn("flex items-center gap-1.5 text-[12px] font-medium text-(--s-text)", note.className)}>
-          <note.icon className="size-3.5 text-(--s-icon)" aria-hidden />
-          {note.label}
+      {note === undefined && builtIn && (
+        <span className={cn("flex items-center gap-1.5 text-[12px] font-medium text-(--s-text)", builtIn.className)}>
+          <builtIn.icon className="size-3.5 text-(--s-icon)" aria-hidden />
+          {builtIn.label}
         </span>
+      )}
+      {note !== undefined && note !== null && note !== false && (
+        <div className={cn("flex items-start gap-1.5 text-[13px] leading-5 text-muted-foreground", builtIn?.className)}>
+          {builtIn && <builtIn.icon className="mt-0.75 size-3.5 shrink-0 text-(--s-icon)" aria-hidden />}
+          <div className="min-w-0">{note}</div>
+        </div>
       )}
     </div>
   )
@@ -228,7 +239,7 @@ function Gauge({ value, max = 100, label, status = "neutral", size = 220, stroke
             {shown !== undefined ? <SwapText direction={direction}>{shown}</SwapText> : <AnimatedNumber value={value} />}
           </span>
           {band && (
-            <SwapText direction={direction} className={cn("text-[12.5px] font-medium", band.status !== "neutral" && "text-(--gauge-fill)")}>
+            <SwapText direction={direction} className={cn("text-[12.5px] font-medium", band.status !== "neutral" && [statusTint[band.status], "text-(--s-text)"])}>
               {band.label}
             </SwapText>
           )}
