@@ -461,7 +461,8 @@ function Side({ label, item, other, compare = false, note, labels, formatMoney }
       </span>
       <div className="flex gap-3 @lg:flex-col @lg:gap-4">
         <span className="size-18 shrink-0 @lg:h-40 @lg:w-full">
-          <MediaThumb size="fill" src={item.image} fit="contain" className="border-0">
+          {/* Shop photos come on white, so their ground stays light in both themes. */}
+          <MediaThumb size="fill" src={item.image} fit="contain" className={cn("border-0", item.image && "light")}>
             {item.media}
           </MediaThumb>
         </span>
