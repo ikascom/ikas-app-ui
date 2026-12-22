@@ -2277,6 +2277,31 @@
       ]
     },
     {
+      "name": "confirm-morph",
+      "type": "registry:component",
+      "title": "Confirm Morph",
+      "description": "Dialog footer action that asks, runs and reports its result in place.",
+      "categories": [
+        "feedback",
+        "overlays"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/confirm-morph",
+      "registryDependencies": [
+        "@ikas/animated-check",
+        "@ikas/button",
+        "@ikas/motion",
+        "@ikas/spinner",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/confirm-morph.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/confirm-morph.tsx"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",

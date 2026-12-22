@@ -4,6 +4,9 @@ import ChangeReviewPartialFailure from "./change-review/partial-failure"
 import ChangeReviewPrices from "./change-review/prices"
 import ChangeReviewRequestError from "./change-review/request-error"
 import ChangeReviewTexts from "./change-review/texts"
+import ConfirmMorphInDialog from "./confirm-morph/in-dialog"
+import ConfirmMorphPublish from "./confirm-morph/publish"
+import ConfirmMorphRules from "./confirm-morph/rules"
 import FileUploadBasic from "./file-upload/basic"
 import FileUploadFailed from "./file-upload/failed"
 import FileUploadInvalid from "./file-upload/invalid"
@@ -34,6 +37,9 @@ export const appBasicsDemos = {
   "change-review/prices": ChangeReviewPrices,
   "change-review/request-error": ChangeReviewRequestError,
   "change-review/texts": ChangeReviewTexts,
+  "confirm-morph/in-dialog": ConfirmMorphInDialog,
+  "confirm-morph/publish": ConfirmMorphPublish,
+  "confirm-morph/rules": ConfirmMorphRules,
   "file-upload/basic": FileUploadBasic,
   "file-upload/failed": FileUploadFailed,
   "file-upload/invalid": FileUploadInvalid,
