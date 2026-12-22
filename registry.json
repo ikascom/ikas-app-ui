@@ -936,6 +936,23 @@
       ]
     },
     {
+      "name": "parse-csv",
+      "type": "registry:lib",
+      "title": "Parse Csv",
+      "description": "Reads CSV text into rows, on the client or server; reports unclosed quotes.",
+      "categories": [
+        "utilities"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/data-viewer",
+      "files": [
+        {
+          "path": "registry/lib/parse-csv.ts",
+          "type": "registry:lib",
+          "target": "@lib/parse-csv.ts"
+        }
+      ]
+    },
+    {
       "name": "prize-draw",
       "type": "registry:lib",
       "title": "Prize Draw",
@@ -2439,6 +2456,36 @@
           "path": "registry/ikas/connection-card.tsx",
           "type": "registry:component",
           "target": "@components/ikas/connection-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-viewer",
+      "type": "registry:component",
+      "title": "Data Viewer",
+      "description": "Looks into spreadsheet rows, CSV or XML before importing: search, sort and problem cells.",
+      "categories": [
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/data-viewer",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/button",
+        "@ikas/empty-state",
+        "@ikas/input-group",
+        "@ikas/parse-csv",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/data-viewer.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/data-viewer.tsx"
         }
       ]
     },

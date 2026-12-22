@@ -4,6 +4,12 @@ import AppStatusBasic from "./app-status/basic"
 import AppStatusCheckError from "./app-status/check-error"
 import AppStatusFixError from "./app-status/fix-error"
 import AppStatusLoading from "./app-status/loading"
+import DataViewerBroken from "./data-viewer/broken"
+import DataViewerEmpty from "./data-viewer/empty"
+import DataViewerLarge from "./data-viewer/large"
+import DataViewerRequestError from "./data-viewer/request-error"
+import DataViewerSpreadsheet from "./data-viewer/spreadsheet"
+import DataViewerXml from "./data-viewer/xml"
 import DeliveryCapacityBasic from "./delivery-capacity/basic"
 import DeliveryCapacityLoading from "./delivery-capacity/loading"
 import DeliveryCapacityNoFreeDay from "./delivery-capacity/no-free-day"
@@ -51,6 +57,12 @@ export const appDataDemos = {
   "app-status/check-error": AppStatusCheckError,
   "app-status/fix-error": AppStatusFixError,
   "app-status/loading": AppStatusLoading,
+  "data-viewer/broken": DataViewerBroken,
+  "data-viewer/empty": DataViewerEmpty,
+  "data-viewer/large": DataViewerLarge,
+  "data-viewer/request-error": DataViewerRequestError,
+  "data-viewer/spreadsheet": DataViewerSpreadsheet,
+  "data-viewer/xml": DataViewerXml,
   "delivery-capacity/basic": DeliveryCapacityBasic,
   "delivery-capacity/loading": DeliveryCapacityLoading,
   "delivery-capacity/no-free-day": DeliveryCapacityNoFreeDay,
