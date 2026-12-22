@@ -169,6 +169,7 @@ const meta = {
   "connection-card": { description: "Credentials for an outside service, tested before saving, with retest and disconnect.", categories: ["forms", "data-display"] },
   "activity-timeline": { description: "Log of what happened, when and by whom, grouped by day with repeats counted.", categories: ["data-display"] },
   "first-sync": { description: "First screen after install: store data arriving per source, tasks meanwhile, failed sources with retry.", categories: ["feedback"] },
+  "plan-usage": { description: "Usage against the plan limit, what happens at the limit, and switching plans.", categories: ["data-display"] },
   meter: { description: "Usage against a limit as a bar or ring, with warning and danger states.", categories: ["data-display", "feedback"] },
   "number-stepper": { description: "Number input with minus and plus buttons; click the value to type it.", categories: ["forms"] },
   page: { title: "Page", description: "Screen wrapper with width presets and a PageHeader with back link, badges and actions.", categories: ["layout"] },

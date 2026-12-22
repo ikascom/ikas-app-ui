@@ -2833,6 +2833,35 @@
       ]
     },
     {
+      "name": "plan-usage",
+      "type": "registry:component",
+      "title": "Plan Usage",
+      "description": "Usage against the plan limit, what happens at the limit, and switching plans.",
+      "categories": [
+        "data-display"
+      ],
+      "docs": "https://builders.ikas.com/tr/docs/app-development/ui-kit/components/plan-usage",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@ikas/badge",
+        "@ikas/button",
+        "@ikas/meter",
+        "@ikas/segmented-control",
+        "@ikas/skeleton",
+        "@ikas/store-format",
+        "@ikas/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ikas/plan-usage.tsx",
+          "type": "registry:component",
+          "target": "@components/ikas/plan-usage.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress-bar",
       "type": "registry:component",
       "title": "Progress Bar",
