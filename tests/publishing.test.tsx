@@ -3,7 +3,7 @@ import "./dom"
 import { fireEvent, render, screen, within } from "@testing-library/react"
 import { expect, it, vi } from "vitest"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import CampaignApp from "../examples/campaign-app"
+import CampaignApp from "../archive/examples/campaign-app"
 
 // Use the same countdown for a draft and a scheduled campaign. The fixture clock is
 // January 8, the offer ends on January 10 and the planned launch is January 15.

@@ -5,7 +5,6 @@ import AutomationRuleExample from "./automation-rule"
 import BillingExample from "./billing"
 import CampaignEditorExample from "./campaign-editor"
 import CampaignsExample from "./campaigns"
-import CampaignAppExample from "./campaign-app"
 import DashboardExample from "./dashboard"
 import EInvoiceAppExample from "./einvoice-app"
 import MarketplaceHealthExample from "./marketplace-health"
@@ -74,11 +73,6 @@ export const examples = {
     title: "Kampanyalar",
     description: "Bir kampanya uygulamasının liste sayfası: istatistik kartları, günlük grafik ve huni sütunlu kampanya tablosu. Ana aksiyon color=\"lime\".",
     Component: CampaignsExample,
-  },
-  "campaign-app": {
-    title: "Kampanya uygulaması",
-    description: "Baştan sona bir popup uygulaması: canlı küçük önizlemeli liste, hazır tasarım galerisi, CampaignStudio, yayın öncesi kontrol ve zamanlama, geri alınabilen arşiv, onaylı silme ve bölümlü ayarlar.",
-    Component: CampaignAppExample,
   },
   "packing-station": {
     title: "Paketleme istasyonu",
