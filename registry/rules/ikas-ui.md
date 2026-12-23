@@ -64,11 +64,9 @@ An app with several sections switches between them with `PageNav` (the first chi
 | Is the app working in the store? | `AppStatus`; `HealthCheck` for a scan with a score | A green dot without a reason |
 | Conditions the merchant combines (and/or) | `RuleBuilder`; check records with `testRule` from `@/lib/rule-logic`, also on the server | A flat list of selects, JSON shown to the merchant |
 | A sequence with waits and branches | `FlowCanvas`, with `RunHistory` for what happened | A free-form node editor, a wizard |
-| Popup or campaign design | `CampaignStudio`; `CampaignPopup` wherever the design is shown | A form next to a screenshot |
-| E-mail, SMS or printed document | `EmailEditor`, `TemplateEditor`, `DocumentDesigner` | A rich text box and a "preview" button |
+| Printed document (receipt, packing slip, label) | `DocumentDesigner` | A rich text box and a "preview" button |
 | Questions a customer answers on the product page | `FormBuilder`; check answers with `@/lib/form-answers` on the server | Hand-written conditional fields |
 | Where a widget sits in the store | `StorefrontPreview` | A select with page and position names only |
-| Going back to an earlier design | `VersionHistory` | A list of dates without a preview |
 | Text or change suggested by AI | `AiProposal` (one text), `ChangeReview` (many) | Writing AI output to the store without review |
 | Install/update/remove a storefront script | `ScriptInstaller` | A hand-written install button, removal without confirmation |
 | Chart frame (title, value, range) | `ChartCard` | A custom card header for each chart |
